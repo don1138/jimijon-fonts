@@ -23,7 +23,15 @@ The fonts are free to download and use, including in commercial projects.
 - [TrueType (TTF)](fonts/ttf/): Regular and Italic, distributed under the Jimijon One family names.
 - [Specimens](specimens/): Type samples and character charts for all eight styles.
 
-Each font contains 368 glyphs, with Latin-script support for English and a range of European languages. OpenType features include kerning, six ligatures (`ff`, `fi`, `fl`, `ffi`, `ffl` and `st`), superscript and subscript numerals, localized forms and combining-mark positioning.
+### Language Support
+
+Each font contains 368 glyphs and covers the [GF Latin Core](https://github.com/googlefonts/glyphsets/blob/main/GLYPHSETS.md#gf-latin-core) character set, supporting 26 languages:
+
+Albanian, Catalan, Croatian, Czech, Danish, Dutch, English, Finnish, French, German, Hungarian, Icelandic, Italian, Latvian, Lithuanian, Maltese, Norwegian Bokmål, Polish, Portuguese, Romanian, Serbian (Latin), Slovak, Spanish, Swedish, Turkish and Welsh.
+
+### OpenType Features
+
+Optical kerning, six ligatures (`ff`, `fi`, `fl`, `ffi`, `ffl` and `st`), superscript and subscript numerals, localized letterforms, combining-mark positioning and ligature caret positioning.
 
 ## History
 
