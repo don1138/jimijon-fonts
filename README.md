@@ -33,7 +33,7 @@ Jimijon Logofont originated in 2000 as an animated wordmark for jimijon.com, a F
 
 The letterforms were simple but interesting, and I thought they would make a good font. Since the original lettering was skewed upward by 10°, Jimijon began life as an oblique. Skewing the letterforms back to upright gave the dots a 10° slant to the left. A bit wonky, kinda late ’90s rave-y, but I liked the look, so I kept it.
 
-I released the first Bold and Bold Oblique versions in 2001 as an open-source font with only lowercase letters and numerals. Jimijon underwent numerous revisions over the next two decades, especially whenever a new font editing program came out. One of the more interesting experiments was in 2013, when I expanded the font to five weights, ranging from Light to Black. Black was especially sexy, so I may revive it… someday.
+I released the first Bold and Bold Oblique versions in 2001 as an open-source font with only lowercase letters and numerals. Over the next two decades Jimijon underwent numerous revisions, especially whenever a new font editing program came out. One of the more interesting experiments was in 2013, when I expanded the font to five weights, ranging from Light to Black. Black was especially sexy, so I may revive it… someday.
 
 Other highlights: For the 10th anniversary in 2011, I released a WOFF version, and in 2016, I added uppercase characters. By 2022, the design had evolved into three variants distinguished by their corner geometry: Sharp, Sanded and Rounded.
 
@@ -94,3 +94,11 @@ Copyright 2001-2026 The Jimijon Project Authors.
 The Jimijon fonts are licensed under the [SIL Open Font License, Version 1.1](OFL.txt), with Jimijon as the Reserved Font Name.
 
 The project-specific Python tools are licensed under the [MIT License](tools/LICENSE.txt). Third-party code retains its original license; see the [FontTools license notice](tools/LICENSE-fonttools.txt).
+
+<br><br>
+
+<p align="center">
+  <img alt="GitHub latest commit" src="https://img.shields.io/github/last-commit/don1138/jimijon-fonts">
+  <img alt="GitHub repo size" src="https://img.shields.io/github/repo-size/don1138/jimijon-fonts">
+  <img alt="GitHub all releases" src="https://img.shields.io/github/downloads/don1138/jimijon-fonts/total.svg">
+</p>
