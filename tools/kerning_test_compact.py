@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # ================================================================
 # JIMIJON COMPACT KERNING SPECIMEN
-# Version: 1.9.0 | Modified: 2026-12-15
+# Version: 1.11.0 | Modified: 2026-12-15
 # ================================================================
 #
 # PURPOSE
@@ -52,9 +52,9 @@
 #   pair,current,tested — expands tested values; ignores current.
 #   pair,value          — expands supplied values.
 # Expand output: SOURCE-STEM-expanded.csv (pair,value).
-# Option: --font SOURCE.otf discovers mapped accented letters and
-# limits expansion to characters present in that font. Without it,
-# expansion retains the original v1.5.0 inventory and behavior.
+# Expansion uses sources/kerning_inheritance.csv and pair overrides.
+# Option: --font SOURCE.otf limits expansion to its Unicode cmap.
+# Without it, use the complete character-level inheritance map.
 # Example:
 #   python3 kerning_test_compact.py expand PAIRS.csv
 #   python3 kerning_test_compact.py expand JimijonStubbed-Bold-2.023-Compact-U+0026.csv
@@ -184,25 +184,13 @@
 # Class representatives pass values to members; members pass
 # values to their own accents and ligatures where applicable.
 # Preserve legacy independent accented I/i and outgoing st rules.
-# New İ Ī Į ī į inherit in both directions. Side-mounted carons
-# ď Ľ ľ ť inherit on the left only (as the second glyph in a pair).
-# Ħ ħ Ł ł Ø ø þ require independent tests on both sides.
-# ð, Þ, ẞ inherit on the left from d, P, ß respectively;
-# test their right sides independently. ȷ inherits j in both directions.
-# ¶ and spacing diacritics follow zero-default punctuation rules.
-# Combining marks and Core internal glyphs are excluded from normal
-# kerning; all affected spacing glyphs remain in collision checks.
-# Overhang F T t P V v Y 7 pairs with additions and replacements
-# are reviewed in both directions, even when inheritance is available.
-# Audit reads current values from kern_inherit.py's baseline CSV.
-# It does not calculate inheritance or re-expand historical classes.
-# Contact/overlap is flagged for review. Noncolliding inherited
-# values are not automatically changed to achieve 50 units of clearance.
-# Independent accents are reviewed against priority characters, all
-# mapped independent accents, and any additional relevant pairs.
-# Trailing period passes values to trailing comma and ellipsis only.
-# Opening double curly quote passes to opening single curly quote;
-# closing double curly quote passes to closing single curly quote.
+# Directional assignments and defaults come from the shared CSV.
+# Double-to-single curly quotation correspondences are manual only.
+# Quotation-specific pair overrides apply when their source is explicitly
+# supplied; explicitly supplied target values (including zero) win.
+# Audit retains its original Latin Core import scope and compares against
+# the inherited baseline CSV. It does not rebuild historical kerning.
+# Actual geometry and approved exceptions still require review.
 # Zero-default pairs receive no new inherited nonzero values.
 # Actual contact/overlap may justify an explicitly approved repair.
 # Explicit pairs override inherited values. More specific approved
@@ -239,6 +227,7 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from shapely.geometry import Polygon, LineString
 from shapely.ops import unary_union, polygonize
 from shapely.affinity import translate
+from kerning_map import load_map, load_pair_overrides
 
 # The asterisk denotes the requested target, not a literal glyph.
 SPECIMEN_ROWS = (
@@ -438,94 +427,24 @@ def render(font, target, title, extended=False):
     return result, measured
 
 
-# Approved complete-side classes. A member inherits only in the
-# specified direction. Independent sides are deliberately absent.
-LEFT_CLASSES = {
-    'A': 'AF', 'H': 'BDHIKLMNPRbhklt1', 'O': 'CEGOQ06',
-    'U': 'UW', 'a': 'acdegoq', 'i': 'ij', 'u': 'mnpuwy', 'f': 'fr',
-}
-RIGHT_CLASSES = {
-    'A': 'AMN7', 'O': 'DOQ09', 'H': 'HIJUWdl4', 'K': 'KX',
-    'a': 'aghmnq', 'b': 'bop', 'i': 'ij', 'k': 'kx', 'u': 'uwy',
-}
-# Accented I/i are independent in both directions.
-ACCENTS = {
-    'A': 'ÀÁÂÃÄÅ', 'C': 'Ç', 'E': 'ÈÉÊËỆ', 'N': 'Ñ',
-    'O': 'ÒÓÔÕÖ', 'S': 'Š', 'U': 'ÙÚÛÜŮ', 'Y': 'ÝŸ', 'Z': 'Ž',
-    'a': 'àáâãäå', 'c': 'ç', 'e': 'èéêëệ', 'n': 'ñ',
-    'o': 'òóôõö', 's': 'š', 'u': 'ùúûüů', 'y': 'ýÿ', 'z': 'ž',
-}
-LEFT_LIGATURES = {
-    'A': 'Æ', 'a': 'æ', 'O': 'Œ', 'o': 'œ',
-    'f': 'ﬀﬁﬂﬃﬄ', 's': 'ﬆ',
-}
-RIGHT_LIGATURES = {
-    'E': 'ÆŒ', 'e': 'æœ', 'f': 'ﬀ', 'i': 'ﬁﬃ', 'l': 'ﬂﬄ',
-}
-
-
-SIDE_CARONS = frozenset('ďĽľť')
-INDEPENDENT_BOTH = frozenset('ĦħŁłØøþ')
-INDEPENDENT_RIGHT = SIDE_CARONS | frozenset('ðÞẞ')
-CORE_SPACING_SYMBOLS = frozenset('¶¨¯´¸ˆˇ˘˙˚˛˜˝')
-CORE_SPACING = CORE_SPACING_SYMBOLS | {'ȷ'}
 CORE_COMBINING = frozenset(chr(cp) for cp in (
     0x0300, 0x0301, 0x0302, 0x0303, 0x0304, 0x0306, 0x0307,
     0x0308, 0x030A, 0x030B, 0x030C, 0x0326, 0x0327, 0x0328))
 CORE_INTERNAL = frozenset(('caroncomb.alt', 'idotaccent',
                            'periodcentered.loclCAT', 'periodcentered.loclCAT.case'))
-LEGACY_I = frozenset('ÌÍÎÏìíîï')
 OVERHANG = frozenset('FTtPVvY7')
-NEW_I = frozenset('İĪĮīį')
 PRIORITY = frozenset('FfJLSsTtVv245679?.“”')
 
 
-def accent_base(ch):
-    """Canonical precomposed Latin letter plus combining mark(s)."""
-    parts = unicodedata.normalize('NFD', ch)
-    if (len(parts) > 1 and parts[0] in 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
-            and all(unicodedata.category(c).startswith('M') for c in parts[1:])):
-        return parts[0]
-    return None
-
-
 def independent_side(ch, side):
-    """The facing side of the glyph, not its position in the pair."""
-    return (ch in INDEPENDENT_BOTH or ch in LEGACY_I or
-            (ch in INDEPENDENT_RIGHT and side == 'right') or
-            (accent_base(ch) in ('I','i') and ch not in NEW_I))
+    return load_map().independent(ch, side)
 
 
 def independent_accents(cmap):
-    return {chr(cp) for cp in cmap if any(independent_side(chr(cp), side)
-            for side in ('left','right'))}
-
-
-def mapped_accents(cmap, side):
-    """Discover mapped accents independently for each facing side."""
-    groups = {}
-    for cp in sorted(cmap):
-        ch = chr(cp)
-        base = accent_base(ch)
-        if base and ord(base) in cmap and not independent_side(ch, side):
-            groups.setdefault(base, []).append(ch)
-    return groups
-
-
-def inheritance_parents(classes, ligatures, accents=ACCENTS, cmap=None, punctuation=None):
-    """Map each inheriting character to its immediate directional source."""
-    parents = {}
-    for groups in (classes, accents, ligatures, punctuation or {}):
-        for source, members in groups.items():
-            for member in members:
-                if cmap is not None and (ord(member) not in cmap or ord(source) not in cmap):
-                    continue
-                if member == source:
-                    continue
-                if member in parents:
-                    raise ValueError(f'Duplicate inheritance source for {member!r}')
-                parents[member] = source
-    return parents
+    # Additional reference letters, not all independently tested ASCII sides.
+    return {chr(cp) for cp in cmap if cp > 127 and chr(cp).isalpha()
+            and chr(cp) not in 'ªºÆæŒœﬀﬁﬂﬃﬄﬆ'
+            and any(independent_side(chr(cp), side) for side in ('left','right'))}
 
 
 def descendants(parents):
@@ -581,8 +500,9 @@ def read_approved(path, *, merge_input=False):
 
 
 def expand_pairs(approved, cmap=None):
-    right_accents = ACCENTS if cmap is None else mapped_accents(cmap, 'right')
-    left_accents = ACCENTS if cmap is None else mapped_accents(cmap, 'left')
+    rules = load_map()
+    if any(rules.excluded(c) for p in approved for c in p):
+        raise ValueError('Explicit pair contains an excluded character')
     if cmap is not None and any(ord(c) not in cmap for p in approved for c in p):
         raise ValueError('Explicit pair contains a character not mapped by the source font')
     # A shared outline needs only one GPOS pair. Prefer Đ to its alias Ð.
@@ -594,17 +514,24 @@ def expand_pairs(approved, cmap=None):
                 raise ValueError(f'Conflicting alias values for {pair!r}')
             canonical[pair] = value
         approved = canonical
-    right = descendants(inheritance_parents(RIGHT_CLASSES, RIGHT_LIGATURES, right_accents, cmap, {'“':'‘'}))
-    left = descendants(inheritance_parents(LEFT_CLASSES, LEFT_LIGATURES, left_accents, cmap, {'.':',…','”':'’'}))
+    right = descendants(rules.parents('right', cmap))
+    left = descendants(rules.parents('left', cmap))
+    # An explicit target always wins. A direct pair-specific correspondence
+    # takes precedence over general inherited candidates, but never silently
+    # uses an inferred source value or copies to a manual-only single quote.
+    specific = {target: approved[source]
+                for target, source in load_pair_overrides().items()
+                if source in approved and target not in approved
+                and (cmap is None or all(ord(ch) in cmap for ch in target))}
     candidates = {}
     for source, value in approved.items():
         a, b = source
         for first, da in {a: 0, **right.get(a, {})}.items():
             for second, db in {b: 0, **left.get(b, {})}.items():
                 pair = first + second
-                if pair not in approved and (not value or not punctuation_default(first,second)):
+                if pair not in approved and pair not in specific and (not value or not rules.zero_default(first, second)):
                     candidates.setdefault(pair, []).append((da, db, source, value))
-    result = dict(approved)
+    result = {**approved, **specific}
     for pair, options in candidates.items():
         # More specific sources win only if at least as close in BOTH
         # directions. Crossing overrides with different values conflict.
@@ -627,7 +554,7 @@ def expand_file(source, output_dir, font_path=None):
         result = expand_pairs(approved)
     else:
         with TTFont(font_path) as font:
-            result = expand_pairs(approved, font.getBestCmap())
+            result = expand_pairs(approved, load_map().validate_font(font))
     output_dir.mkdir(parents=True, exist_ok=True)
     with output.open('x', encoding='utf-8', newline='') as stream:
         writer = csv.writer(stream)
@@ -664,19 +591,7 @@ REVIEW_HEADER = ['pair', 'current', 'tested', 'current_gap', 'tested_gap',
 
 
 def punctuation_default(a, b):
-    # Spacing accents include modifier letters, not just Unicode P/S.
-    if a in CORE_SPACING_SYMBOLS or b in CORE_SPACING_SYMBOLS:
-        return True
-    # Directional exceptions take priority over the general symbol defaults.
-    if a in '”’.,…' or b in '“‘':
-        return True
-    allowed = '“‘' if a in '“‘' else ''
-    trailing = '”’.,…' if b in '”’.,…' else ''
-    for ch, exemptions in ((a, allowed), (b, trailing)):
-        if (unicodedata.category(ch)[0] in 'PS' and ch not in exemptions
-                and ch not in '?¿'):
-            return True
-    return False
+    return load_map().zero_default(a, b)
 
 
 def check_destination(paths):
@@ -875,9 +790,9 @@ def audit_file(source, baseline, output_dir, replaced="", *, baseline_csv, excep
                 if font['hmtx'][cmap[ord(ch)]][0] != 0:
                     raise ValueError(f'Combining mark must have zero advance: U+{ord(ch):04X}')
                 excluded_marks.add(ch)
-            elif (ch not in INDEPENDENT_BOTH | INDEPENDENT_RIGHT | CORE_SPACING
-                  and (not accent_base(ch) or ord(accent_base(ch)) not in oldmap)):
-                raise ValueError(f'No approved inheritance or test rule for {ch}')
+            else:
+                load_map().assignment(ch, 'left')
+                load_map().assignment(ch, 'right')
         new_internal = set(font.getGlyphOrder()) - oldnames - set(cmap.values())
         if not new_internal <= CORE_INTERNAL:
             raise ValueError(f'Unexpected new internal glyphs: {sorted(new_internal)}')
@@ -1037,7 +952,7 @@ def main():
     test.add_argument('--output-dir', type=Path, default=Path('.'))
     expand = commands.add_parser('expand', help='Expand tested or supplied CSV values through directional inheritance')
     expand.add_argument('source', type=Path, help='pair,value or pair,current,tested CSV')
-    expand.add_argument('--font', type=Path, help='Discover mapped accents from this source font')
+    expand.add_argument('--font', type=Path, help='Limit shared inheritance to the source font cmap')
     expand.add_argument('--output-dir', type=Path, default=Path('.'))
     merge = commands.add_parser('merge', help='Merge revisions into a master pair,value CSV')
     merge.add_argument('master', type=Path, help='Master pair,value CSV')

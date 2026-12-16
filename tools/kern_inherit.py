@@ -14,7 +14,7 @@
 # REQUIREMENTS
 #
 # Python 3.10+, fontTools. Keep kern_build.py and font_optimize.py
-# beside this script, with kerning_map.py and kerning_inheritance.csv.
+# beside this script, with kerning_map.py. The map CSV lives in ../sources/.
 # Activate the existing virtual environment.
 #
 # ================================================================

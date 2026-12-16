@@ -3,7 +3,10 @@ import csv
 from functools import lru_cache
 from pathlib import Path
 
-MAP_PATH = Path(__file__).with_name('kerning_inheritance.csv')
+# Repository data lives in sources/, not beside the executable scripts.
+DATA_DIR = Path(__file__).resolve().parent.parent / 'sources'
+MAP_PATH = DATA_DIR / 'kerning_inheritance.csv'
+OVERRIDES_PATH = DATA_DIR / 'kerning_pair_overrides.csv'
 STATUSES = frozenset(('independent', 'zero', 'excluded'))
 
 class KerningMap:
@@ -92,3 +95,27 @@ class KerningMap:
 @lru_cache(maxsize=1)
 def load_map():
     return KerningMap()
+
+
+@lru_cache(maxsize=1)
+def load_pair_overrides():
+    """Return direct pair-specific inheritance, not numerical approvals."""
+    rules = load_map()
+    result = {}
+    with OVERRIDES_PATH.open(encoding='utf-8-sig', newline='') as stream:
+        reader = csv.reader(stream, strict=True)
+        if next(reader, None) != ['source_pair', 'target_pair']:
+            raise ValueError('Invalid pair override header')
+        for row in reader:
+            if len(row) != 2 or any(len(pair) != 2 for pair in row):
+                raise ValueError(f'Invalid pair override at line {reader.line_num}')
+            source, target = row
+            if (source == target or target in result or
+                    any(rules.excluded(ch) for ch in source + target) or
+                    rules.zero_default(*target)):
+                raise ValueError(f'Invalid or duplicate pair override: {row!r}')
+            result[target] = source
+    # Overrides are direct approved correspondences, not a second graph.
+    if set(result).intersection(result.values()):
+        raise ValueError('Chained pair overrides require explicit review')
+    return result

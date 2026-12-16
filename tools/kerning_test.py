@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # ================================================================
 # JIMIJON KERNING SPECIMEN
-# Version: 1.1.0 | Modified: 2026-12-15
+# Version: 1.1.1 | Modified: 2026-12-15
 # ================================================================
 #
 # PURPOSE
@@ -253,7 +253,7 @@ height = 64+150*len(ref)
 svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="{height}" viewBox="0 0 1540 {height}">', '<rect width="100%" height="100%" fill="white"/>']
 for i in range(1, len(ref), 2):
     svg.append(f'<rect x="0" y="{64+150*i}" width="1540" height="150" fill="#EFEFED"/>')
-svg += [f'<text x="24" y="32" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#101010">Jimijon Stubbed Bold {version} — {html.escape(target)} kerning test</text>', f'<text x="24" y="52" font-family="Arial, sans-serif" font-size="14" fill="#101010">73 references · 50-unit geometric clearance · Tested values shown · Left: {html.escape(target)} + reference / Right: reference + {html.escape(target)}</text>']
+svg += [f'<text x="24" y="32" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#101010">{html.escape(font["name"].getDebugName(4) or args.font.stem)} {version} — {html.escape(target)} kerning test</text>', f'<text x="24" y="52" font-family="Arial, sans-serif" font-size="14" fill="#101010">73 references · 50-unit geometric clearance · Tested values shown · Left: {html.escape(target)} + reference / Right: reference + {html.escape(target)}</text>']
 for j, m in enumerate(rows):
     i, col = divmod(j, 2)
     pair, cur, k = m[:3]
