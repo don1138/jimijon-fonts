@@ -25,6 +25,18 @@ The fonts are free to download and use, including in commercial projects.
 
 Each font contains 368 glyphs, with Latin-script support for English and a range of European languages. OpenType features include kerning, six ligatures (`ff`, `fi`, `fl`, `ffi`, `ffl` and `st`), superscript and subscript numerals, localized forms and combining-mark positioning.
 
+## History
+
+## History
+
+Jimijon Logofont originated in 2000 as an animated wordmark for jimijon.com, a Flash-based website showcasing an early generation of online video creators. The lettering lent itself to a complete alphabet, but removing the original 10° slant left the dots and counters angled in the opposite direction. The effect was visually distinctive and became a defining feature of the first Jimijon fonts in 2001.
+
+![The original jimijon.com homepage, 2000](specimens/jimijon-homepage.png)
+
+Jimijon underwent numerous revisions over the next two decades, including an experiment with five weights in 2013, ranging from Light to Black. By 2022, the design had evolved into three variants distinguished by their corner geometry: Sharp, Sanded and Rounded.
+
+The addition of Stubbed in 2026 brought the family to four variants. A comprehensive refinement of the letterforms, kerning, character coverage and OpenType features culminated in the first open-source release of Jimijon Logofont.
+
 ## Design
 
 The four variants share a geometric construction system. Distinctive corner treatments give each variant its own character while maintaining consistent proportions across the family.
