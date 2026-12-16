@@ -31,7 +31,7 @@ Jimijon Logofont originated in 2000 as an animated wordmark for jimijon.com, a F
 
 ![The original jimijon.com homepage, 2000](specimens/jimijon-homepage.png)
 
-The letterforms were simple but interesting, and I thought they would make a good font. Since the original lettering was skewed upward by 10°, Jimijon began life as an oblique. Skewing the letterforms upright gave the dots a 10° slant to the left. A bit wonky, kinda late ’90s rave-y, but I liked the look, so I kept it, releasing the first Bold and Bold Oblique versions in 2001 as an open-source font with only lowercase letters and numerals.
+The letterforms were simple but interesting, and I thought they would make a good font. Since the original lettering was skewed upward by 10°, Jimijon began life as an oblique. Skewing the letterforms back to upright gave the dots a 10° slant to the left. A bit wonky, kinda late ’90s rave-y, but I liked the look, so I kept it, releasing the first Bold and Bold Oblique versions in 2001 as an open-source font with only lowercase letters and numerals.
 
 Jimijon underwent numerous revisions over the next two decades, especially whenever a new font editing program came out. One of the more interesting experiments was in 2013, when I expanded the font to five weights, ranging from Light to Black. Black was especially sexy, so I may revive it… someday.
 
