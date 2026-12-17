@@ -2,9 +2,9 @@
 
 Jimijon is a geometric display typeface by Don Schnitzius. Its heavy strokes, compact spacing and distinctive letterforms are designed for logos, headlines, posters and signage.
 
-![Jimijon upright specimens](specimens/specimen.png)
+![Jimijon upright specimens](documentation/specimen.png)
 
-![Jimijon oblique specimens](specimens/specimen-oblique.png)
+![Jimijon oblique specimens](documentation/specimen-oblique.png)
 
 ## Fonts
 
@@ -21,7 +21,7 @@ The fonts are free to download and use, including in commercial projects.
 
 - [OpenType (OTF)](fonts/otf/): Bold and Bold Oblique.
 - [TrueType (TTF)](fonts/ttf/): Regular and Italic, distributed under the Jimijon One family names.
-- [Specimens](specimens/): Type samples and character charts for all eight styles.
+- [Specimens](documentation/): Type samples and character charts for all eight styles.
 
 ### Language Support
 
@@ -37,7 +37,7 @@ Optical kerning, six ligatures (`ff`, `fi`, `fl`, `ffi`, `ffl` and `st`), supers
 
 Jimijon Logofont originated in 2000 as an animated wordmark for jimijon.com, a Flash-based website showcasing an early generation of online video creators.
 
-![The original jimijon.com homepage, 2000](specimens/jimijon-homepage.png)
+![The original jimijon.com homepage, 2000](documentation/jimijon-homepage.png)
 
 The letterforms were simple but interesting, and I thought they would make a good font. Since the original lettering was skewed upward by 10°, Jimijon began life as an oblique. Skewing the letterforms back to upright gave the dots a 10° slant to the left. A bit wonky, kinda late ’90s rave-y, but I liked the look, so I kept it.
 
