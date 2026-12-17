@@ -35,7 +35,6 @@ Keep the Python files together in `tools/`. The shared inheritance loader locate
 | `normalize-contours.py` | Audit outlines; optionally write verified CFF or TrueType repairs. |
 | `otf2ttf.py` | Convert native cubic CFF outlines to quadratic TrueType outlines. |
 | `font_google.py` | Prepare normalized, versioned TrueType copies with single-weight family naming and composite caron reconstruction. |
-| `ufo_restore_gdef.py` | Restore and verify GDEF glyph classifications and ligature carets after OTF-to-UFO extraction. |
 
 Use `--help` to inspect supported command options. These scripts have operation-specific source constraints and version safeguards. An existing final font may not satisfy an import or migration script's expected input state.
 
@@ -68,24 +67,7 @@ The shared OTF writer retains `tools/Masters/` for unoptimized outputs and `tool
 
 The eight UFO packages in `sources/` provide editable interchange copies of the corresponding native CFF OTFs in `fonts/otf/`. The OTFs remain the production baseline. The UFOs were extracted from the approved fonts, rather than used to create the original outlines.
 
-### Regenerate a UFO
-
-Install the optional extraction dependency in the existing Python environment:
-
-```sh
-python -m pip install 'ufo-extractor[script]==0.8.1'
-```
-
-From the repository root, extract a working copy of the approved OTF and restore its GDEF data:
-
-```sh
-workdir=$(mktemp -d)
-cp fonts/otf/Jimijon-Bold-2.098.otf "$workdir/"
-extractufo "$workdir/Jimijon-Bold-2.098.otf"
-python tools/ufo_restore_gdef.py "$workdir/Jimijon-Bold-2.098.otf"
-```
-
-The resulting `Jimijon-Bold-2.098.otf.ufo` package is a directory. Review it before replacing the corresponding package in `sources/`. Repeat for the other styles as needed. The restoration utility checks glyph inventory and order and verifies exact GDEF and GPOS table matches before updating `features.fea`. It does not modify the source OTF.
+The UFOs were generated using UFO Extractor 0.8.1, with GDEF glyph classifications and ligature carets restored after extraction. All eight packages passed validation against their corresponding release OTFs: exact outlines, advance widths, Unicode mappings, glyph inventories and kerning values; binary-identical GDEF and GPOS tables; and equivalent GSUB substitutions. Each contains 368 glyphs and 364 Unicode mappings.
 
 ### Experimental UFO compilation
 
@@ -101,7 +83,7 @@ fontmake -u sources/Jimijon-Bold-2.098.otf.ufo \
   --output-path Jimijon-Bold-UFO-Test.otf
 ```
 
-Validation of the corrected Sharp Bold UFO confirmed exact outline geometry, advance widths and Unicode mappings, with binary-identical GDEF and GPOS tables and equivalent GSUB substitutions. The experimental FontMake build retained those outlines and layout data with the options above, but seven sidebearings differed by one unit, CFF hinting was not preserved, and CFF and OS/2 metadata differed. Do not replace the published OTFs with these experimental builds. The remaining seven styles have not been independently checked to the same extent. A complete reproducible release build has not been established.
+The experimental Sharp Bold FontMake build retained the original outlines and layout data with the options above, but seven sidebearings differed by one unit, CFF hinting was not preserved, and CFF and OS/2 metadata differed. The other seven UFOs passed source validation but have not undergone the same compilation test. Do not replace the published OTFs with experimental builds. A complete reproducible release build has not been established.
 
 ## Historical production operations
 
