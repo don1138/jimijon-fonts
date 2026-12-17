@@ -83,9 +83,19 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-See the [production tools documentation](tools/README.md) for commands, dependencies, source data and historical release operations.
+Install the external `ttfautohint` executable (on macOS, `brew install freetype ttfautohint`) and make sure it is on your PATH.
 
-The repository supports font maintenance and conversion, but does not contain all original editable artwork or historical intermediate files. A complete, reproducible build of the published fonts has not been established.
+Build all eight hinted TrueType fonts from the native OTFs:
+
+```sh
+bash sources/build.sh
+```
+
+The generated fonts are written to `build/fonts/ttf/`. The published fonts remain unchanged. Remove the generated `build/` directory before running the build again.
+
+The eight UFO packages in `sources/` are validated editable interchange copies of the native OTFs. The build uses the OTFs, not the UFOs. All eight styles have built successfully in the development environment; exact equivalence to the published TTFs has not been established.
+
+See the [production tools documentation](tools/README.md) for other commands, dependencies, source data and historical release operations.
 
 ## Changelog
 
