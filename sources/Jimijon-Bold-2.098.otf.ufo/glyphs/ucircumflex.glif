@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ucircumflex" format="2">
+  <advance width="600"/>
+  <unicode hex="00FB"/>
+  <anchor x="275" y="770" name="Anchor-0"/>
+  <anchor x="275" y="0" name="Anchor-1"/>
+  <anchor x="275" y="0" name="Anchor-2"/>
+  <anchor x="550" y="0" name="Anchor-3"/>
+  <outline>
+    <contour>
+      <point x="200" y="0" type="curve" smooth="yes"/>
+      <point x="550" y="0" type="line"/>
+      <point x="550" y="600" type="line"/>
+      <point x="350" y="600" type="line"/>
+      <point x="350" y="200" type="line"/>
+      <point x="200" y="200" type="line"/>
+      <point x="200" y="600" type="line"/>
+      <point x="0" y="600" type="line"/>
+      <point x="0" y="200" type="line" smooth="yes"/>
+      <point x="0" y="90"/>
+      <point x="90" y="0"/>
+    </contour>
+    <contour>
+      <point x="222" y="770" type="line"/>
+      <point x="135" y="620" type="line"/>
+      <point x="245" y="620" type="line"/>
+      <point x="275" y="672" type="line"/>
+      <point x="305" y="620" type="line"/>
+      <point x="415" y="620" type="line"/>
+      <point x="328" y="770" type="line"/>
+    </contour>
+  </outline>
+</glyph>

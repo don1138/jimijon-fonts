@@ -1,6 +1,6 @@
 # Jimijon production tools
 
-These utilities maintain the approved native CFF OpenType fonts, inspect kerning and outlines, and prepare TrueType copies. They are not an automated build from editable artwork. Run production operations against copies of the intended source fonts and retain the original versions.
+These utilities maintain the approved native CFF OpenType fonts, inspect kerning and outlines, and prepare TrueType copies. The repository also provides UFO interchange sources derived from the approved OTFs. These utilities are not an automated build from editable artwork. Run production operations against copies of the intended source fonts and retain the original versions.
 
 For design rules and optical review procedures, see [design specifications](../sources/design-specifications.md), [kerning protocol](../sources/kerning-protocol.md) and [kerning inheritance](../sources/kerning-inheritance.md).
 
@@ -35,6 +35,7 @@ Keep the Python files together in `tools/`. The shared inheritance loader locate
 | `normalize-contours.py` | Audit outlines; optionally write verified CFF or TrueType repairs. |
 | `otf2ttf.py` | Convert native cubic CFF outlines to quadratic TrueType outlines. |
 | `font_google.py` | Prepare normalized, versioned TrueType copies with single-weight family naming and composite caron reconstruction. |
+| `ufo_restore_gdef.py` | Restore and verify GDEF glyph classifications and ligature carets after OTF-to-UFO extraction. |
 
 Use `--help` to inspect supported command options. These scripts have operation-specific source constraints and version safeguards. An existing final font may not satisfy an import or migration script's expected input state.
 
@@ -62,6 +63,45 @@ The shared OTF writer retains `tools/Masters/` for unoptimized outputs and `tool
 - [`kerning_inheritance.csv`](../sources/kerning_inheritance.csv): authoritative directional assignments, including the functional glyph additions.
 - [`kerning_pair_overrides.csv`](../sources/kerning_pair_overrides.csv): 18 direct quotation-pair inheritance correspondences; contains no numerical kerning values.
 - [`ALL KERN PAIRS.csv`](../sources/ALL%20KERN%20PAIRS.csv): 2,383 canonical nonzero pair records from the Stubbed Bold 2.031 reference. Numerical values are specific to that source; do not apply the table wholesale to other designs. Approved style-specific exceptions and additional pairs remain valid.
+
+## UFO interchange sources
+
+The eight UFO packages in `sources/` provide editable interchange copies of the corresponding native CFF OTFs in `fonts/otf/`. The OTFs remain the production baseline. The UFOs were extracted from the approved fonts, rather than used to create the original outlines.
+
+### Regenerate a UFO
+
+Install the optional extraction dependency in the existing Python environment:
+
+```sh
+python -m pip install 'ufo-extractor[script]==0.8.1'
+```
+
+From the repository root, extract a working copy of the approved OTF and restore its GDEF data:
+
+```sh
+workdir=$(mktemp -d)
+cp fonts/otf/Jimijon-Bold-2.098.otf "$workdir/"
+extractufo "$workdir/Jimijon-Bold-2.098.otf"
+python tools/ufo_restore_gdef.py "$workdir/Jimijon-Bold-2.098.otf"
+```
+
+The resulting `Jimijon-Bold-2.098.otf.ufo` package is a directory. Review it before replacing the corresponding package in `sources/`. Repeat for the other styles as needed. The restoration utility checks glyph inventory and order and verifies exact GDEF and GPOS table matches before updating `features.fea`. It does not modify the source OTF.
+
+### Experimental UFO compilation
+
+To test compilation, install FontMake (`python -m pip install fontmake`) and run:
+
+```sh
+fontmake -u sources/Jimijon-Bold-2.098.otf.ufo \
+  -o otf \
+  --keep-overlaps \
+  --no-production-names \
+  --cff-round-tolerance 0 \
+  --optimize-cff 0 \
+  --output-path Jimijon-Bold-UFO-Test.otf
+```
+
+Validation of the corrected Sharp Bold UFO confirmed exact outline geometry, advance widths and Unicode mappings, with binary-identical GDEF and GPOS tables and equivalent GSUB substitutions. The experimental FontMake build retained those outlines and layout data with the options above, but seven sidebearings differed by one unit, CFF hinting was not preserved, and CFF and OS/2 metadata differed. Do not replace the published OTFs with these experimental builds. The remaining seven styles have not been independently checked to the same extent. A complete reproducible release build has not been established.
 
 ## Historical production operations
 

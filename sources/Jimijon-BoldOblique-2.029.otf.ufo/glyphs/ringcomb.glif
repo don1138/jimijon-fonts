@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="ringcomb" format="2">
+  <unicode hex="030A"/>
+  <anchor x="0" y="0" name="_Anchor-0"/>
+  <anchor x="30" y="170" name="Anchor-4"/>
+  <anchor x="0" y="0" name="_Anchor-4"/>
+  <outline>
+    <contour>
+      <point x="29.9755859375" y="170" type="curve" smooth="yes"/>
+      <point x="-11.0244140625" y="170"/>
+      <point x="-51.01953125" y="136"/>
+      <point x="-58.248931884765625" y="95" type="curve" smooth="yes"/>
+      <point x="-65.47834777832031" y="54"/>
+      <point x="-37.47346496582031" y="20"/>
+      <point x="3.5265350341796875" y="20" type="curve" smooth="yes"/>
+      <point x="44.52653503417969" y="20"/>
+      <point x="84.52165222167969" y="54"/>
+      <point x="91.75106811523438" y="95" type="curve" smooth="yes"/>
+      <point x="98.98046875" y="136"/>
+      <point x="70.9755859375" y="170"/>
+    </contour>
+    <contour>
+      <point x="21.15924072265625" y="120" type="curve" smooth="yes"/>
+      <point x="35.15924072265625" y="120"/>
+      <point x="44.219635009765625" y="109"/>
+      <point x="41.751068115234375" y="95" type="curve" smooth="yes"/>
+      <point x="39.28248596191406" y="81"/>
+      <point x="26.3428955078125" y="70"/>
+      <point x="12.3428955078125" y="70" type="curve" smooth="yes"/>
+      <point x="-1.6571044921875" y="70"/>
+      <point x="-10.717514038085938" y="81"/>
+      <point x="-8.248931884765625" y="95" type="curve" smooth="yes"/>
+      <point x="-5.780364990234375" y="109"/>
+      <point x="7.15924072265625" y="120"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="divide" format="2">
+  <advance width="350"/>
+  <unicode hex="00F7"/>
+  <outline>
+    <contour>
+      <point x="0" y="350" type="line"/>
+      <point x="300" y="350" type="line"/>
+      <point x="300" y="450" type="line"/>
+      <point x="0" y="450" type="line"/>
+    </contour>
+    <contour>
+      <point x="200" y="285" type="curve" smooth="yes"/>
+      <point x="200" y="313"/>
+      <point x="178" y="335"/>
+      <point x="150" y="335" type="curve" smooth="yes"/>
+      <point x="122" y="335"/>
+      <point x="100" y="313"/>
+      <point x="100" y="285" type="curve" smooth="yes"/>
+      <point x="100" y="257"/>
+      <point x="122" y="235"/>
+      <point x="150" y="235" type="curve" smooth="yes"/>
+      <point x="178" y="235"/>
+      <point x="200" y="257"/>
+    </contour>
+    <contour>
+      <point x="200" y="515" type="curve" smooth="yes"/>
+      <point x="200" y="543"/>
+      <point x="178" y="565"/>
+      <point x="150" y="565" type="curve" smooth="yes"/>
+      <point x="122" y="565"/>
+      <point x="100" y="543"/>
+      <point x="100" y="515" type="curve" smooth="yes"/>
+      <point x="100" y="487"/>
+      <point x="122" y="465"/>
+      <point x="150" y="465" type="curve" smooth="yes"/>
+      <point x="178" y="465"/>
+      <point x="200" y="487"/>
+    </contour>
+  </outline>
+</glyph>

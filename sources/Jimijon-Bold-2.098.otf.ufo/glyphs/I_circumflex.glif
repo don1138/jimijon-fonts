@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Icircumflex" format="2">
+  <advance width="250"/>
+  <unicode hex="00CE"/>
+  <anchor x="100" y="970" name="Anchor-0"/>
+  <anchor x="100" y="0" name="Anchor-1"/>
+  <anchor x="100" y="0" name="Anchor-2"/>
+  <anchor x="240" y="0" name="Anchor-3"/>
+  <outline>
+    <contour>
+      <point x="0" y="0" type="line"/>
+      <point x="200" y="0" type="line"/>
+      <point x="200" y="800" type="line"/>
+      <point x="0" y="800" type="line"/>
+    </contour>
+    <contour>
+      <point x="47" y="970" type="line"/>
+      <point x="-40" y="820" type="line"/>
+      <point x="70" y="820" type="line"/>
+      <point x="100" y="872" type="line"/>
+      <point x="130" y="820" type="line"/>
+      <point x="240" y="820" type="line"/>
+      <point x="153" y="970" type="line"/>
+    </contour>
+  </outline>
+</glyph>

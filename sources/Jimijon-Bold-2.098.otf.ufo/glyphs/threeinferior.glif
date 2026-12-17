@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="threeinferior" format="2">
+  <advance width="325"/>
+  <unicode hex="2083"/>
+  <outline>
+    <contour>
+      <point x="0" y="-50" type="line"/>
+      <point x="175" y="-50" type="line" smooth="yes"/>
+      <point x="230" y="-50"/>
+      <point x="275" y="-5"/>
+      <point x="275" y="50" type="curve" smooth="yes"/>
+      <point x="275" y="250" type="line" smooth="yes"/>
+      <point x="275" y="305"/>
+      <point x="230" y="350"/>
+      <point x="175" y="350" type="curve" smooth="yes"/>
+      <point x="0" y="350" type="line"/>
+      <point x="0" y="250" type="line"/>
+      <point x="175" y="250" type="line"/>
+      <point x="175" y="200" type="line"/>
+      <point x="50" y="200" type="line"/>
+      <point x="50" y="100" type="line"/>
+      <point x="175" y="100" type="line"/>
+      <point x="175" y="50" type="line"/>
+      <point x="0" y="50" type="line"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="slash" format="2">
+  <advance width="327"/>
+  <unicode hex="002F"/>
+  <outline>
+    <contour>
+      <point x="-17.632705688476562" y="-100" type="line"/>
+      <point x="82.36729431152344" y="-100" type="line"/>
+      <point x="435.6942901611328" y="900" type="line"/>
+      <point x="335.6942901611328" y="900" type="line"/>
+    </contour>
+  </outline>
+</glyph>

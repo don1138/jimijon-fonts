@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="seveninferior" format="2">
+  <advance width="300"/>
+  <unicode hex="2087"/>
+  <outline>
+    <contour>
+      <point x="216.71444702148438" y="350" type="curve" smooth="yes"/>
+      <point x="61.714447021484375" y="350" type="line"/>
+      <point x="53.25074768066406" y="302"/>
+      <point x="85.37399291992188" y="263"/>
+      <point x="134.37399291992188" y="263" type="curve" smooth="yes"/>
+      <point x="196.37399291992188" y="263" type="line"/>
+      <point x="150.0" y="0" type="line" smooth="yes"/>
+      <point x="140.30201721191406" y="-55"/>
+      <point x="177.36729431152344" y="-100"/>
+      <point x="232.36729431152344" y="-100" type="curve"/>
+      <point x="294.0817413330078" y="250" type="line" smooth="yes"/>
+      <point x="302.01646423339844" y="295"/>
+      <point x="279.7168884277344" y="333"/>
+      <point x="241.00914001464844" y="346" type="curve"/>
+      <point x="235.53811645507812" y="349"/>
+      <point x="226.71444702148438" y="350"/>
+    </contour>
+  </outline>
+</glyph>

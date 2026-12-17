@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="circumflexcomb" format="2">
+  <unicode hex="0302"/>
+  <anchor x="0" y="0" name="_Anchor-0"/>
+  <anchor x="30" y="170" name="Anchor-4"/>
+  <anchor x="0" y="0" name="_Anchor-4"/>
+  <outline>
+    <contour>
+      <point x="-8.6234130859375" y="170.0" type="line" smooth="yes"/>
+      <point x="-17.53741455078125" y="170"/>
+      <point x="-26.614273071289062" y="165.25399780273438"/>
+      <point x="-32.4459228515625" y="157.54299926757812" type="curve" smooth="yes"/>
+      <point x="-108.07862854003906" y="57.542999267578125" type="line" smooth="yes"/>
+      <point x="-120.6844482421875" y="40.876007080078125"/>
+      <point x="-112.33946228027344" y="20.0"/>
+      <point x="-93.07246398925781" y="20.0" type="curve" smooth="yes"/>
+      <point x="-40.91246032714844" y="20.0" type="line" smooth="yes"/>
+      <point x="-31.978469848632812" y="20.0"/>
+      <point x="-22.881729125976562" y="24.76800537109375"/>
+      <point x="-17.052139282226562" y="32.50700378417969" type="curve" smooth="yes"/>
+      <point x="12.695541381835938" y="72.0" type="line"/>
+      <point x="28.515853881835938" y="32.50700378417969" type="line" smooth="yes"/>
+      <point x="31.616256713867188" y="24.76800537109375"/>
+      <point x="39.03153991699219" y="20.0"/>
+      <point x="47.96553039550781" y="20.0" type="curve" smooth="yes"/>
+      <point x="100.12553405761719" y="20.0" type="line" smooth="yes"/>
+      <point x="119.39253234863281" y="20.0"/>
+      <point x="135.09954833984375" y="40.876007080078125"/>
+      <point x="128.3713836669922" y="57.542999267578125" type="curve" smooth="yes"/>
+      <point x="88.00408935546875" y="157.54299926757812" type="line" smooth="yes"/>
+      <point x="84.89173889160156" y="165.25399780273438"/>
+      <point x="77.48858642578125" y="170.0"/>
+      <point x="68.5745849609375" y="170.0" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

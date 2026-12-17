@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Lslash" format="2">
+  <advance width="500"/>
+  <unicode hex="0141"/>
+  <anchor x="225" y="800" name="Anchor-0"/>
+  <anchor x="225" y="0" name="Anchor-1"/>
+  <anchor x="225" y="0" name="Anchor-2"/>
+  <anchor x="450" y="0" name="Anchor-3"/>
+  <outline>
+    <contour>
+      <point x="350" y="539.8140258789062" type="line"/>
+      <point x="350" y="645.114990234375" type="line"/>
+      <point x="250" y="546.5638427734375" type="line"/>
+      <point x="250" y="800.0" type="line"/>
+      <point x="50" y="800.0" type="line"/>
+      <point x="50" y="349.4615783691406" type="line"/>
+      <point x="0" y="300.1860046386719" type="line"/>
+      <point x="0" y="194.88499450683594" type="line"/>
+      <point x="50" y="244.1605682373047" type="line"/>
+      <point x="50" y="0.0" type="line"/>
+      <point x="450" y="0.0" type="line"/>
+      <point x="450" y="200.0" type="line"/>
+      <point x="250" y="200.0" type="line"/>
+      <point x="250" y="441.26287841796875" type="line"/>
+    </contour>
+  </outline>
+</glyph>

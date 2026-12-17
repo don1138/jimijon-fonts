@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="v" format="2">
+  <advance width="636"/>
+  <unicode hex="0076"/>
+  <anchor x="293" y="600" name="Anchor-0"/>
+  <anchor x="293" y="0" name="Anchor-1"/>
+  <anchor x="293" y="0" name="Anchor-2"/>
+  <anchor x="586" y="0" name="Anchor-3"/>
+  <outline>
+    <contour>
+      <point x="162.51187133789062" y="0.0" type="curve" smooth="yes"/>
+      <point x="423.473876953125" y="0" type="line" smooth="yes"/>
+      <point x="434.9448699951172" y="0"/>
+      <point x="444.9448699951172" y="7.8070068359375"/>
+      <point x="447.72686767578125" y="18.93701171875" type="curve" smooth="yes"/>
+      <point x="585.2268676757812" y="568.93701171875" type="line" smooth="yes"/>
+      <point x="589.171875" y="584.7150115966797"/>
+      <point x="577.2378692626953" y="600.0000152587891"/>
+      <point x="560.9738616943359" y="600.0000152587891" type="curve" smooth="yes"/>
+      <point x="412.51185607910156" y="600.0000152587891" type="line" smooth="yes"/>
+      <point x="401.0408630371094" y="600.0000152587891"/>
+      <point x="391.0408630371094" y="592.1930084228516"/>
+      <point x="388.2588653564453" y="581.0630035400391" type="curve" smooth="yes"/>
+      <point x="292.99285888671875" y="200.0" type="line"/>
+      <point x="197.7268524169922" y="581.0630035400391" type="line" smooth="yes"/>
+      <point x="194.94485473632812" y="592.1930084228516"/>
+      <point x="184.94485473632812" y="600.0000152587891"/>
+      <point x="173.47386169433594" y="600.0000152587891" type="curve" smooth="yes"/>
+      <point x="25.011856079101562" y="600.0000152587891" type="line" smooth="yes"/>
+      <point x="8.747848510742188" y="600.0000152587891"/>
+      <point x="-3.1861572265625" y="584.7150115966797"/>
+      <point x="0.75885009765625" y="568.93701171875" type="curve" smooth="yes"/>
+      <point x="138.25885009765625" y="18.93701171875" type="line" smooth="yes"/>
+      <point x="141.0408477783203" y="7.8070068359375"/>
+      <point x="151.0408477783203" y="0.0"/>
+    </contour>
+  </outline>
+</glyph>

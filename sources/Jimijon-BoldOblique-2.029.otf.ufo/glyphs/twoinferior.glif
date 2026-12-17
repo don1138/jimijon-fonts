@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="twoinferior" format="2">
+  <advance width="350"/>
+  <unicode hex="2082"/>
+  <outline>
+    <contour>
+      <point x="17.632705688476562" y="100" type="curve" smooth="yes"/>
+      <point x="-8.81634521484375" y="-50" type="line"/>
+      <point x="266.18365478515625" y="-50" type="line"/>
+      <point x="283.81634521484375" y="50" type="line"/>
+      <point x="108.81634521484375" y="50" type="line"/>
+      <point x="117.63270568847656" y="100" type="line"/>
+      <point x="217.63270568847656" y="100" type="line" smooth="yes"/>
+      <point x="272.63270568847656" y="100"/>
+      <point x="325.5674133300781" y="145"/>
+      <point x="335.26539611816406" y="200" type="curve" smooth="yes"/>
+      <point x="344.0817413330078" y="250" type="line" smooth="yes"/>
+      <point x="353.77972412109375" y="305"/>
+      <point x="316.7144470214844" y="350"/>
+      <point x="261.7144470214844" y="350" type="curve" smooth="yes"/>
+      <point x="61.714447021484375" y="350" type="line"/>
+      <point x="52.01646423339844" y="295"/>
+      <point x="89.08174133300781" y="250"/>
+      <point x="144.0817413330078" y="250" type="curve" smooth="yes"/>
+      <point x="244.0817413330078" y="250" type="line"/>
+      <point x="235.26539611816406" y="200" type="line"/>
+      <point x="135.26539611816406" y="200" type="line" smooth="yes"/>
+      <point x="80.26539611816406" y="200"/>
+      <point x="27.3306884765625" y="155"/>
+    </contour>
+  </outline>
+</glyph>
