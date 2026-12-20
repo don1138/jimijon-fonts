@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Hbar" format="2">
+  <advance width="750"/>
+  <unicode hex="0126"/>
+  <anchor x="350" y="800" name="Anchor-0"/>
+  <anchor x="350" y="0" name="Anchor-1"/>
+  <anchor x="350" y="0" name="Anchor-2"/>
+  <anchor x="700" y="0" name="Anchor-3"/>
+  <anchor x="350" y="0" name="Anchor-4"/>
+  <outline>
+    <contour>
+      <point x="50" y="612.5" type="line"/>
+      <point x="50" y="0.0" type="line"/>
+      <point x="250" y="0.0" type="line"/>
+      <point x="250" y="300.0" type="line"/>
+      <point x="450" y="300.0" type="line"/>
+      <point x="450" y="0.0" type="line"/>
+      <point x="650" y="0.0" type="line"/>
+      <point x="650" y="612.5" type="line"/>
+      <point x="700" y="612.5" type="line"/>
+      <point x="700" y="687.5" type="line"/>
+      <point x="650" y="687.5" type="line"/>
+      <point x="650" y="800.0" type="line"/>
+      <point x="450" y="800.0" type="line"/>
+      <point x="450" y="687.5" type="line"/>
+      <point x="250" y="687.5" type="line"/>
+      <point x="250" y="800.0" type="line"/>
+      <point x="50" y="800.0" type="line"/>
+      <point x="50" y="687.5" type="line"/>
+      <point x="0" y="687.5" type="line"/>
+      <point x="0" y="612.5" type="line"/>
+    </contour>
+    <contour>
+      <point x="450" y="612.5" type="line"/>
+      <point x="450" y="500.0" type="line"/>
+      <point x="250" y="500.0" type="line"/>
+      <point x="250" y="612.5" type="line"/>
+    </contour>
+  </outline>
+</glyph>

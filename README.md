@@ -25,9 +25,11 @@ The fonts are free to download and use, including in commercial projects.
 
 ### Language Support
 
-Each font contains 368 glyphs and covers the [GF Latin Core](https://github.com/googlefonts/glyphsets/blob/main/GLYPHSETS.md#gf-latin-core) character set, supporting 26 languages:
+Each font contains 371 glyphs and covers the [GF Latin Core](https://github.com/googlefonts/glyphsets/blob/main/GLYPHSETS.md#gf-latin-core) character set, supporting 26 languages:
 
 Albanian, Catalan, Croatian, Czech, Danish, Dutch, English, Finnish, French, German, Hungarian, Icelandic, Italian, Latvian, Lithuanian, Maltese, Norwegian Bokmål, Polish, Portuguese, Romanian, Serbian (Latin), Slovak, Spanish, Swedish, Turkish and Welsh.
+
+Version 2.102 adds E with dot below (Ẹ and ẹ) and the combining dot below, completing canonical Unicode normalization for all supported characters.
 
 ### OpenType Features
 
@@ -47,7 +49,7 @@ Other highlights: For the 10th anniversary in 2011, I released a WOFF version, a
 
 In 2026, I introduced Stubbed, the fourth variant in the family, and began preparing Jimijon for release on GitHub and submission to Google Fonts.
 
-I spent the better part of two months measuring, inspecting, collision-testing and refining thousands of kerning pairs across all four variants. Of the 135,424 possible glyph pairings per font, I settled on roughly 2,400 to 4,100, depending on the variant. If you spot a pair that could use some attention, let me know.
+I spent the better part of two months measuring, inspecting, collision-testing and refining thousands of kerning pairs across all four variants. Of the 135,424 possible glyph pairings per font at that stage, I settled on roughly 2,400 to 4,100, depending on the variant. If you spot a pair that could use some attention, let me know.
 
 ## Design
 
@@ -91,13 +93,15 @@ Build all eight hinted TrueType fonts from the native OTFs:
 bash sources/build.sh
 ```
 
-The generated fonts are written to `build/fonts/ttf/`. The published fonts remain unchanged. Remove the generated `build/` directory before running the build again.
+The generated fonts are written to `build/fonts/ttf/`. The published fonts remain unchanged. Remove the generated `build/fonts/ttf/` directory before running the build again. The script defaults to TrueType version 2.102 and accepts optional `--masters`, `--output-dir` and `--version` arguments.
 
-The eight UFO packages in `sources/` are validated editable interchange copies of the native OTFs. The build uses the OTFs, not the UFOs. All eight styles have built successfully in the development environment; exact equivalence to the published TTFs has not been established.
+The eight UFO packages in `sources/` are validated editable interchange copies of the current native OTFs. The build uses the OTFs, not the UFOs. All eight TrueType fonts were successfully rebuilt from the repository, with identical font data apart from modification timestamps and checksums.
 
 See the [production tools documentation](tools/README.md) for other commands, dependencies, source data and historical release operations.
 
 ## Changelog
+
+**December 19, 2026:** Version 2.102. Added three glyphs to resolve Unicode normalization issues, extended mark positioning and inherited kerning, and rebuilt the eight hinted TrueType fonts. All 16 fonts passed the normalization audit, and all four TrueType families passed Fontspector with zero failures.
 
 **December 15, 2026:** Initial public release preparation. Expanded Latin character coverage, refined kerning, improved OpenType features and outline geometry, and generated hinted TrueType fonts (version 2.101).
 

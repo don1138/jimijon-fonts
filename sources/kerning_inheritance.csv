@@ -294,6 +294,7 @@ z,independent,independent
 ̊,excluded,excluded
 ̋,excluded,excluded
 ̌,excluded,excluded
+̣,excluded,excluded
 ̦,excluded,excluded
 ̧,excluded,excluded
 ̨,excluded,excluded
@@ -304,6 +305,8 @@ z,independent,independent
 Ẅ,W,W
 ẅ,w,w
 ẞ,A,independent
+Ẹ,E,E
+ẹ,e,e
 Ệ,E,E
 ệ,e,e
 Ỳ,Y,Y
@@ -327,6 +330,8 @@ z,independent,independent
 „,zero,zero
 •,zero,zero
 …,.,independent
+ ,zero,zero
+ ,zero,zero
  ,zero,zero
 ‰,zero,zero
 ′,zero,zero
@@ -354,6 +359,7 @@ z,independent,independent
 ₿,zero,zero
 ™,zero,zero
 −,zero,zero
+◌,zero,zero
 ﬀ,f,f
 ﬁ,f,i
 ﬂ,f,l
@@ -363,9 +369,6 @@ z,independent,independent
 .notdef,excluded,excluded
 caroncomb.alt,excluded,excluded
 idotaccent,excluded,excluded
+iogonek.dotless,excluded,excluded
 periodcentered.loclCAT,excluded,excluded
 periodcentered.loclCAT.case,excluded,excluded
- ,zero,zero
- ,zero,zero
-◌,zero,zero
-iogonek.dotless,excluded,excluded

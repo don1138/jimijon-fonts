@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Cdotaccent" format="2">
+  <advance width="550"/>
+  <unicode hex="010A"/>
+  <anchor x="250" y="970" name="Anchor-0"/>
+  <anchor x="250" y="0" name="Anchor-1"/>
+  <anchor x="250" y="0" name="Anchor-2"/>
+  <anchor x="500" y="0" name="Anchor-3"/>
+  <anchor x="250" y="0" name="Anchor-4"/>
+  <outline>
+    <contour>
+      <point x="500" y="200" type="line"/>
+      <point x="200" y="200" type="line"/>
+      <point x="200" y="600" type="line"/>
+      <point x="500" y="600" type="line"/>
+      <point x="500" y="800" type="line"/>
+      <point x="200" y="800" type="line" smooth="yes"/>
+      <point x="89.61700439453125" y="800"/>
+      <point x="0.0" y="710.3829956054688"/>
+      <point x="0.0" y="600.0" type="curve" smooth="yes"/>
+      <point x="0.0" y="200.0" type="line" smooth="yes"/>
+      <point x="0.0" y="89.61700439453125"/>
+      <point x="89.61700439453125" y="0.0"/>
+      <point x="200.0" y="0.0" type="curve" smooth="yes"/>
+      <point x="500.0" y="0.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="250.0" y="970.0" type="curve" smooth="yes"/>
+      <point x="208.0" y="970.0"/>
+      <point x="175.0" y="936.0"/>
+      <point x="175.0" y="895.0" type="curve" smooth="yes"/>
+      <point x="175.0" y="854.0"/>
+      <point x="208.0" y="820.0"/>
+      <point x="250.0" y="820.0" type="curve" smooth="yes"/>
+      <point x="291.0" y="820.0"/>
+      <point x="325.0" y="854.0"/>
+      <point x="325.0" y="895.0" type="curve" smooth="yes"/>
+      <point x="325.0" y="936.0"/>
+      <point x="291.0" y="970.0"/>
+    </contour>
+  </outline>
+</glyph>

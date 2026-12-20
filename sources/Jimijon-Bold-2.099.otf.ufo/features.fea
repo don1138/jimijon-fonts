@@ -1,0 +1,4117 @@
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+languagesystem latn AZE;
+languagesystem latn CAT;
+languagesystem latn TRK;
+table GDEF {
+    GlyphClassDef [space A Aacute Adieresis B C D E F G H I J K L M N O P Q R S T U V W X Y Z a b c d e f g h i j k l m n o p q r s t u v w x y z zero one two three four five six seven eight nine period comma colon semicolon ellipsis exclam exclamdown question questiondown periodcentered bullet asterisk numbersign slash backslash hyphen endash emdash parenleft parenright braceleft braceright bracketleft bracketright quotedblleft quotedblright quoteleft quoteright quotedbl quotesingle at ampersand copyright trademark degree bar dollar plus minus multiply divide equal greater less asciitilde asciicircum percent Edieresis Idieresis Odieresis Udieresis Ydieresis adieresis edieresis idieresis odieresis udieresis ydieresis Atilde Ntilde Otilde atilde ntilde otilde Aring Uring aring uring Eacute Iacute Oacute Uacute Yacute aacute eacute iacute oacute uacute yacute Agrave Egrave Igrave Ograve Ugrave agrave egrave igrave ograve ugrave Acircumflex Ecircumflex Icircumflex Ocircumflex Ucircumflex acircumflex ecircumflex icircumflex ocircumflex ucircumflex uni2032 uni2033 quotesinglbase quotedblbase guillemotleft guillemotright guilsinglleft guilsinglright underscore onesuperior twosuperior threesuperior AE ordfeminine ordmasculine perthousand ae OE oe Ccedilla ccedilla Oslash oslash germandbls Scaron scaron Zcaron zcaron registered cent dotlessi zerosuperior zeroinferior oneinferior twoinferior threeinferior foursuperior fourinferior fivesuperior fiveinferior sixsuperior sixinferior sevensuperior seveninferior eightsuperior eightinferior ninesuperior nineinferior bitcoin yen sterling Euro section emspace enspace threeperemspace fourperemspace thinspace sixperemspace narrownbspace punctuationspace hairspace figurespace Dcroat dcroat Ecircumflexbelowdot ecircumflexbelowdot grave Amacron amacron Abreve abreve Aogonek aogonek Cacute cacute Cdotaccent cdotaccent Ccaron ccaron Dcaron dcaron Emacron emacron Edotaccent edotaccent Eogonek eogonek Ecaron ecaron Gbreve gbreve Gdotaccent gdotaccent uni0122 uni0123 Idotaccent Imacron imacron Iogonek iogonek uni0136 uni0137 Lacute lacute uni013B uni013C Lcaron lcaron Nacute nacute uni0145 uni0146 Ncaron ncaron Ohungarumlaut ohungarumlaut Racute racute Rcaron rcaron Sacute sacute Scedilla scedilla uni0218 uni0219 Tcaron tcaron uni021A uni021B Umacron umacron Uhungarumlaut uhungarumlaut Uogonek uogonek Wcircumflex wcircumflex Wgrave wgrave Wacute wacute Wdieresis wdieresis Ycircumflex ycircumflex Ygrave ygrave Zacute zacute Zdotaccent zdotaccent Hbar hbar Lslash lslash eth Thorn thorn uni1E9E uni0237 paragraph acute circumflex tilde macron breve dotaccent dieresis ring hungarumlaut caron cedilla ogonek idotaccent periodcentered.loclCAT periodcentered.loclCAT.case uni2028 uni2029 uni25CC iogonek.dotless Ebelowdot ebelowdot], [fi fl ff ffi ffl st], [gravecomb acutecomb circumflexcomb tildecomb macroncomb brevecomb dotaccentcomb dieresiscomb ringcomb hungarumlautcomb caroncomb commaaccentcomb cedillacomb ogonekcomb caroncomb.alt dotbelowcomb], [];
+    LigatureCaretByPos fi 450;
+    LigatureCaretByPos fl 450;
+    LigatureCaretByPos ff 450;
+    LigatureCaretByPos ffi 450 900;
+    LigatureCaretByPos ffl 450 900;
+    LigatureCaretByPos st 525;
+} GDEF;
+
+    markClass [gravecomb acutecomb circumflexcomb tildecomb macroncomb brevecomb dotaccentcomb dieresiscomb ringcomb hungarumlautcomb caroncomb] <anchor 0 0> @Anchor3__Anchor3;
+
+    markClass commaaccentcomb <anchor 0 0> @Anchor4__Anchor4;
+
+    markClass cedillacomb <anchor 0 0> @Anchor5__Anchor5;
+
+    markClass ogonekcomb <anchor 0 0> @Anchor6__Anchor6;
+
+    markClass dotbelowcomb <anchor 0 0> @Anchor7__Anchor7;
+
+    markClass [gravecomb acutecomb circumflexcomb tildecomb macroncomb brevecomb dotaccentcomb dieresiscomb ringcomb hungarumlautcomb caroncomb] <anchor 0 0> @Anchor9_Anchor9_;
+
+    markClass commaaccentcomb <anchor 0 0> @Anchor10_Anchor10_;
+
+    markClass cedillacomb <anchor 0 0> @Anchor11_Anchor11_;
+
+    markClass ogonekcomb <anchor 0 0> @Anchor12_Anchor12_;
+
+    markClass dotbelowcomb <anchor 0 0> @Anchor13_Anchor13_;
+
+@class1 = [acutecomb brevecomb caroncomb circumflexcomb dieresiscomb dotaccentcomb gravecomb hungarumlautcomb macroncomb ringcomb tildecomb];
+
+lookup SingleSubstitution1 {
+    lookupflag 0;
+    ;
+    sub zero by zerosuperior;
+    sub one by onesuperior;
+    sub two by twosuperior;
+    sub three by threesuperior;
+    sub four by foursuperior;
+    sub five by fivesuperior;
+    sub six by sixsuperior;
+    sub seven by sevensuperior;
+    sub eight by eightsuperior;
+    sub nine by ninesuperior;
+} SingleSubstitution1;
+
+lookup SingleSubstitution2 {
+    lookupflag 0;
+    ;
+    # Original source: 1 
+    sub zero by zeroinferior;
+    sub one by oneinferior;
+    sub two by twoinferior;
+    sub three by threeinferior;
+    sub four by fourinferior;
+    sub five by fiveinferior;
+    sub six by sixinferior;
+    sub seven by seveninferior;
+    sub eight by eightinferior;
+    sub nine by nineinferior;
+} SingleSubstitution2;
+
+lookup LigatureSubstitution3 {
+    lookupflag 0;
+    ;
+    # Original source: 2 
+    sub f f l by ffl;
+    sub f f i by ffi;
+    sub f f by ff;
+    sub f i by fi;
+    sub f l by fl;
+    sub s t by st;
+} LigatureSubstitution3;
+
+lookup LigatureSubstitution4 {
+    lookupflag 0;
+    ;
+    # Original source: 3 
+    sub A gravecomb by Agrave;
+    sub A acutecomb by Aacute;
+    sub A circumflexcomb by Acircumflex;
+    sub A tildecomb by Atilde;
+    sub A macroncomb by Amacron;
+    sub A brevecomb by Abreve;
+    sub A dieresiscomb by Adieresis;
+    sub A ringcomb by Aring;
+    sub A ogonekcomb by Aogonek;
+    sub C acutecomb by Cacute;
+    sub C dotaccentcomb by Cdotaccent;
+    sub C caroncomb by Ccaron;
+    sub C cedillacomb by Ccedilla;
+    sub D caroncomb by Dcaron;
+    sub E gravecomb by Egrave;
+    sub E acutecomb by Eacute;
+    sub E circumflexcomb by Ecircumflex;
+    sub E macroncomb by Emacron;
+    sub E dotaccentcomb by Edotaccent;
+    sub E dieresiscomb by Edieresis;
+    sub E caroncomb by Ecaron;
+    sub E ogonekcomb by Eogonek;
+    sub G brevecomb by Gbreve;
+    sub G dotaccentcomb by Gdotaccent;
+    sub G cedillacomb by uni0122;
+    sub I gravecomb by Igrave;
+    sub I acutecomb by Iacute;
+    sub I circumflexcomb by Icircumflex;
+    sub I macroncomb by Imacron;
+    sub I dotaccentcomb by Idotaccent;
+    sub I dieresiscomb by Idieresis;
+    sub I ogonekcomb by Iogonek;
+    sub K cedillacomb by uni0136;
+    sub L acutecomb by Lacute;
+    sub L caroncomb by Lcaron;
+    sub L cedillacomb by uni013B;
+    sub N acutecomb by Nacute;
+    sub N tildecomb by Ntilde;
+    sub N caroncomb by Ncaron;
+    sub N cedillacomb by uni0145;
+    sub O gravecomb by Ograve;
+    sub O acutecomb by Oacute;
+    sub O circumflexcomb by Ocircumflex;
+    sub O tildecomb by Otilde;
+    sub O dieresiscomb by Odieresis;
+    sub O hungarumlautcomb by Ohungarumlaut;
+    sub R acutecomb by Racute;
+    sub R caroncomb by Rcaron;
+    sub S acutecomb by Sacute;
+    sub S caroncomb by Scaron;
+    sub S commaaccentcomb by uni0218;
+    sub S cedillacomb by Scedilla;
+    sub T caroncomb by Tcaron;
+    sub T commaaccentcomb by uni021A;
+    sub U gravecomb by Ugrave;
+    sub U acutecomb by Uacute;
+    sub U circumflexcomb by Ucircumflex;
+    sub U macroncomb by Umacron;
+    sub U dieresiscomb by Udieresis;
+    sub U ringcomb by Uring;
+    sub U hungarumlautcomb by Uhungarumlaut;
+    sub U ogonekcomb by Uogonek;
+    sub W gravecomb by Wgrave;
+    sub W acutecomb by Wacute;
+    sub W circumflexcomb by Wcircumflex;
+    sub W dieresiscomb by Wdieresis;
+    sub Y gravecomb by Ygrave;
+    sub Y acutecomb by Yacute;
+    sub Y circumflexcomb by Ycircumflex;
+    sub Y dieresiscomb by Ydieresis;
+    sub Z acutecomb by Zacute;
+    sub Z dotaccentcomb by Zdotaccent;
+    sub Z caroncomb by Zcaron;
+    sub a gravecomb by agrave;
+    sub a acutecomb by aacute;
+    sub a circumflexcomb by acircumflex;
+    sub a tildecomb by atilde;
+    sub a macroncomb by amacron;
+    sub a brevecomb by abreve;
+    sub a dieresiscomb by adieresis;
+    sub a ringcomb by aring;
+    sub a ogonekcomb by aogonek;
+    sub c acutecomb by cacute;
+    sub c dotaccentcomb by cdotaccent;
+    sub c caroncomb by ccaron;
+    sub c cedillacomb by ccedilla;
+    sub d caroncomb by dcaron;
+    sub e gravecomb by egrave;
+    sub e acutecomb by eacute;
+    sub e circumflexcomb by ecircumflex;
+    sub e macroncomb by emacron;
+    sub e dotaccentcomb by edotaccent;
+    sub e dieresiscomb by edieresis;
+    sub e caroncomb by ecaron;
+    sub e ogonekcomb by eogonek;
+    sub g brevecomb by gbreve;
+    sub g dotaccentcomb by gdotaccent;
+    sub g cedillacomb by uni0123;
+    sub i gravecomb by igrave;
+    sub i acutecomb by iacute;
+    sub i circumflexcomb by icircumflex;
+    sub i macroncomb by imacron;
+    sub i dieresiscomb by idieresis;
+    sub i ogonekcomb by iogonek;
+    sub k cedillacomb by uni0137;
+    sub l acutecomb by lacute;
+    sub l caroncomb by lcaron;
+    sub l cedillacomb by uni013C;
+    sub n acutecomb by nacute;
+    sub n tildecomb by ntilde;
+    sub n caroncomb by ncaron;
+    sub n cedillacomb by uni0146;
+    sub o gravecomb by ograve;
+    sub o acutecomb by oacute;
+    sub o circumflexcomb by ocircumflex;
+    sub o tildecomb by otilde;
+    sub o dieresiscomb by odieresis;
+    sub o hungarumlautcomb by ohungarumlaut;
+    sub r acutecomb by racute;
+    sub r caroncomb by rcaron;
+    sub s acutecomb by sacute;
+    sub s caroncomb by scaron;
+    sub s commaaccentcomb by uni0219;
+    sub s cedillacomb by scedilla;
+    sub t caroncomb by tcaron;
+    sub t commaaccentcomb by uni021B;
+    sub u gravecomb by ugrave;
+    sub u acutecomb by uacute;
+    sub u circumflexcomb by ucircumflex;
+    sub u macroncomb by umacron;
+    sub u dieresiscomb by udieresis;
+    sub u ringcomb by uring;
+    sub u hungarumlautcomb by uhungarumlaut;
+    sub u ogonekcomb by uogonek;
+    sub w gravecomb by wgrave;
+    sub w acutecomb by wacute;
+    sub w circumflexcomb by wcircumflex;
+    sub w dieresiscomb by wdieresis;
+    sub y gravecomb by ygrave;
+    sub y acutecomb by yacute;
+    sub y circumflexcomb by ycircumflex;
+    sub y dieresiscomb by ydieresis;
+    sub z acutecomb by zacute;
+    sub z dotaccentcomb by zdotaccent;
+    sub z caroncomb by zcaron;
+} LigatureSubstitution4;
+
+lookup SingleSubstitution6 {
+    lookupflag 0;
+    ;
+    # Original source: 5 
+    sub i by dotlessi;
+    sub j by uni0237;
+    sub iogonek by iogonek.dotless;
+} SingleSubstitution6;
+
+lookup ChainedContextualGSUB5 {
+    lookupflag 0;
+    ;
+    # Original source: 4 
+    sub [i j iogonek]' lookup SingleSubstitution6 @class1;
+} ChainedContextualGSUB5;
+
+lookup SingleSubstitution9 {
+    lookupflag 0;
+    ;
+    # Original source: 8 
+    sub periodcentered by periodcentered.loclCAT.case;
+} SingleSubstitution9;
+
+lookup SingleSubstitution8 {
+    lookupflag 0;
+    ;
+    # Original source: 7 
+    sub periodcentered by periodcentered.loclCAT;
+} SingleSubstitution8;
+
+lookup ChainedContextualGSUB7 {
+    lookupflag 0;
+    ;
+    # Original source: 6 
+    sub l periodcentered' lookup SingleSubstitution8 l;
+    sub L periodcentered' lookup SingleSubstitution9 L;
+} ChainedContextualGSUB7;
+
+lookup SingleSubstitution10 {
+    lookupflag 0;
+    ;
+    # Original source: 9 
+    sub i by idotaccent;
+} SingleSubstitution10;
+
+lookup SingleSubstitution11 {
+    lookupflag 0;
+    ;
+    # Original source: 10 
+    sub i by idotaccent;
+} SingleSubstitution11;
+
+lookup PairPositioning1 {
+    lookupflag IgnoreMarks;
+    ;
+    pos A V -34;
+    pos A seven -53;
+    pos A quotedblright -27;
+    pos A quoteright -27;
+    pos Aacute V -34;
+    pos Aacute seven -53;
+    pos Aacute quotedblright -27;
+    pos Aacute quoteright -27;
+    pos Adieresis V -34;
+    pos Adieresis seven -53;
+    pos Adieresis quotedblright -27;
+    pos Adieresis quoteright -27;
+    pos B V -34;
+    pos B s -15;
+    pos B seven -53;
+    pos B period -25;
+    pos B comma -25;
+    pos B ellipsis -25;
+    pos B quotedblright -27;
+    pos B quoteright -27;
+    pos B scaron -15;
+    pos B Dcroat -20;
+    pos B st -15;
+    pos C v -20;
+    pos C four -17;
+    pos C Dcroat -50;
+    pos D V -34;
+    pos D seven -53;
+    pos D period -25;
+    pos D comma -25;
+    pos D ellipsis -25;
+    pos D quotedblright -27;
+    pos D quoteright -27;
+    pos E v -20;
+    pos E four -17;
+    pos E Dcroat -50;
+    pos F J -300;
+    pos F a -50;
+    pos F c -50;
+    pos F d -50;
+    pos F e -50;
+    pos F f -50;
+    pos F g -50;
+    pos F o -50;
+    pos F q -50;
+    pos F r -50;
+    pos F s -50;
+    pos F fi -50;
+    pos F fl -50;
+    pos F four -16;
+    pos F period -50;
+    pos F comma -50;
+    pos F ellipsis -50;
+    pos F question -50;
+    pos F adieresis -50;
+    pos F edieresis -50;
+    pos F odieresis -50;
+    pos F atilde -50;
+    pos F otilde -50;
+    pos F aring -50;
+    pos F aacute -50;
+    pos F eacute -50;
+    pos F oacute -50;
+    pos F agrave -50;
+    pos F egrave -50;
+    pos F ograve -50;
+    pos F acircumflex -50;
+    pos F ecircumflex -50;
+    pos F ocircumflex -50;
+    pos F ae -50;
+    pos F oe -50;
+    pos F ccedilla -50;
+    pos F oslash -50;
+    pos F scaron -50;
+    pos F zeroinferior -60;
+    pos F oneinferior -50;
+    pos F twoinferior -50;
+    pos F threeinferior -50;
+    pos F fourinferior -65;
+    pos F fiveinferior -50;
+    pos F sixinferior -60;
+    pos F sevensuperior -10;
+    pos F seveninferior -50;
+    pos F eightinferior -60;
+    pos F nineinferior -60;
+    pos F ff -50;
+    pos F ffi -50;
+    pos F ffl -50;
+    pos F Dcroat -50;
+    pos F dcroat -50;
+    pos F ecircumflexbelowdot -50;
+    pos F st -50;
+    pos F ebelowdot -50;
+    pos G T -50;
+    pos G V -50;
+    pos G v -24;
+    pos G seven -50;
+    pos G period -25;
+    pos G comma -25;
+    pos G ellipsis -25;
+    pos G quotedblright -60;
+    pos G quoteright -60;
+    pos J period -25;
+    pos J comma -25;
+    pos J ellipsis -25;
+    pos J sevensuperior -10;
+    pos K four -6;
+    pos K Dcroat -40;
+    pos L T -200;
+    pos L V -112;
+    pos L Y -106;
+    pos L v -99;
+    pos L four -200;
+    pos L seven -200;
+    pos L nine -100;
+    pos L quotedblright -50;
+    pos L quoteright -50;
+    pos L Ydieresis -106;
+    pos L Yacute -106;
+    pos L Dcroat -50;
+    pos M V -34;
+    pos M seven -53;
+    pos M quotedblright -27;
+    pos M quoteright -27;
+    pos N V -31;
+    pos N seven -43;
+    pos N quotedblright -20;
+    pos N quoteright -20;
+    pos O V -34;
+    pos O seven -53;
+    pos O period -25;
+    pos O comma -25;
+    pos O ellipsis -25;
+    pos O quotedblright -27;
+    pos O quoteright -27;
+    pos P J -56;
+    pos P V -34;
+    pos P two -13;
+    pos P seven -53;
+    pos P period -200;
+    pos P comma -200;
+    pos P ellipsis -200;
+    pos P question -10;
+    pos P quotedblright -27;
+    pos P quoteright -27;
+    pos Q V -34;
+    pos Q seven -53;
+    pos Q period -25;
+    pos Q comma -25;
+    pos Q ellipsis -25;
+    pos Q quotedblright -27;
+    pos Q quoteright -27;
+    pos R V -34;
+    pos R seven -53;
+    pos R quotedblright -27;
+    pos R quoteright -27;
+    pos R Dcroat -20;
+    pos S S -50;
+    pos S T -50;
+    pos S V -50;
+    pos S Y -10;
+    pos S s -15;
+    pos S v -68;
+    pos S four -50;
+    pos S five -50;
+    pos S seven -50;
+    pos S nine -50;
+    pos S period -25;
+    pos S comma -25;
+    pos S ellipsis -25;
+    pos S quotedblright -60;
+    pos S quoteright -60;
+    pos S Ydieresis -10;
+    pos S Yacute -10;
+    pos S Scaron -50;
+    pos S scaron -15;
+    pos S Dcroat -20;
+    pos S st -15;
+    pos T J -204;
+    pos T a -204;
+    pos T c -204;
+    pos T d -204;
+    pos T e -204;
+    pos T f -204;
+    pos T g -204;
+    pos T m -204;
+    pos T n -204;
+    pos T o -204;
+    pos T p -204;
+    pos T q -204;
+    pos T r -204;
+    pos T s -204;
+    pos T u -204;
+    pos T v -204;
+    pos T w -204;
+    pos T x -204;
+    pos T y -204;
+    pos T z -204;
+    pos T fi -204;
+    pos T fl -204;
+    pos T four -20;
+    pos T period -50;
+    pos T comma -50;
+    pos T ellipsis -50;
+    pos T question -50;
+    pos T adieresis -150;
+    pos T edieresis -150;
+    pos T odieresis -150;
+    pos T udieresis -150;
+    pos T ydieresis -100;
+    pos T atilde -100;
+    pos T ntilde -100;
+    pos T otilde -100;
+    pos T aring -204;
+    pos T uring -204;
+    pos T aacute -150;
+    pos T eacute -204;
+    pos T iacute -40;
+    pos T oacute -204;
+    pos T uacute -204;
+    pos T yacute -150;
+    pos T agrave -150;
+    pos T egrave -150;
+    pos T igrave 61;
+    pos T ograve -150;
+    pos T ugrave -150;
+    pos T acircumflex -170;
+    pos T ecircumflex -170;
+    pos T icircumflex 48;
+    pos T ocircumflex -170;
+    pos T ucircumflex -170;
+    pos T ae -204;
+    pos T oe -204;
+    pos T ccedilla -204;
+    pos T oslash -179;
+    pos T scaron -130;
+    pos T zcaron -120;
+    pos T dotlessi -205;
+    pos T zeroinferior -200;
+    pos T oneinferior -200;
+    pos T twoinferior -200;
+    pos T threeinferior -200;
+    pos T fourinferior -200;
+    pos T fiveinferior -200;
+    pos T sixinferior -200;
+    pos T sevensuperior -6;
+    pos T seveninferior -200;
+    pos T eightinferior -200;
+    pos T nineinferior -200;
+    pos T ff -204;
+    pos T ffi -204;
+    pos T ffl -204;
+    pos T Dcroat -50;
+    pos T dcroat -200;
+    pos T ecircumflexbelowdot -200;
+    pos T st -204;
+    pos T amacron -205;
+    pos T abreve -140;
+    pos T aogonek -205;
+    pos T cacute -205;
+    pos T cdotaccent -205;
+    pos T ccaron -130;
+    pos T dcaron -205;
+    pos T emacron -205;
+    pos T edotaccent -205;
+    pos T eogonek -205;
+    pos T ecaron -130;
+    pos T gbreve -140;
+    pos T gdotaccent -205;
+    pos T uni0123 -205;
+    pos T nacute -205;
+    pos T uni0146 -205;
+    pos T ncaron -130;
+    pos T ohungarumlaut -205;
+    pos T racute -205;
+    pos T rcaron -100;
+    pos T sacute -205;
+    pos T scedilla -205;
+    pos T uni0219 -205;
+    pos T umacron -205;
+    pos T uhungarumlaut -150;
+    pos T uogonek -205;
+    pos T wcircumflex -205;
+    pos T wgrave -205;
+    pos T wacute -205;
+    pos T wdieresis -205;
+    pos T ycircumflex -130;
+    pos T ygrave -155;
+    pos T zacute -205;
+    pos T zdotaccent -205;
+    pos T uni0237 -205;
+    pos T ebelowdot -204;
+    pos V A -34;
+    pos V Aacute -34;
+    pos V Adieresis -34;
+    pos V C -31;
+    pos V E -34;
+    pos V F -34;
+    pos V G -34;
+    pos V J -103;
+    pos V O -34;
+    pos V Q -34;
+    pos V S -34;
+    pos V a -71;
+    pos V c -68;
+    pos V d -71;
+    pos V e -71;
+    pos V f -72;
+    pos V g -71;
+    pos V i -4;
+    pos V j -4;
+    pos V m -37;
+    pos V n -37;
+    pos V o -71;
+    pos V p -37;
+    pos V q -71;
+    pos V r -71;
+    pos V s -70;
+    pos V u -37;
+    pos V v -37;
+    pos V w -37;
+    pos V x -37;
+    pos V y -37;
+    pos V z -37;
+    pos V fi -72;
+    pos V fl -72;
+    pos V zero -34;
+    pos V four -50;
+    pos V six -34;
+    pos V eight -34;
+    pos V nine -34;
+    pos V period -50;
+    pos V comma -50;
+    pos V ellipsis -50;
+    pos V question -52;
+    pos V quotedblright -12;
+    pos V quoteright -12;
+    pos V Edieresis -34;
+    pos V Odieresis -34;
+    pos V adieresis -71;
+    pos V edieresis -71;
+    pos V odieresis -71;
+    pos V udieresis -37;
+    pos V ydieresis -37;
+    pos V Atilde -34;
+    pos V Otilde -34;
+    pos V atilde -71;
+    pos V ntilde -37;
+    pos V otilde -71;
+    pos V Aring -34;
+    pos V aring -71;
+    pos V uring -37;
+    pos V Eacute -34;
+    pos V Oacute -34;
+    pos V aacute -71;
+    pos V eacute -71;
+    pos V iacute -4;
+    pos V oacute -71;
+    pos V uacute -37;
+    pos V yacute -37;
+    pos V Agrave -34;
+    pos V Egrave -34;
+    pos V Ograve -34;
+    pos V agrave -71;
+    pos V egrave -71;
+    pos V igrave -4;
+    pos V ograve -71;
+    pos V ugrave -37;
+    pos V Acircumflex -34;
+    pos V Ecircumflex -34;
+    pos V Ocircumflex -34;
+    pos V acircumflex -71;
+    pos V ecircumflex -71;
+    pos V icircumflex -4;
+    pos V ocircumflex -71;
+    pos V ucircumflex -37;
+    pos V AE -35;
+    pos V ae -71;
+    pos V OE -35;
+    pos V oe -71;
+    pos V Ccedilla -31;
+    pos V ccedilla -68;
+    pos V oslash -70;
+    pos V Scaron -34;
+    pos V scaron -70;
+    pos V zcaron -37;
+    pos V dotlessi -50;
+    pos V ff -72;
+    pos V ffi -72;
+    pos V ffl -72;
+    pos V Dcroat -60;
+    pos V dcroat -70;
+    pos V Ecircumflexbelowdot -35;
+    pos V ecircumflexbelowdot -70;
+    pos V st -70;
+    pos V amacron -70;
+    pos V abreve -70;
+    pos V aogonek -70;
+    pos V cacute -70;
+    pos V cdotaccent -70;
+    pos V ccaron -70;
+    pos V dcaron -70;
+    pos V emacron -70;
+    pos V edotaccent -70;
+    pos V eogonek -70;
+    pos V ecaron -70;
+    pos V gbreve -70;
+    pos V gdotaccent -70;
+    pos V uni0123 -70;
+    pos V nacute -35;
+    pos V uni0146 -35;
+    pos V ncaron -35;
+    pos V ohungarumlaut -70;
+    pos V racute -70;
+    pos V rcaron -70;
+    pos V sacute -70;
+    pos V scedilla -70;
+    pos V uni0219 -70;
+    pos V umacron -35;
+    pos V uhungarumlaut -35;
+    pos V uogonek -35;
+    pos V wcircumflex -35;
+    pos V wgrave -35;
+    pos V wacute -35;
+    pos V wdieresis -35;
+    pos V ycircumflex -35;
+    pos V ygrave -35;
+    pos V zacute -35;
+    pos V zdotaccent -35;
+    pos V uni0237 -35;
+    pos V Ebelowdot -34;
+    pos V ebelowdot -71;
+    pos X four -6;
+    pos X Dcroat -40;
+    pos Y J -51;
+    pos Y period -150;
+    pos Y comma -150;
+    pos Y ellipsis -150;
+    pos Z four -17;
+    pos Z Dcroat -50;
+    pos a T -204;
+    pos a V -71;
+    pos a v -43;
+    pos a four -13;
+    pos a seven -300;
+    pos a nine -12;
+    pos a quotedblright -60;
+    pos a quoteright -60;
+    pos a idieresis -60;
+    pos a igrave -30;
+    pos a icircumflex -20;
+    pos b S -10;
+    pos b T -204;
+    pos b V -71;
+    pos b v -43;
+    pos b four -13;
+    pos b five -12;
+    pos b seven -300;
+    pos b nine -12;
+    pos b period -25;
+    pos b comma -25;
+    pos b ellipsis -25;
+    pos b quotedblright -60;
+    pos b quoteright -60;
+    pos b idieresis -60;
+    pos b igrave -30;
+    pos b icircumflex -20;
+    pos b Scaron -10;
+    pos b st -10;
+    pos c T -204;
+    pos c V -37;
+    pos c seven -300;
+    pos c quotedblright -60;
+    pos c quoteright -60;
+    pos c idieresis -60;
+    pos c igrave -30;
+    pos c icircumflex -20;
+    pos d period -25;
+    pos d comma -25;
+    pos d ellipsis -25;
+    pos e J -50;
+    pos e T -204;
+    pos e V -71;
+    pos e v -43;
+    pos e four -13;
+    pos e seven -300;
+    pos e nine -12;
+    pos e period -10;
+    pos e comma -10;
+    pos e ellipsis -10;
+    pos e question -10;
+    pos e quotedblright -60;
+    pos e quoteright -60;
+    pos e idieresis -60;
+    pos e igrave -30;
+    pos e icircumflex -20;
+    pos f J -100;
+    pos f T -204;
+    pos f V -37;
+    pos f Z -20;
+    pos f a -50;
+    pos f c -50;
+    pos f d -50;
+    pos f e -50;
+    pos f f -50;
+    pos f g -50;
+    pos f o -50;
+    pos f q -50;
+    pos f r -50;
+    pos f s -50;
+    pos f fi -50;
+    pos f fl -50;
+    pos f two -100;
+    pos f three -10;
+    pos f four -14;
+    pos f seven -300;
+    pos f period -100;
+    pos f comma -100;
+    pos f ellipsis -100;
+    pos f question -50;
+    pos f quotedblright -60;
+    pos f quoteright -60;
+    pos f adieresis -50;
+    pos f edieresis -50;
+    pos f odieresis -50;
+    pos f atilde -50;
+    pos f otilde -50;
+    pos f aring -50;
+    pos f aacute -50;
+    pos f eacute -50;
+    pos f oacute -50;
+    pos f agrave -50;
+    pos f egrave -50;
+    pos f ograve -50;
+    pos f acircumflex -50;
+    pos f ecircumflex -50;
+    pos f icircumflex -40;
+    pos f ocircumflex -50;
+    pos f threesuperior -5;
+    pos f ae -50;
+    pos f oe -50;
+    pos f ccedilla -40;
+    pos f oslash -45;
+    pos f scaron -50;
+    pos f Zcaron -20;
+    pos f zeroinferior -100;
+    pos f oneinferior -100;
+    pos f twoinferior -100;
+    pos f threeinferior -100;
+    pos f foursuperior -47;
+    pos f fourinferior -100;
+    pos f fivesuperior -35;
+    pos f fiveinferior -100;
+    pos f sixinferior -100;
+    pos f sevensuperior -150;
+    pos f seveninferior -110;
+    pos f eightinferior -100;
+    pos f ninesuperior -47;
+    pos f nineinferior -100;
+    pos f ff -50;
+    pos f ffi -50;
+    pos f ffl -50;
+    pos f Dcroat -50;
+    pos f dcroat -50;
+    pos f ecircumflexbelowdot -50;
+    pos f st -50;
+    pos f ebelowdot -50;
+    pos g T -204;
+    pos g V -71;
+    pos g v -43;
+    pos g four -13;
+    pos g seven -300;
+    pos g nine -12;
+    pos g quotedblright -60;
+    pos g quoteright -60;
+    pos g idieresis -60;
+    pos g igrave -30;
+    pos g icircumflex -20;
+    pos h T -204;
+    pos h V -71;
+    pos h v -43;
+    pos h four -13;
+    pos h seven -300;
+    pos h nine -12;
+    pos h quotedblright -60;
+    pos h quoteright -60;
+    pos h idieresis -60;
+    pos h igrave -30;
+    pos h icircumflex -20;
+    pos i F -4;
+    pos i J -4;
+    pos i V -11;
+    pos i f -4;
+    pos i s -5;
+    pos i v -4;
+    pos i fi -4;
+    pos i fl -4;
+    pos i scaron -5;
+    pos i ff -4;
+    pos i ffi -4;
+    pos i ffl -4;
+    pos i st -5;
+    pos j F -4;
+    pos j J -4;
+    pos j V -11;
+    pos j f -4;
+    pos j s -5;
+    pos j v -4;
+    pos j fi -4;
+    pos j fl -4;
+    pos j quotedblright 30;
+    pos j quoteright 30;
+    pos j idieresis 14;
+    pos j scaron -5;
+    pos j ff -4;
+    pos j ffi -4;
+    pos j ffl -4;
+    pos j st -5;
+    pos k J -3;
+    pos k T -204;
+    pos k V -37;
+    pos k seven -300;
+    pos k quotedblright -60;
+    pos k quoteright -60;
+    pos m T -204;
+    pos m V -71;
+    pos m v -43;
+    pos m four -13;
+    pos m seven -300;
+    pos m nine -12;
+    pos m quotedblright -60;
+    pos m quoteright -60;
+    pos m idieresis -60;
+    pos m igrave -30;
+    pos m icircumflex -20;
+    pos n T -204;
+    pos n V -71;
+    pos n v -43;
+    pos n four -13;
+    pos n seven -300;
+    pos n nine -12;
+    pos n quotedblright -60;
+    pos n quoteright -60;
+    pos n idieresis -60;
+    pos n igrave -30;
+    pos n icircumflex -20;
+    pos o S -10;
+    pos o T -204;
+    pos o V -71;
+    pos o v -43;
+    pos o four -13;
+    pos o five -12;
+    pos o seven -300;
+    pos o nine -12;
+    pos o period -25;
+    pos o comma -25;
+    pos o ellipsis -25;
+    pos o quotedblright -60;
+    pos o quoteright -60;
+    pos o idieresis -60;
+    pos o igrave -30;
+    pos o icircumflex -20;
+    pos o Scaron -10;
+    pos o st -10;
+    pos p S -10;
+    pos p T -204;
+    pos p V -71;
+    pos p v -43;
+    pos p four -13;
+    pos p five -12;
+    pos p seven -300;
+    pos p nine -12;
+    pos p period -25;
+    pos p comma -25;
+    pos p ellipsis -25;
+    pos p quotedblright -60;
+    pos p quoteright -60;
+    pos p idieresis -60;
+    pos p igrave -30;
+    pos p icircumflex -20;
+    pos p Scaron -10;
+    pos p st -10;
+    pos q T -204;
+    pos q V -71;
+    pos q v -43;
+    pos q four -13;
+    pos q seven -300;
+    pos q nine -12;
+    pos q quotedblright -60;
+    pos q quoteright -60;
+    pos q idieresis -60;
+    pos q igrave -30;
+    pos q icircumflex -20;
+    pos r J -250;
+    pos r T -205;
+    pos r V -37;
+    pos r a -50;
+    pos r c -50;
+    pos r d -50;
+    pos r e -50;
+    pos r f -50;
+    pos r g -50;
+    pos r o -50;
+    pos r q -50;
+    pos r r -50;
+    pos r s -50;
+    pos r fi -50;
+    pos r fl -50;
+    pos r two -105;
+    pos r three -10;
+    pos r four -15;
+    pos r seven -300;
+    pos r period -200;
+    pos r comma -200;
+    pos r ellipsis -200;
+    pos r question -60;
+    pos r quotedblright -30;
+    pos r quoteright -30;
+    pos r adieresis -50;
+    pos r edieresis -50;
+    pos r odieresis -50;
+    pos r atilde -50;
+    pos r otilde -50;
+    pos r aring -50;
+    pos r aacute -50;
+    pos r eacute -50;
+    pos r oacute -50;
+    pos r agrave -50;
+    pos r egrave -50;
+    pos r ograve -50;
+    pos r acircumflex -50;
+    pos r ecircumflex -50;
+    pos r ocircumflex -50;
+    pos r ae -50;
+    pos r oe -50;
+    pos r ccedilla -50;
+    pos r oslash -50;
+    pos r scaron -50;
+    pos r ff -50;
+    pos r ffi -50;
+    pos r ffl -50;
+    pos r Dcroat -50;
+    pos r dcroat -50;
+    pos r ecircumflexbelowdot -50;
+    pos r st -50;
+    pos r ebelowdot -50;
+    pos s T -204;
+    pos s V -37;
+    pos s s -55;
+    pos s four -14;
+    pos s seven -300;
+    pos s period -25;
+    pos s comma -25;
+    pos s ellipsis -25;
+    pos s question -10;
+    pos s quotedblright -30;
+    pos s quoteright -30;
+    pos s scaron -55;
+    pos s Dcroat -50;
+    pos s st -55;
+    pos t J -200;
+    pos t T -204;
+    pos t V -37;
+    pos t two -24;
+    pos t seven -163;
+    pos t period -180;
+    pos t comma -180;
+    pos t ellipsis -180;
+    pos t question -30;
+    pos t quotedblright -20;
+    pos t quoteright -20;
+    pos u T -204;
+    pos u V -37;
+    pos u seven -300;
+    pos u quotedblright -10;
+    pos u quoteright -10;
+    pos u idieresis -60;
+    pos u igrave -30;
+    pos u icircumflex -20;
+    pos v J -87;
+    pos v T -204;
+    pos v V -37;
+    pos v Z -20;
+    pos v a -43;
+    pos v c -39;
+    pos v d -43;
+    pos v e -43;
+    pos v f -44;
+    pos v g -43;
+    pos v o -43;
+    pos v q -43;
+    pos v r -43;
+    pos v s -43;
+    pos v fi -44;
+    pos v fl -44;
+    pos v two -68;
+    pos v three -20;
+    pos v four -16;
+    pos v seven -310;
+    pos v period -50;
+    pos v comma -50;
+    pos v ellipsis -50;
+    pos v question -52;
+    pos v quotedblright -10;
+    pos v quoteright -10;
+    pos v adieresis -43;
+    pos v edieresis -43;
+    pos v odieresis -43;
+    pos v atilde -43;
+    pos v otilde -43;
+    pos v aring -43;
+    pos v aacute -43;
+    pos v eacute -43;
+    pos v oacute -43;
+    pos v agrave -43;
+    pos v egrave -43;
+    pos v ograve -43;
+    pos v acircumflex -43;
+    pos v ecircumflex -43;
+    pos v ocircumflex -43;
+    pos v ae -43;
+    pos v oe -43;
+    pos v ccedilla -39;
+    pos v oslash -40;
+    pos v scaron -43;
+    pos v Zcaron -20;
+    pos v dotlessi -10;
+    pos v ff -44;
+    pos v ffi -44;
+    pos v ffl -44;
+    pos v Dcroat -50;
+    pos v dcroat -50;
+    pos v ecircumflexbelowdot -45;
+    pos v st -43;
+    pos v ebelowdot -43;
+    pos w T -204;
+    pos w V -37;
+    pos w seven -300;
+    pos w quotedblright -10;
+    pos w quoteright -10;
+    pos w idieresis -60;
+    pos w igrave -30;
+    pos w icircumflex -20;
+    pos x J -3;
+    pos x T -204;
+    pos x V -37;
+    pos x seven -300;
+    pos x quotedblright -10;
+    pos x quoteright -10;
+    pos x idieresis -60;
+    pos x igrave -30;
+    pos x icircumflex -20;
+    pos y T -204;
+    pos y V -37;
+    pos y seven -300;
+    pos y quotedblright -10;
+    pos y quoteright -10;
+    pos y idieresis -60;
+    pos y igrave -30;
+    pos y icircumflex -20;
+    pos z T -204;
+    pos z V -37;
+    pos z seven -300;
+    pos z quotedblright -10;
+    pos z quoteright -10;
+    pos z idieresis -60;
+    pos z igrave -30;
+    pos z icircumflex -20;
+    pos fi F -4;
+    pos fi J -4;
+    pos fi V -11;
+    pos fi f -4;
+    pos fi s -5;
+    pos fi v -4;
+    pos fi fi -4;
+    pos fi fl -4;
+    pos fi scaron -5;
+    pos fi ff -4;
+    pos fi ffi -4;
+    pos fi ffl -4;
+    pos fi st -5;
+    pos zero V -34;
+    pos zero seven -53;
+    pos zero period -25;
+    pos zero comma -25;
+    pos zero ellipsis -25;
+    pos zero quotedblright -27;
+    pos zero quoteright -27;
+    pos one V -34;
+    pos one seven -53;
+    pos one quotedblright -27;
+    pos one quoteright -27;
+    pos two J -50;
+    pos two V -34;
+    pos two a -13;
+    pos two c -9;
+    pos two d -13;
+    pos two e -13;
+    pos two f -13;
+    pos two g -13;
+    pos two o -13;
+    pos two q -13;
+    pos two r -13;
+    pos two s -13;
+    pos two fi -13;
+    pos two fl -13;
+    pos two two -50;
+    pos two seven -53;
+    pos two period -50;
+    pos two comma -50;
+    pos two ellipsis -50;
+    pos two question -50;
+    pos two quotedblright -27;
+    pos two quoteright -27;
+    pos two adieresis -13;
+    pos two edieresis -13;
+    pos two odieresis -13;
+    pos two atilde -13;
+    pos two otilde -13;
+    pos two aring -13;
+    pos two aacute -13;
+    pos two eacute -13;
+    pos two oacute -13;
+    pos two agrave -13;
+    pos two egrave -13;
+    pos two ograve -13;
+    pos two acircumflex -13;
+    pos two ecircumflex -13;
+    pos two ocircumflex -13;
+    pos two ae -13;
+    pos two oe -13;
+    pos two ccedilla -9;
+    pos two oslash -10;
+    pos two scaron -13;
+    pos two ff -13;
+    pos two ffi -13;
+    pos two ffl -13;
+    pos two Dcroat -10;
+    pos two dcroat -15;
+    pos two ecircumflexbelowdot -15;
+    pos two st -13;
+    pos two ebelowdot -13;
+    pos three V -34;
+    pos three s -10;
+    pos three seven -53;
+    pos three period -25;
+    pos three comma -25;
+    pos three ellipsis -25;
+    pos three quotedblright -27;
+    pos three quoteright -27;
+    pos three scaron -10;
+    pos three st -10;
+    pos five S -50;
+    pos five T -50;
+    pos five V -50;
+    pos five s -10;
+    pos five v -50;
+    pos five four -50;
+    pos five five -50;
+    pos five seven -50;
+    pos five nine -50;
+    pos five period -25;
+    pos five comma -25;
+    pos five ellipsis -25;
+    pos five quotedblright -50;
+    pos five quoteright -50;
+    pos five Scaron -50;
+    pos five scaron -10;
+    pos five Dcroat -10;
+    pos five st -10;
+    pos six S -50;
+    pos six T -100;
+    pos six V -90;
+    pos six Y -10;
+    pos six s -12;
+    pos six v -68;
+    pos six x -3;
+    pos six four -50;
+    pos six five -50;
+    pos six seven -100;
+    pos six nine -50;
+    pos six period -25;
+    pos six comma -25;
+    pos six ellipsis -25;
+    pos six quotedblright -110;
+    pos six quoteright -110;
+    pos six Ydieresis -10;
+    pos six Yacute -10;
+    pos six Scaron -50;
+    pos six scaron -12;
+    pos six Dcroat -10;
+    pos six st -12;
+    pos seven V -34;
+    pos seven seven -53;
+    pos seven quotedblright -27;
+    pos seven quoteright -27;
+    pos eight V -34;
+    pos eight s -20;
+    pos eight seven -53;
+    pos eight period -25;
+    pos eight comma -25;
+    pos eight ellipsis -25;
+    pos eight quotedblright -27;
+    pos eight quoteright -27;
+    pos eight scaron -20;
+    pos eight Dcroat -20;
+    pos eight st -20;
+    pos nine V -34;
+    pos nine seven -53;
+    pos nine period -25;
+    pos nine comma -25;
+    pos nine ellipsis -25;
+    pos nine quotedblright -27;
+    pos nine quoteright -27;
+    pos period C -25;
+    pos period E -25;
+    pos period G -25;
+    pos period J -25;
+    pos period O -25;
+    pos period Q -25;
+    pos period S -10;
+    pos period T -200;
+    pos period U -25;
+    pos period V -130;
+    pos period W -25;
+    pos period Y -150;
+    pos period a -25;
+    pos period b -25;
+    pos period c -25;
+    pos period d -25;
+    pos period e -25;
+    pos period g -25;
+    pos period m -25;
+    pos period n -25;
+    pos period o -25;
+    pos period p -25;
+    pos period q -25;
+    pos period s -10;
+    pos period u -25;
+    pos period v -120;
+    pos period w -25;
+    pos period y -25;
+    pos period zero -25;
+    pos period four -200;
+    pos period five -10;
+    pos period six -25;
+    pos period seven -200;
+    pos period eight -25;
+    pos period nine -110;
+    pos period Edieresis -25;
+    pos period Odieresis -25;
+    pos period Udieresis -25;
+    pos period Ydieresis -150;
+    pos period adieresis -25;
+    pos period edieresis -25;
+    pos period odieresis -25;
+    pos period udieresis -25;
+    pos period ydieresis -25;
+    pos period Otilde -25;
+    pos period atilde -25;
+    pos period ntilde -25;
+    pos period otilde -25;
+    pos period Uring -25;
+    pos period aring -25;
+    pos period uring -25;
+    pos period Eacute -25;
+    pos period Oacute -25;
+    pos period Uacute -25;
+    pos period Yacute -150;
+    pos period aacute -25;
+    pos period eacute -25;
+    pos period oacute -25;
+    pos period uacute -25;
+    pos period yacute -25;
+    pos period Egrave -25;
+    pos period Ograve -25;
+    pos period Ugrave -25;
+    pos period agrave -25;
+    pos period egrave -25;
+    pos period ograve -25;
+    pos period ugrave -25;
+    pos period Ecircumflex -25;
+    pos period Ocircumflex -25;
+    pos period Ucircumflex -25;
+    pos period acircumflex -25;
+    pos period ecircumflex -25;
+    pos period ocircumflex -25;
+    pos period ucircumflex -25;
+    pos period ae -25;
+    pos period OE -25;
+    pos period oe -25;
+    pos period Ccedilla -25;
+    pos period ccedilla -25;
+    pos period oslash -25;
+    pos period Scaron -10;
+    pos period scaron -10;
+    pos period dcroat -25;
+    pos period Ecircumflexbelowdot -25;
+    pos period ecircumflexbelowdot -25;
+    pos period st -10;
+    pos period wcircumflex -25;
+    pos period wgrave -25;
+    pos period wacute -25;
+    pos period wdieresis -25;
+    pos period Ebelowdot -25;
+    pos period ebelowdot -25;
+    pos comma C -25;
+    pos comma E -25;
+    pos comma G -25;
+    pos comma J -25;
+    pos comma O -25;
+    pos comma Q -25;
+    pos comma S -10;
+    pos comma T -200;
+    pos comma U -25;
+    pos comma V -130;
+    pos comma W -25;
+    pos comma Y -150;
+    pos comma a -25;
+    pos comma b -25;
+    pos comma c -25;
+    pos comma d -25;
+    pos comma e -25;
+    pos comma g -25;
+    pos comma m -25;
+    pos comma n -25;
+    pos comma o -25;
+    pos comma p -25;
+    pos comma q -25;
+    pos comma s -10;
+    pos comma u -25;
+    pos comma v -120;
+    pos comma w -25;
+    pos comma y -25;
+    pos comma zero -25;
+    pos comma four -200;
+    pos comma five -10;
+    pos comma six -25;
+    pos comma seven -200;
+    pos comma eight -25;
+    pos comma nine -110;
+    pos comma Edieresis -25;
+    pos comma Odieresis -25;
+    pos comma Udieresis -25;
+    pos comma Ydieresis -150;
+    pos comma adieresis -25;
+    pos comma edieresis -25;
+    pos comma odieresis -25;
+    pos comma udieresis -25;
+    pos comma ydieresis -25;
+    pos comma Otilde -25;
+    pos comma atilde -25;
+    pos comma ntilde -25;
+    pos comma otilde -25;
+    pos comma Uring -25;
+    pos comma aring -25;
+    pos comma uring -25;
+    pos comma Eacute -25;
+    pos comma Oacute -25;
+    pos comma Uacute -25;
+    pos comma Yacute -150;
+    pos comma aacute -25;
+    pos comma eacute -25;
+    pos comma oacute -25;
+    pos comma uacute -25;
+    pos comma yacute -25;
+    pos comma Egrave -25;
+    pos comma Ograve -25;
+    pos comma Ugrave -25;
+    pos comma agrave -25;
+    pos comma egrave -25;
+    pos comma ograve -25;
+    pos comma ugrave -25;
+    pos comma Ecircumflex -25;
+    pos comma Ocircumflex -25;
+    pos comma Ucircumflex -25;
+    pos comma acircumflex -25;
+    pos comma ecircumflex -25;
+    pos comma ocircumflex -25;
+    pos comma ucircumflex -25;
+    pos comma ae -25;
+    pos comma OE -25;
+    pos comma oe -25;
+    pos comma Ccedilla -25;
+    pos comma ccedilla -25;
+    pos comma oslash -25;
+    pos comma Scaron -10;
+    pos comma scaron -10;
+    pos comma dcroat -25;
+    pos comma Ecircumflexbelowdot -25;
+    pos comma ecircumflexbelowdot -25;
+    pos comma st -10;
+    pos comma wcircumflex -25;
+    pos comma wgrave -25;
+    pos comma wacute -25;
+    pos comma wdieresis -25;
+    pos comma Ebelowdot -25;
+    pos comma ebelowdot -25;
+    pos exclamdown seven -12;
+    pos questiondown J -50;
+    pos questiondown V -20;
+    pos questiondown f -10;
+    pos questiondown r -10;
+    pos questiondown s -10;
+    pos questiondown v -25;
+    pos questiondown fi -10;
+    pos questiondown fl -10;
+    pos questiondown two -20;
+    pos questiondown seven -21;
+    pos questiondown quotedblright -4;
+    pos questiondown quoteright -4;
+    pos questiondown scaron -10;
+    pos questiondown ff -10;
+    pos questiondown ffi -10;
+    pos questiondown ffl -10;
+    pos questiondown st -10;
+    pos slash Idieresis 60;
+    pos parenleft Idieresis 60;
+    pos braceleft Idieresis 60;
+    pos bracketleft Idieresis 60;
+    pos quotedblleft A -5;
+    pos quotedblleft Aacute -5;
+    pos quotedblleft Adieresis -5;
+    pos quotedblleft C -3;
+    pos quotedblleft E -5;
+    pos quotedblleft F -5;
+    pos quotedblleft G -5;
+    pos quotedblleft J -150;
+    pos quotedblleft O -5;
+    pos quotedblleft Q -5;
+    pos quotedblleft S -5;
+    pos quotedblleft V -25;
+    pos quotedblleft a -60;
+    pos quotedblleft c -60;
+    pos quotedblleft d -60;
+    pos quotedblleft e -60;
+    pos quotedblleft f -60;
+    pos quotedblleft g -60;
+    pos quotedblleft i 20;
+    pos quotedblleft j 20;
+    pos quotedblleft m -10;
+    pos quotedblleft n -10;
+    pos quotedblleft o -60;
+    pos quotedblleft p -10;
+    pos quotedblleft q -60;
+    pos quotedblleft r -60;
+    pos quotedblleft s -60;
+    pos quotedblleft u -10;
+    pos quotedblleft v -10;
+    pos quotedblleft w -10;
+    pos quotedblleft x -10;
+    pos quotedblleft y -10;
+    pos quotedblleft z -10;
+    pos quotedblleft fi -60;
+    pos quotedblleft fl -60;
+    pos quotedblleft zero -5;
+    pos quotedblleft two -40;
+    pos quotedblleft four -25;
+    pos quotedblleft six -5;
+    pos quotedblleft seven -43;
+    pos quotedblleft eight -5;
+    pos quotedblleft nine -5;
+    pos quotedblleft question -50;
+    pos quotedblleft Edieresis -5;
+    pos quotedblleft Odieresis -5;
+    pos quotedblleft adieresis -80;
+    pos quotedblleft edieresis -80;
+    pos quotedblleft odieresis -80;
+    pos quotedblleft udieresis -7;
+    pos quotedblleft ydieresis -7;
+    pos quotedblleft Atilde -5;
+    pos quotedblleft Otilde -5;
+    pos quotedblleft atilde -80;
+    pos quotedblleft ntilde -7;
+    pos quotedblleft otilde -80;
+    pos quotedblleft Aring -5;
+    pos quotedblleft aring -80;
+    pos quotedblleft uring -7;
+    pos quotedblleft Eacute -5;
+    pos quotedblleft Oacute -5;
+    pos quotedblleft aacute -80;
+    pos quotedblleft eacute -80;
+    pos quotedblleft iacute -7;
+    pos quotedblleft oacute -80;
+    pos quotedblleft uacute -7;
+    pos quotedblleft yacute -7;
+    pos quotedblleft Agrave -5;
+    pos quotedblleft Egrave -5;
+    pos quotedblleft Ograve -5;
+    pos quotedblleft agrave -80;
+    pos quotedblleft egrave -80;
+    pos quotedblleft igrave -7;
+    pos quotedblleft ograve -80;
+    pos quotedblleft ugrave -7;
+    pos quotedblleft Acircumflex -5;
+    pos quotedblleft Ecircumflex -5;
+    pos quotedblleft Ocircumflex -5;
+    pos quotedblleft acircumflex -80;
+    pos quotedblleft ecircumflex -80;
+    pos quotedblleft ocircumflex -80;
+    pos quotedblleft ucircumflex -7;
+    pos quotedblleft twosuperior -5;
+    pos quotedblleft threesuperior -45;
+    pos quotedblleft AE -5;
+    pos quotedblleft ae -130;
+    pos quotedblleft OE -3;
+    pos quotedblleft oe -130;
+    pos quotedblleft Ccedilla -3;
+    pos quotedblleft ccedilla -80;
+    pos quotedblleft oslash -202;
+    pos quotedblleft germandbls -5;
+    pos quotedblleft Scaron -5;
+    pos quotedblleft scaron -80;
+    pos quotedblleft zcaron -7;
+    pos quotedblleft dotlessi -7;
+    pos quotedblleft foursuperior -5;
+    pos quotedblleft fivesuperior -5;
+    pos quotedblleft sevensuperior -55;
+    pos quotedblleft eightsuperior -10;
+    pos quotedblleft ninesuperior -5;
+    pos quotedblleft ff -60;
+    pos quotedblleft ffi -60;
+    pos quotedblleft ffl -60;
+    pos quotedblleft Dcroat -50;
+    pos quotedblleft dcroat -130;
+    pos quotedblleft Ecircumflexbelowdot -5;
+    pos quotedblleft ecircumflexbelowdot -80;
+    pos quotedblleft st -60;
+    pos quotedblleft amacron -60;
+    pos quotedblleft abreve -60;
+    pos quotedblleft aogonek -60;
+    pos quotedblleft cacute -60;
+    pos quotedblleft cdotaccent -60;
+    pos quotedblleft ccaron -60;
+    pos quotedblleft dcaron -60;
+    pos quotedblleft emacron -60;
+    pos quotedblleft edotaccent -60;
+    pos quotedblleft eogonek -60;
+    pos quotedblleft ecaron -60;
+    pos quotedblleft gbreve -60;
+    pos quotedblleft gdotaccent -60;
+    pos quotedblleft uni0123 -60;
+    pos quotedblleft imacron 20;
+    pos quotedblleft iogonek 20;
+    pos quotedblleft nacute -10;
+    pos quotedblleft uni0146 -10;
+    pos quotedblleft ncaron -10;
+    pos quotedblleft ohungarumlaut -60;
+    pos quotedblleft racute -60;
+    pos quotedblleft rcaron -60;
+    pos quotedblleft sacute -60;
+    pos quotedblleft scedilla -60;
+    pos quotedblleft uni0219 -60;
+    pos quotedblleft umacron -10;
+    pos quotedblleft uhungarumlaut -10;
+    pos quotedblleft uogonek -10;
+    pos quotedblleft wcircumflex -10;
+    pos quotedblleft wgrave -10;
+    pos quotedblleft wacute -10;
+    pos quotedblleft wdieresis -10;
+    pos quotedblleft ycircumflex -10;
+    pos quotedblleft ygrave -10;
+    pos quotedblleft zacute -10;
+    pos quotedblleft zdotaccent -10;
+    pos quotedblleft eth -30;
+    pos quotedblleft uni0237 -10;
+    pos quotedblleft iogonek.dotless 20;
+    pos quotedblleft Ebelowdot -5;
+    pos quotedblleft ebelowdot -60;
+    pos quoteleft A -5;
+    pos quoteleft Aacute -5;
+    pos quoteleft Adieresis -5;
+    pos quoteleft C -3;
+    pos quoteleft E -5;
+    pos quoteleft F -5;
+    pos quoteleft G -5;
+    pos quoteleft J -150;
+    pos quoteleft O -5;
+    pos quoteleft Q -5;
+    pos quoteleft S -5;
+    pos quoteleft V -25;
+    pos quoteleft a -60;
+    pos quoteleft c -60;
+    pos quoteleft d -60;
+    pos quoteleft e -60;
+    pos quoteleft f -60;
+    pos quoteleft g -60;
+    pos quoteleft i 20;
+    pos quoteleft j 20;
+    pos quoteleft m -10;
+    pos quoteleft n -10;
+    pos quoteleft o -60;
+    pos quoteleft p -10;
+    pos quoteleft q -60;
+    pos quoteleft r -60;
+    pos quoteleft s -60;
+    pos quoteleft u -10;
+    pos quoteleft v -10;
+    pos quoteleft w -10;
+    pos quoteleft x -10;
+    pos quoteleft y -10;
+    pos quoteleft z -10;
+    pos quoteleft fi -60;
+    pos quoteleft fl -60;
+    pos quoteleft zero -5;
+    pos quoteleft two -40;
+    pos quoteleft four -25;
+    pos quoteleft six -5;
+    pos quoteleft seven -43;
+    pos quoteleft eight -5;
+    pos quoteleft nine -5;
+    pos quoteleft question -50;
+    pos quoteleft Edieresis -5;
+    pos quoteleft Odieresis -5;
+    pos quoteleft adieresis -80;
+    pos quoteleft edieresis -80;
+    pos quoteleft odieresis -80;
+    pos quoteleft udieresis -7;
+    pos quoteleft ydieresis -7;
+    pos quoteleft Atilde -5;
+    pos quoteleft Otilde -5;
+    pos quoteleft atilde -80;
+    pos quoteleft ntilde -7;
+    pos quoteleft otilde -80;
+    pos quoteleft Aring -5;
+    pos quoteleft aring -80;
+    pos quoteleft uring -7;
+    pos quoteleft Eacute -5;
+    pos quoteleft Oacute -5;
+    pos quoteleft aacute -80;
+    pos quoteleft eacute -80;
+    pos quoteleft iacute -7;
+    pos quoteleft oacute -80;
+    pos quoteleft uacute -7;
+    pos quoteleft yacute -7;
+    pos quoteleft Agrave -5;
+    pos quoteleft Egrave -5;
+    pos quoteleft Ograve -5;
+    pos quoteleft agrave -80;
+    pos quoteleft egrave -80;
+    pos quoteleft igrave -7;
+    pos quoteleft ograve -80;
+    pos quoteleft ugrave -7;
+    pos quoteleft Acircumflex -5;
+    pos quoteleft Ecircumflex -5;
+    pos quoteleft Ocircumflex -5;
+    pos quoteleft acircumflex -80;
+    pos quoteleft ecircumflex -80;
+    pos quoteleft ocircumflex -80;
+    pos quoteleft ucircumflex -7;
+    pos quoteleft twosuperior -5;
+    pos quoteleft threesuperior -45;
+    pos quoteleft AE -5;
+    pos quoteleft ae -130;
+    pos quoteleft OE -3;
+    pos quoteleft oe -130;
+    pos quoteleft Ccedilla -3;
+    pos quoteleft ccedilla -80;
+    pos quoteleft oslash -202;
+    pos quoteleft germandbls -5;
+    pos quoteleft Scaron -5;
+    pos quoteleft scaron -80;
+    pos quoteleft zcaron -7;
+    pos quoteleft dotlessi -7;
+    pos quoteleft foursuperior -5;
+    pos quoteleft fivesuperior -5;
+    pos quoteleft sevensuperior -55;
+    pos quoteleft eightsuperior -10;
+    pos quoteleft ninesuperior -5;
+    pos quoteleft ff -60;
+    pos quoteleft ffi -60;
+    pos quoteleft ffl -60;
+    pos quoteleft Dcroat -50;
+    pos quoteleft dcroat -130;
+    pos quoteleft Ecircumflexbelowdot -5;
+    pos quoteleft ecircumflexbelowdot -80;
+    pos quoteleft st -60;
+    pos quoteleft amacron -60;
+    pos quoteleft abreve -60;
+    pos quoteleft aogonek -60;
+    pos quoteleft cacute -60;
+    pos quoteleft cdotaccent -60;
+    pos quoteleft ccaron -60;
+    pos quoteleft dcaron -60;
+    pos quoteleft emacron -60;
+    pos quoteleft edotaccent -60;
+    pos quoteleft eogonek -60;
+    pos quoteleft ecaron -60;
+    pos quoteleft gbreve -60;
+    pos quoteleft gdotaccent -60;
+    pos quoteleft uni0123 -60;
+    pos quoteleft imacron 20;
+    pos quoteleft iogonek 20;
+    pos quoteleft nacute -10;
+    pos quoteleft uni0146 -10;
+    pos quoteleft ncaron -10;
+    pos quoteleft ohungarumlaut -60;
+    pos quoteleft racute -60;
+    pos quoteleft rcaron -60;
+    pos quoteleft sacute -60;
+    pos quoteleft scedilla -60;
+    pos quoteleft uni0219 -60;
+    pos quoteleft umacron -10;
+    pos quoteleft uhungarumlaut -10;
+    pos quoteleft uogonek -10;
+    pos quoteleft wcircumflex -10;
+    pos quoteleft wgrave -10;
+    pos quoteleft wacute -10;
+    pos quoteleft wdieresis -10;
+    pos quoteleft ycircumflex -10;
+    pos quoteleft ygrave -10;
+    pos quoteleft zacute -10;
+    pos quoteleft zdotaccent -10;
+    pos quoteleft eth -30;
+    pos quoteleft uni0237 -10;
+    pos quoteleft iogonek.dotless 20;
+    pos quoteleft Ebelowdot -5;
+    pos quoteleft ebelowdot -60;
+    pos quoteright s -100;
+    pos quoteright v -50;
+    pos quoteright scaron -100;
+    pos quoteright st -100;
+    pos bar Idieresis 58;
+    pos Edieresis v -20;
+    pos Edieresis four -17;
+    pos Edieresis Dcroat -50;
+    pos Idieresis backslash 60;
+    pos Idieresis parenright 60;
+    pos Idieresis braceright 60;
+    pos Idieresis bracketright 60;
+    pos Idieresis bar 57;
+    pos Idieresis Idieresis 115;
+    pos Idieresis Igrave 80;
+    pos Idieresis Icircumflex 70;
+    pos Idieresis onesuperior 50;
+    pos Idieresis twosuperior 50;
+    pos Idieresis threesuperior 50;
+    pos Idieresis zerosuperior 5;
+    pos Idieresis foursuperior 25;
+    pos Idieresis fivesuperior 50;
+    pos Idieresis sixsuperior 5;
+    pos Idieresis sevensuperior 50;
+    pos Idieresis eightsuperior 5;
+    pos Idieresis ninesuperior 5;
+    pos Idieresis Imacron 60;
+    pos Odieresis V -34;
+    pos Odieresis seven -53;
+    pos Odieresis period -25;
+    pos Odieresis comma -25;
+    pos Odieresis ellipsis -25;
+    pos Odieresis quotedblright -27;
+    pos Odieresis quoteright -27;
+    pos Ydieresis J -50;
+    pos Ydieresis period -150;
+    pos Ydieresis comma -150;
+    pos Ydieresis ellipsis -150;
+    pos adieresis T -150;
+    pos adieresis V -71;
+    pos adieresis v -43;
+    pos adieresis four -13;
+    pos adieresis seven -160;
+    pos adieresis nine -12;
+    pos adieresis quotedblright -80;
+    pos adieresis quoteright -80;
+    pos adieresis idieresis -60;
+    pos adieresis igrave -30;
+    pos adieresis icircumflex -20;
+    pos edieresis J -50;
+    pos edieresis T -150;
+    pos edieresis V -71;
+    pos edieresis v -43;
+    pos edieresis four -13;
+    pos edieresis seven -163;
+    pos edieresis nine -12;
+    pos edieresis period -10;
+    pos edieresis comma -10;
+    pos edieresis ellipsis -10;
+    pos edieresis question -10;
+    pos edieresis quotedblright -80;
+    pos edieresis quoteright -80;
+    pos edieresis idieresis -60;
+    pos edieresis igrave -30;
+    pos edieresis icircumflex -20;
+    pos idieresis a -60;
+    pos idieresis c -60;
+    pos idieresis d -60;
+    pos idieresis e -60;
+    pos idieresis f -60;
+    pos idieresis g -60;
+    pos idieresis m -60;
+    pos idieresis n -60;
+    pos idieresis o -60;
+    pos idieresis p -60;
+    pos idieresis q -60;
+    pos idieresis r -60;
+    pos idieresis s -5;
+    pos idieresis u -60;
+    pos idieresis v -4;
+    pos idieresis w -60;
+    pos idieresis x -60;
+    pos idieresis y -60;
+    pos idieresis z -60;
+    pos idieresis fi -60;
+    pos idieresis fl -60;
+    pos idieresis seven 36;
+    pos idieresis period -60;
+    pos idieresis comma -60;
+    pos idieresis ellipsis -60;
+    pos idieresis question 7;
+    pos idieresis adieresis -60;
+    pos idieresis edieresis -60;
+    pos idieresis odieresis -60;
+    pos idieresis udieresis -60;
+    pos idieresis ydieresis -60;
+    pos idieresis atilde -60;
+    pos idieresis ntilde -60;
+    pos idieresis otilde -60;
+    pos idieresis aring -60;
+    pos idieresis uring -60;
+    pos idieresis aacute -60;
+    pos idieresis eacute -60;
+    pos idieresis iacute -60;
+    pos idieresis oacute -60;
+    pos idieresis uacute -60;
+    pos idieresis yacute -60;
+    pos idieresis Igrave 57;
+    pos idieresis agrave -60;
+    pos idieresis egrave -60;
+    pos idieresis igrave 80;
+    pos idieresis ograve -60;
+    pos idieresis ugrave -60;
+    pos idieresis Icircumflex 57;
+    pos idieresis acircumflex -60;
+    pos idieresis ecircumflex -60;
+    pos idieresis ocircumflex -60;
+    pos idieresis ucircumflex -60;
+    pos idieresis ae -60;
+    pos idieresis oe -60;
+    pos idieresis ccedilla -60;
+    pos idieresis oslash -60;
+    pos idieresis scaron -5;
+    pos idieresis zcaron -60;
+    pos idieresis sevensuperior -9;
+    pos idieresis ff -60;
+    pos idieresis ffi -60;
+    pos idieresis ffl -60;
+    pos idieresis dcroat -60;
+    pos idieresis ecircumflexbelowdot -60;
+    pos idieresis st -5;
+    pos idieresis wcircumflex -60;
+    pos idieresis wgrave -60;
+    pos idieresis wacute -60;
+    pos idieresis wdieresis -60;
+    pos idieresis ebelowdot -60;
+    pos odieresis S -10;
+    pos odieresis T -150;
+    pos odieresis V -71;
+    pos odieresis v -43;
+    pos odieresis four -13;
+    pos odieresis five -12;
+    pos odieresis seven -163;
+    pos odieresis nine -12;
+    pos odieresis period -25;
+    pos odieresis comma -25;
+    pos odieresis ellipsis -25;
+    pos odieresis quotedblright -80;
+    pos odieresis quoteright -80;
+    pos odieresis idieresis -60;
+    pos odieresis igrave -30;
+    pos odieresis icircumflex -20;
+    pos odieresis Scaron -10;
+    pos odieresis st -10;
+    pos udieresis T -150;
+    pos udieresis V -37;
+    pos udieresis seven -50;
+    pos udieresis quotedblright -50;
+    pos udieresis quoteright -50;
+    pos udieresis idieresis -60;
+    pos udieresis igrave -30;
+    pos udieresis icircumflex -20;
+    pos ydieresis T -100;
+    pos ydieresis V -37;
+    pos ydieresis seven -70;
+    pos ydieresis quotedblright -50;
+    pos ydieresis quoteright -50;
+    pos ydieresis idieresis -60;
+    pos ydieresis igrave -30;
+    pos ydieresis icircumflex -20;
+    pos Atilde V -34;
+    pos Atilde seven -53;
+    pos Atilde quotedblright -27;
+    pos Atilde quoteright -27;
+    pos Ntilde V -31;
+    pos Ntilde seven -42;
+    pos Ntilde quotedblright -20;
+    pos Ntilde quoteright -20;
+    pos Otilde V -34;
+    pos Otilde seven -53;
+    pos Otilde period -25;
+    pos Otilde comma -25;
+    pos Otilde ellipsis -25;
+    pos Otilde quotedblright -27;
+    pos Otilde quoteright -27;
+    pos atilde T -100;
+    pos atilde V -71;
+    pos atilde v -43;
+    pos atilde four -13;
+    pos atilde seven -102;
+    pos atilde nine -12;
+    pos atilde quotedblright -80;
+    pos atilde quoteright -80;
+    pos atilde idieresis -60;
+    pos atilde igrave -30;
+    pos atilde icircumflex -20;
+    pos ntilde T -100;
+    pos ntilde V -71;
+    pos ntilde v -43;
+    pos ntilde four -13;
+    pos ntilde seven -102;
+    pos ntilde nine -12;
+    pos ntilde quotedblright -80;
+    pos ntilde quoteright -80;
+    pos ntilde idieresis -60;
+    pos ntilde igrave -30;
+    pos ntilde icircumflex -20;
+    pos otilde S -10;
+    pos otilde T -100;
+    pos otilde V -71;
+    pos otilde v -43;
+    pos otilde four -13;
+    pos otilde five -12;
+    pos otilde seven -102;
+    pos otilde nine -12;
+    pos otilde period -25;
+    pos otilde comma -25;
+    pos otilde ellipsis -25;
+    pos otilde quotedblright -80;
+    pos otilde quoteright -80;
+    pos otilde idieresis -60;
+    pos otilde igrave -30;
+    pos otilde icircumflex -20;
+    pos otilde Scaron -10;
+    pos otilde st -10;
+    pos Aring V -34;
+    pos Aring seven -53;
+    pos Aring quotedblright -27;
+    pos Aring quoteright -27;
+    pos aring T -204;
+    pos aring V -71;
+    pos aring v -43;
+    pos aring four -13;
+    pos aring seven -246;
+    pos aring nine -12;
+    pos aring quotedblright -80;
+    pos aring quoteright -80;
+    pos aring idieresis -60;
+    pos aring igrave -30;
+    pos aring icircumflex -20;
+    pos uring T -204;
+    pos uring V -37;
+    pos uring seven -230;
+    pos uring quotedblright -50;
+    pos uring quoteright -50;
+    pos uring idieresis -60;
+    pos uring igrave -30;
+    pos uring icircumflex -20;
+    pos Eacute v -20;
+    pos Eacute four -17;
+    pos Eacute Dcroat -50;
+    pos Iacute Idieresis 80;
+    pos Iacute idieresis 58;
+    pos Iacute Igrave 100;
+    pos Iacute igrave 50;
+    pos Iacute icircumflex 40;
+    pos Iacute sevensuperior -10;
+    pos Oacute V -34;
+    pos Oacute seven -53;
+    pos Oacute period -25;
+    pos Oacute comma -25;
+    pos Oacute ellipsis -25;
+    pos Oacute quotedblright -27;
+    pos Oacute quoteright -27;
+    pos Yacute J -50;
+    pos Yacute period -150;
+    pos Yacute comma -150;
+    pos Yacute ellipsis -150;
+    pos aacute T -150;
+    pos aacute V -71;
+    pos aacute v -43;
+    pos aacute four -13;
+    pos aacute seven -151;
+    pos aacute nine -12;
+    pos aacute quotedblright -80;
+    pos aacute quoteright -80;
+    pos aacute idieresis -60;
+    pos aacute igrave -30;
+    pos aacute icircumflex -20;
+    pos eacute J -50;
+    pos eacute T -150;
+    pos eacute V -71;
+    pos eacute v -43;
+    pos eacute four -13;
+    pos eacute seven -152;
+    pos eacute nine -12;
+    pos eacute period -10;
+    pos eacute comma -10;
+    pos eacute ellipsis -10;
+    pos eacute question -10;
+    pos eacute quotedblright -80;
+    pos eacute quoteright -80;
+    pos eacute idieresis -60;
+    pos eacute igrave -30;
+    pos eacute icircumflex -20;
+    pos iacute T 61;
+    pos iacute V 46;
+    pos iacute a -30;
+    pos iacute c -30;
+    pos iacute d -30;
+    pos iacute e -30;
+    pos iacute f -30;
+    pos iacute g -30;
+    pos iacute m -30;
+    pos iacute n -30;
+    pos iacute o -30;
+    pos iacute p -30;
+    pos iacute q -30;
+    pos iacute r -30;
+    pos iacute s -5;
+    pos iacute u -30;
+    pos iacute v -4;
+    pos iacute w -30;
+    pos iacute x -30;
+    pos iacute y -30;
+    pos iacute z -30;
+    pos iacute fi -30;
+    pos iacute fl -30;
+    pos iacute seven 48;
+    pos iacute period -30;
+    pos iacute comma -30;
+    pos iacute ellipsis -30;
+    pos iacute question -30;
+    pos iacute quotedblright 20;
+    pos iacute quoteright 20;
+    pos iacute Idieresis 50;
+    pos iacute Udieresis 50;
+    pos iacute Ydieresis 50;
+    pos iacute adieresis -30;
+    pos iacute edieresis -30;
+    pos iacute idieresis 80;
+    pos iacute odieresis -30;
+    pos iacute udieresis -30;
+    pos iacute ydieresis -30;
+    pos iacute Ntilde 50;
+    pos iacute atilde -30;
+    pos iacute ntilde -30;
+    pos iacute otilde -30;
+    pos iacute Uring 50;
+    pos iacute aring -30;
+    pos iacute uring -30;
+    pos iacute Iacute 50;
+    pos iacute Uacute 50;
+    pos iacute Yacute 50;
+    pos iacute aacute -30;
+    pos iacute eacute -30;
+    pos iacute iacute -30;
+    pos iacute oacute -30;
+    pos iacute uacute -30;
+    pos iacute yacute -30;
+    pos iacute Igrave 50;
+    pos iacute Ugrave 50;
+    pos iacute agrave -30;
+    pos iacute egrave -30;
+    pos iacute igrave 100;
+    pos iacute ograve -30;
+    pos iacute ugrave -30;
+    pos iacute Icircumflex 50;
+    pos iacute Ucircumflex 50;
+    pos iacute acircumflex -30;
+    pos iacute ecircumflex -30;
+    pos iacute icircumflex -55;
+    pos iacute ocircumflex -30;
+    pos iacute ucircumflex -30;
+    pos iacute onesuperior 50;
+    pos iacute twosuperior 22;
+    pos iacute threesuperior 50;
+    pos iacute ordfeminine 30;
+    pos iacute ordmasculine 30;
+    pos iacute ae -30;
+    pos iacute oe -30;
+    pos iacute ccedilla -30;
+    pos iacute oslash -30;
+    pos iacute scaron -5;
+    pos iacute Zcaron 50;
+    pos iacute zcaron -30;
+    pos iacute zerosuperior 48;
+    pos iacute foursuperior 40;
+    pos iacute fivesuperior 50;
+    pos iacute sixsuperior 48;
+    pos iacute sevensuperior 18;
+    pos iacute eightsuperior 48;
+    pos iacute ninesuperior 48;
+    pos iacute ff -30;
+    pos iacute ffi -30;
+    pos iacute ffl -30;
+    pos iacute dcroat -30;
+    pos iacute ecircumflexbelowdot -30;
+    pos iacute st -5;
+    pos iacute wcircumflex -30;
+    pos iacute wgrave -30;
+    pos iacute wacute -30;
+    pos iacute wdieresis -30;
+    pos iacute ebelowdot -30;
+    pos oacute S -10;
+    pos oacute T -150;
+    pos oacute V -71;
+    pos oacute v -43;
+    pos oacute four -13;
+    pos oacute five -12;
+    pos oacute seven -152;
+    pos oacute nine -12;
+    pos oacute period -25;
+    pos oacute comma -25;
+    pos oacute ellipsis -25;
+    pos oacute quotedblright -80;
+    pos oacute quoteright -80;
+    pos oacute idieresis -60;
+    pos oacute igrave -30;
+    pos oacute icircumflex -20;
+    pos oacute Scaron -10;
+    pos oacute st -10;
+    pos uacute T -150;
+    pos uacute V -37;
+    pos uacute seven -140;
+    pos uacute quotedblright -50;
+    pos uacute quoteright -50;
+    pos uacute idieresis -60;
+    pos uacute igrave -30;
+    pos uacute icircumflex -20;
+    pos yacute T -110;
+    pos yacute V -37;
+    pos yacute seven -70;
+    pos yacute quotedblright -50;
+    pos yacute quoteright -50;
+    pos yacute idieresis -60;
+    pos yacute igrave -30;
+    pos yacute icircumflex -20;
+    pos Agrave V -34;
+    pos Agrave seven -53;
+    pos Agrave quotedblright -27;
+    pos Agrave quoteright -27;
+    pos Egrave v -20;
+    pos Egrave four -17;
+    pos Egrave Dcroat -50;
+    pos Igrave Icircumflex -40;
+    pos Igrave sevensuperior -10;
+    pos Ograve V -34;
+    pos Ograve seven -53;
+    pos Ograve period -25;
+    pos Ograve comma -25;
+    pos Ograve ellipsis -25;
+    pos Ograve quotedblright -27;
+    pos Ograve quoteright -27;
+    pos agrave T -204;
+    pos agrave V -71;
+    pos agrave v -43;
+    pos agrave four -13;
+    pos agrave seven -300;
+    pos agrave nine -12;
+    pos agrave quotedblright -80;
+    pos agrave quoteright -80;
+    pos agrave idieresis -60;
+    pos agrave igrave -30;
+    pos agrave icircumflex -20;
+    pos egrave J -50;
+    pos egrave T -204;
+    pos egrave V -71;
+    pos egrave v -43;
+    pos egrave four -13;
+    pos egrave seven -300;
+    pos egrave nine -12;
+    pos egrave period -10;
+    pos egrave comma -10;
+    pos egrave ellipsis -10;
+    pos egrave question -10;
+    pos egrave quotedblright -80;
+    pos egrave quoteright -80;
+    pos egrave idieresis -60;
+    pos egrave igrave -30;
+    pos egrave icircumflex -20;
+    pos igrave T -40;
+    pos igrave V -11;
+    pos igrave s -5;
+    pos igrave v -4;
+    pos igrave seven -122;
+    pos igrave quotedblright -30;
+    pos igrave quoteright -30;
+    pos igrave idieresis -60;
+    pos igrave igrave -30;
+    pos igrave icircumflex -25;
+    pos igrave foursuperior -47;
+    pos igrave sevensuperior -150;
+    pos igrave ninesuperior -47;
+    pos igrave st -5;
+    pos ograve S -10;
+    pos ograve T -204;
+    pos ograve V -71;
+    pos ograve v -43;
+    pos ograve four -13;
+    pos ograve five -12;
+    pos ograve seven -300;
+    pos ograve nine -12;
+    pos ograve period -25;
+    pos ograve comma -25;
+    pos ograve ellipsis -25;
+    pos ograve quotedblright -80;
+    pos ograve quoteright -80;
+    pos ograve idieresis -60;
+    pos ograve igrave -30;
+    pos ograve icircumflex -20;
+    pos ograve Scaron -10;
+    pos ograve st -10;
+    pos ugrave T -204;
+    pos ugrave V -37;
+    pos ugrave seven -300;
+    pos ugrave quotedblright -50;
+    pos ugrave quoteright -50;
+    pos ugrave idieresis -60;
+    pos ugrave igrave -30;
+    pos ugrave icircumflex -20;
+    pos Acircumflex V -34;
+    pos Acircumflex seven -53;
+    pos Acircumflex quotedblright -27;
+    pos Acircumflex quoteright -27;
+    pos Ecircumflex v -20;
+    pos Ecircumflex four -17;
+    pos Ecircumflex Dcroat -50;
+    pos Icircumflex Idieresis 70;
+    pos Icircumflex idieresis 58;
+    pos Icircumflex Iacute -40;
+    pos Icircumflex igrave 50;
+    pos Icircumflex Icircumflex 80;
+    pos Icircumflex icircumflex 40;
+    pos Icircumflex onesuperior 40;
+    pos Icircumflex twosuperior 35;
+    pos Icircumflex threesuperior 40;
+    pos Icircumflex zerosuperior 20;
+    pos Icircumflex foursuperior 20;
+    pos Icircumflex fivesuperior 40;
+    pos Icircumflex sixsuperior 20;
+    pos Icircumflex sevensuperior 35;
+    pos Icircumflex eightsuperior 20;
+    pos Icircumflex ninesuperior 20;
+    pos Ocircumflex V -34;
+    pos Ocircumflex seven -53;
+    pos Ocircumflex period -25;
+    pos Ocircumflex comma -25;
+    pos Ocircumflex ellipsis -25;
+    pos Ocircumflex quotedblright -27;
+    pos Ocircumflex quoteright -27;
+    pos acircumflex T -170;
+    pos acircumflex V -71;
+    pos acircumflex v -43;
+    pos acircumflex four -13;
+    pos acircumflex seven -232;
+    pos acircumflex nine -12;
+    pos acircumflex quotedblright -80;
+    pos acircumflex quoteright -80;
+    pos acircumflex idieresis -60;
+    pos acircumflex igrave -30;
+    pos acircumflex icircumflex -20;
+    pos ecircumflex J -50;
+    pos ecircumflex T -170;
+    pos ecircumflex V -71;
+    pos ecircumflex v -43;
+    pos ecircumflex four -13;
+    pos ecircumflex seven -232;
+    pos ecircumflex nine -12;
+    pos ecircumflex period -10;
+    pos ecircumflex comma -10;
+    pos ecircumflex ellipsis -10;
+    pos ecircumflex question -10;
+    pos ecircumflex quotedblright -80;
+    pos ecircumflex quoteright -80;
+    pos ecircumflex idieresis -60;
+    pos ecircumflex igrave -30;
+    pos ecircumflex icircumflex -20;
+    pos icircumflex F -7;
+    pos icircumflex T 48;
+    pos icircumflex V -11;
+    pos icircumflex a -20;
+    pos icircumflex c -20;
+    pos icircumflex d -20;
+    pos icircumflex e -20;
+    pos icircumflex f -20;
+    pos icircumflex g -20;
+    pos icircumflex m -20;
+    pos icircumflex n -20;
+    pos icircumflex o -20;
+    pos icircumflex p -20;
+    pos icircumflex q -20;
+    pos icircumflex r -20;
+    pos icircumflex s -5;
+    pos icircumflex u -20;
+    pos icircumflex v -4;
+    pos icircumflex w -20;
+    pos icircumflex x -20;
+    pos icircumflex y -20;
+    pos icircumflex z -20;
+    pos icircumflex fi -20;
+    pos icircumflex fl -20;
+    pos icircumflex seven -32;
+    pos icircumflex period -20;
+    pos icircumflex comma -20;
+    pos icircumflex ellipsis -20;
+    pos icircumflex question -20;
+    pos icircumflex quotedblright -3;
+    pos icircumflex quoteright -3;
+    pos icircumflex adieresis -20;
+    pos icircumflex edieresis -20;
+    pos icircumflex odieresis -20;
+    pos icircumflex udieresis -20;
+    pos icircumflex ydieresis -20;
+    pos icircumflex atilde -20;
+    pos icircumflex ntilde 32;
+    pos icircumflex otilde -20;
+    pos icircumflex aring -20;
+    pos icircumflex uring -20;
+    pos icircumflex aacute -20;
+    pos icircumflex eacute -20;
+    pos icircumflex iacute -25;
+    pos icircumflex oacute -20;
+    pos icircumflex uacute -20;
+    pos icircumflex yacute -20;
+    pos icircumflex Igrave 40;
+    pos icircumflex agrave -20;
+    pos icircumflex egrave -20;
+    pos icircumflex igrave -55;
+    pos icircumflex ograve -20;
+    pos icircumflex ugrave -20;
+    pos icircumflex Icircumflex 40;
+    pos icircumflex acircumflex -20;
+    pos icircumflex ecircumflex -20;
+    pos icircumflex ocircumflex -20;
+    pos icircumflex ucircumflex -20;
+    pos icircumflex ae -20;
+    pos icircumflex oe -20;
+    pos icircumflex ccedilla -20;
+    pos icircumflex oslash -20;
+    pos icircumflex scaron -5;
+    pos icircumflex zcaron -20;
+    pos icircumflex sevensuperior -79;
+    pos icircumflex ff -20;
+    pos icircumflex ffi -20;
+    pos icircumflex ffl -20;
+    pos icircumflex dcroat -20;
+    pos icircumflex ecircumflexbelowdot -20;
+    pos icircumflex st -5;
+    pos icircumflex wcircumflex -20;
+    pos icircumflex wgrave -20;
+    pos icircumflex wacute -20;
+    pos icircumflex wdieresis -20;
+    pos icircumflex ebelowdot -20;
+    pos ocircumflex S -10;
+    pos ocircumflex T -170;
+    pos ocircumflex V -71;
+    pos ocircumflex v -43;
+    pos ocircumflex four -13;
+    pos ocircumflex five -12;
+    pos ocircumflex seven -232;
+    pos ocircumflex nine -12;
+    pos ocircumflex period -25;
+    pos ocircumflex comma -25;
+    pos ocircumflex ellipsis -25;
+    pos ocircumflex quotedblright -80;
+    pos ocircumflex quoteright -80;
+    pos ocircumflex idieresis -60;
+    pos ocircumflex igrave -30;
+    pos ocircumflex icircumflex -20;
+    pos ocircumflex Scaron -10;
+    pos ocircumflex st -10;
+    pos ucircumflex T -170;
+    pos ucircumflex V -37;
+    pos ucircumflex seven -220;
+    pos ucircumflex quotedblright -50;
+    pos ucircumflex quoteright -50;
+    pos ucircumflex idieresis -60;
+    pos ucircumflex igrave -30;
+    pos ucircumflex icircumflex -20;
+    pos onesuperior J -300;
+    pos onesuperior f -5;
+    pos onesuperior fi -5;
+    pos onesuperior fl -5;
+    pos onesuperior Idieresis 5;
+    pos onesuperior Icircumflex 20;
+    pos onesuperior ff -5;
+    pos onesuperior ffi -5;
+    pos onesuperior ffl -5;
+    pos twosuperior F -15;
+    pos twosuperior J -315;
+    pos twosuperior f -30;
+    pos twosuperior fi -30;
+    pos twosuperior fl -30;
+    pos twosuperior Idieresis 5;
+    pos twosuperior iacute -25;
+    pos twosuperior Icircumflex 20;
+    pos twosuperior ff -30;
+    pos twosuperior ffi -30;
+    pos twosuperior ffl -30;
+    pos threesuperior J -300;
+    pos threesuperior f -35;
+    pos threesuperior fi -35;
+    pos threesuperior fl -35;
+    pos threesuperior Idieresis 5;
+    pos threesuperior Icircumflex 20;
+    pos threesuperior ff -35;
+    pos threesuperior ffi -35;
+    pos threesuperior ffl -35;
+    pos AE v -20;
+    pos AE four -15;
+    pos ordfeminine J -300;
+    pos ordfeminine f -23;
+    pos ordfeminine fi -23;
+    pos ordfeminine fl -23;
+    pos ordfeminine seven -17;
+    pos ordfeminine quotedblright -2;
+    pos ordfeminine quoteright -2;
+    pos ordfeminine ff -23;
+    pos ordfeminine ffi -23;
+    pos ordfeminine ffl -23;
+    pos ordmasculine J -300;
+    pos ordmasculine f -68;
+    pos ordmasculine fi -68;
+    pos ordmasculine fl -68;
+    pos ordmasculine seven -17;
+    pos ordmasculine quotedblright -2;
+    pos ordmasculine quoteright -2;
+    pos ordmasculine ff -68;
+    pos ordmasculine ffi -68;
+    pos ordmasculine ffl -68;
+    pos ae J -50;
+    pos ae T -204;
+    pos ae V -71;
+    pos ae v -43;
+    pos ae four -13;
+    pos ae seven -300;
+    pos ae nine -12;
+    pos ae period -10;
+    pos ae comma -10;
+    pos ae ellipsis -10;
+    pos ae question -10;
+    pos ae quotedblright -120;
+    pos ae quoteright -120;
+    pos ae idieresis -60;
+    pos ae igrave -30;
+    pos ae icircumflex -20;
+    pos OE v -20;
+    pos OE four -15;
+    pos oe J -50;
+    pos oe T -204;
+    pos oe V -71;
+    pos oe v -43;
+    pos oe four -13;
+    pos oe seven -300;
+    pos oe nine -12;
+    pos oe period -10;
+    pos oe comma -10;
+    pos oe ellipsis -10;
+    pos oe question -10;
+    pos oe quotedblright -120;
+    pos oe quoteright -120;
+    pos oe idieresis -60;
+    pos oe igrave -30;
+    pos oe icircumflex -20;
+    pos Ccedilla v -20;
+    pos Ccedilla four -17;
+    pos Ccedilla Dcroat -50;
+    pos ccedilla T -204;
+    pos ccedilla V -37;
+    pos ccedilla seven -300;
+    pos ccedilla quotedblright -30;
+    pos ccedilla quoteright -30;
+    pos ccedilla idieresis -60;
+    pos ccedilla igrave -30;
+    pos ccedilla icircumflex 32;
+    pos Oslash quotedblright -32;
+    pos Oslash quoteright -32;
+    pos Oslash idieresis -5;
+    pos oslash S -10;
+    pos oslash T 21;
+    pos oslash V -70;
+    pos oslash v -40;
+    pos oslash four -10;
+    pos oslash seven -320;
+    pos oslash nine -10;
+    pos oslash period -25;
+    pos oslash comma -25;
+    pos oslash ellipsis -25;
+    pos oslash quotedblright -35;
+    pos oslash quoteright -35;
+    pos oslash idieresis -60;
+    pos oslash igrave -30;
+    pos oslash icircumflex -20;
+    pos oslash Scaron -10;
+    pos oslash st -10;
+    pos germandbls seven -70;
+    pos germandbls quotedblright -27;
+    pos germandbls quoteright -27;
+    pos Scaron S -50;
+    pos Scaron T -50;
+    pos Scaron V -50;
+    pos Scaron Y -10;
+    pos Scaron s -15;
+    pos Scaron v -68;
+    pos Scaron four -50;
+    pos Scaron five -50;
+    pos Scaron seven -50;
+    pos Scaron nine -50;
+    pos Scaron period -25;
+    pos Scaron comma -25;
+    pos Scaron ellipsis -25;
+    pos Scaron quotedblright -60;
+    pos Scaron quoteright -60;
+    pos Scaron Ydieresis -10;
+    pos Scaron Yacute -10;
+    pos Scaron Scaron -50;
+    pos Scaron scaron -15;
+    pos Scaron Dcroat -20;
+    pos Scaron st -15;
+    pos scaron T -110;
+    pos scaron V -37;
+    pos scaron s -55;
+    pos scaron four -14;
+    pos scaron seven -120;
+    pos scaron period -25;
+    pos scaron comma -25;
+    pos scaron ellipsis -25;
+    pos scaron question -10;
+    pos scaron quotedblright -30;
+    pos scaron quoteright -30;
+    pos scaron icircumflex -10;
+    pos scaron scaron -55;
+    pos scaron Dcroat -50;
+    pos scaron st -55;
+    pos Zcaron four -17;
+    pos Zcaron Dcroat -50;
+    pos zcaron T -120;
+    pos zcaron V -37;
+    pos zcaron seven -110;
+    pos zcaron quotedblright -50;
+    pos zcaron quoteright -50;
+    pos zcaron idieresis -60;
+    pos zcaron igrave -30;
+    pos zcaron icircumflex -20;
+    pos dotlessi T -205;
+    pos dotlessi V -50;
+    pos dotlessi v -10;
+    pos dotlessi seven -200;
+    pos dotlessi quotedblright -45;
+    pos dotlessi quoteright -45;
+    pos zerosuperior J -300;
+    pos zerosuperior f -35;
+    pos zerosuperior fi -35;
+    pos zerosuperior fl -35;
+    pos zerosuperior Idieresis 5;
+    pos zerosuperior Icircumflex 20;
+    pos zerosuperior ff -35;
+    pos zerosuperior ffi -35;
+    pos zerosuperior ffl -35;
+    pos zeroinferior T -200;
+    pos oneinferior T -200;
+    pos twoinferior T -200;
+    pos threeinferior T -200;
+    pos foursuperior J -300;
+    pos foursuperior f -5;
+    pos foursuperior fi -5;
+    pos foursuperior fl -5;
+    pos foursuperior Idieresis 50;
+    pos foursuperior Icircumflex 40;
+    pos foursuperior ff -5;
+    pos foursuperior ffi -5;
+    pos foursuperior ffl -5;
+    pos fourinferior T -200;
+    pos fivesuperior J -300;
+    pos fivesuperior f -35;
+    pos fivesuperior fi -35;
+    pos fivesuperior fl -35;
+    pos fivesuperior quotedblright -25;
+    pos fivesuperior quoteright -25;
+    pos fivesuperior Idieresis 25;
+    pos fivesuperior Icircumflex 15;
+    pos fivesuperior ff -35;
+    pos fivesuperior ffi -35;
+    pos fivesuperior ffl -35;
+    pos fiveinferior J -15;
+    pos fiveinferior T -200;
+    pos sixsuperior J -300;
+    pos sixsuperior f -35;
+    pos sixsuperior fi -35;
+    pos sixsuperior fl -35;
+    pos sixsuperior quotedblright -43;
+    pos sixsuperior quoteright -43;
+    pos sixsuperior ff -35;
+    pos sixsuperior ffi -35;
+    pos sixsuperior ffl -35;
+    pos sixinferior J -15;
+    pos sixinferior T -200;
+    pos sevensuperior J -300;
+    pos sevensuperior Idieresis 6;
+    pos sevensuperior Icircumflex 20;
+    pos seveninferior T -200;
+    pos eightsuperior J -300;
+    pos eightsuperior f -35;
+    pos eightsuperior fi -35;
+    pos eightsuperior fl -35;
+    pos eightsuperior Idieresis 5;
+    pos eightsuperior Icircumflex 20;
+    pos eightsuperior ff -35;
+    pos eightsuperior ffi -35;
+    pos eightsuperior ffl -35;
+    pos eightinferior T -200;
+    pos ninesuperior J -300;
+    pos ninesuperior f -35;
+    pos ninesuperior fi -35;
+    pos ninesuperior fl -35;
+    pos ninesuperior Idieresis 5;
+    pos ninesuperior Icircumflex 20;
+    pos ninesuperior ff -35;
+    pos ninesuperior ffi -35;
+    pos ninesuperior ffl -35;
+    pos nineinferior T -200;
+    pos ff J -100;
+    pos ff T -204;
+    pos ff V -37;
+    pos ff Z -20;
+    pos ff a -50;
+    pos ff c -50;
+    pos ff d -50;
+    pos ff e -50;
+    pos ff f -50;
+    pos ff g -50;
+    pos ff o -50;
+    pos ff q -50;
+    pos ff r -50;
+    pos ff s -50;
+    pos ff fi -50;
+    pos ff fl -50;
+    pos ff two -100;
+    pos ff three -10;
+    pos ff four -14;
+    pos ff seven -300;
+    pos ff period -100;
+    pos ff comma -100;
+    pos ff ellipsis -100;
+    pos ff question -50;
+    pos ff quotedblright -60;
+    pos ff quoteright -60;
+    pos ff adieresis -50;
+    pos ff edieresis -50;
+    pos ff odieresis -50;
+    pos ff atilde -50;
+    pos ff otilde -50;
+    pos ff aring -50;
+    pos ff aacute -50;
+    pos ff eacute -50;
+    pos ff oacute -50;
+    pos ff agrave -50;
+    pos ff egrave -50;
+    pos ff ograve -50;
+    pos ff acircumflex -50;
+    pos ff ecircumflex -50;
+    pos ff icircumflex -40;
+    pos ff ocircumflex -50;
+    pos ff threesuperior -5;
+    pos ff ae -50;
+    pos ff oe -50;
+    pos ff ccedilla -40;
+    pos ff oslash -45;
+    pos ff scaron -50;
+    pos ff Zcaron -20;
+    pos ff zeroinferior -100;
+    pos ff oneinferior -100;
+    pos ff twoinferior -100;
+    pos ff threeinferior -100;
+    pos ff foursuperior -47;
+    pos ff fourinferior -100;
+    pos ff fivesuperior -35;
+    pos ff fiveinferior -100;
+    pos ff sixinferior -100;
+    pos ff sevensuperior -150;
+    pos ff seveninferior -110;
+    pos ff eightinferior -100;
+    pos ff ninesuperior -47;
+    pos ff nineinferior -100;
+    pos ff ff -50;
+    pos ff ffi -50;
+    pos ff ffl -50;
+    pos ff Dcroat -50;
+    pos ff dcroat -50;
+    pos ff ecircumflexbelowdot -50;
+    pos ff st -50;
+    pos ff ebelowdot -50;
+    pos ffi F -4;
+    pos ffi J -4;
+    pos ffi V -11;
+    pos ffi f -4;
+    pos ffi s -5;
+    pos ffi v -4;
+    pos ffi fi -4;
+    pos ffi fl -4;
+    pos ffi scaron -5;
+    pos ffi ff -4;
+    pos ffi ffi -4;
+    pos ffi ffl -4;
+    pos ffi st -5;
+    pos Dcroat V -30;
+    pos Dcroat seven -53;
+    pos Dcroat quotedblright -27;
+    pos Dcroat quoteright -27;
+    pos dcroat A -15;
+    pos dcroat Aacute -15;
+    pos dcroat Adieresis -15;
+    pos dcroat C -15;
+    pos dcroat E -15;
+    pos dcroat F -15;
+    pos dcroat G -15;
+    pos dcroat J -50;
+    pos dcroat O -15;
+    pos dcroat Q -15;
+    pos dcroat S -10;
+    pos dcroat V -15;
+    pos dcroat a -50;
+    pos dcroat c -50;
+    pos dcroat d -50;
+    pos dcroat e -50;
+    pos dcroat f -50;
+    pos dcroat g -50;
+    pos dcroat i -30;
+    pos dcroat j -30;
+    pos dcroat m -50;
+    pos dcroat n -50;
+    pos dcroat o -50;
+    pos dcroat p -50;
+    pos dcroat q -50;
+    pos dcroat r -50;
+    pos dcroat s -50;
+    pos dcroat u -50;
+    pos dcroat v -60;
+    pos dcroat w -50;
+    pos dcroat x -50;
+    pos dcroat y -50;
+    pos dcroat z -50;
+    pos dcroat fi -50;
+    pos dcroat fl -50;
+    pos dcroat two -35;
+    pos dcroat four -35;
+    pos dcroat six -15;
+    pos dcroat seven -80;
+    pos dcroat eight -15;
+    pos dcroat nine -15;
+    pos dcroat question -50;
+    pos dcroat Edieresis -15;
+    pos dcroat Odieresis -15;
+    pos dcroat adieresis -50;
+    pos dcroat edieresis -50;
+    pos dcroat odieresis -50;
+    pos dcroat udieresis -50;
+    pos dcroat ydieresis -50;
+    pos dcroat Atilde -15;
+    pos dcroat Otilde -15;
+    pos dcroat atilde -50;
+    pos dcroat ntilde -50;
+    pos dcroat otilde -50;
+    pos dcroat Aring -15;
+    pos dcroat aring -50;
+    pos dcroat uring -50;
+    pos dcroat Eacute -15;
+    pos dcroat Oacute -15;
+    pos dcroat aacute -50;
+    pos dcroat eacute -50;
+    pos dcroat oacute -50;
+    pos dcroat uacute -50;
+    pos dcroat yacute -50;
+    pos dcroat Agrave -15;
+    pos dcroat Egrave -15;
+    pos dcroat Ograve -15;
+    pos dcroat agrave -50;
+    pos dcroat egrave -50;
+    pos dcroat ograve -50;
+    pos dcroat ugrave -50;
+    pos dcroat Acircumflex -15;
+    pos dcroat Ecircumflex -15;
+    pos dcroat Ocircumflex -15;
+    pos dcroat acircumflex -50;
+    pos dcroat ecircumflex -50;
+    pos dcroat icircumflex -15;
+    pos dcroat ocircumflex -50;
+    pos dcroat ucircumflex -50;
+    pos dcroat Ccedilla -15;
+    pos dcroat ccedilla -50;
+    pos dcroat Scaron -10;
+    pos dcroat scaron -50;
+    pos dcroat zcaron -50;
+    pos dcroat ff -50;
+    pos dcroat ffi -50;
+    pos dcroat ffl -50;
+    pos dcroat Ecircumflexbelowdot -15;
+    pos dcroat ecircumflexbelowdot -50;
+    pos dcroat st -50;
+    pos dcroat Ebelowdot -15;
+    pos dcroat ebelowdot -50;
+    pos Ecircumflexbelowdot v 5;
+    pos Ecircumflexbelowdot four -15;
+    pos Ecircumflexbelowdot Dcroat -50;
+    pos ecircumflexbelowdot J -50;
+    pos ecircumflexbelowdot T -200;
+    pos ecircumflexbelowdot V -70;
+    pos ecircumflexbelowdot v -45;
+    pos ecircumflexbelowdot four -15;
+    pos ecircumflexbelowdot seven -229;
+    pos ecircumflexbelowdot eight -40;
+    pos ecircumflexbelowdot nine -20;
+    pos ecircumflexbelowdot period -10;
+    pos ecircumflexbelowdot comma -10;
+    pos ecircumflexbelowdot ellipsis -10;
+    pos ecircumflexbelowdot question -40;
+    pos ecircumflexbelowdot quotedblright -80;
+    pos ecircumflexbelowdot quoteright -80;
+    pos ecircumflexbelowdot idieresis -60;
+    pos ecircumflexbelowdot igrave -30;
+    pos ecircumflexbelowdot icircumflex -20;
+    pos st J -200;
+    pos st a -50;
+    pos st c -50;
+    pos st d -50;
+    pos st e -50;
+    pos st f -50;
+    pos st g -50;
+    pos st o -50;
+    pos st q -50;
+    pos st r -50;
+    pos st s -50;
+    pos st fi -50;
+    pos st fl -50;
+    pos st three -15;
+    pos st four -10;
+    pos st period -180;
+    pos st comma -180;
+    pos st ellipsis -180;
+    pos st question -80;
+    pos st quotedblright -20;
+    pos st quoteright -20;
+    pos st adieresis -50;
+    pos st edieresis -50;
+    pos st odieresis -50;
+    pos st atilde -50;
+    pos st otilde -50;
+    pos st aring -50;
+    pos st aacute -50;
+    pos st eacute -50;
+    pos st oacute -50;
+    pos st agrave -50;
+    pos st egrave -50;
+    pos st ograve -50;
+    pos st acircumflex -50;
+    pos st ecircumflex -50;
+    pos st ocircumflex -50;
+    pos st ae -50;
+    pos st oe -50;
+    pos st ccedilla -50;
+    pos st oslash -50;
+    pos st scaron -50;
+    pos st ff -50;
+    pos st ffi -50;
+    pos st ffl -50;
+    pos st dcroat -50;
+    pos st ecircumflexbelowdot -50;
+    pos st st -50;
+    pos st ebelowdot -50;
+    pos Amacron quotedblright -25;
+    pos Amacron quoteright -25;
+    pos amacron T -205;
+    pos amacron V -70;
+    pos amacron seven -230;
+    pos amacron quotedblright -60;
+    pos amacron quoteright -60;
+    pos Abreve quotedblright -25;
+    pos Abreve quoteright -25;
+    pos abreve T -140;
+    pos abreve V -70;
+    pos abreve seven -160;
+    pos abreve quotedblright -60;
+    pos abreve quoteright -60;
+    pos Aogonek quotedblright -25;
+    pos Aogonek quoteright -25;
+    pos aogonek T -205;
+    pos aogonek V -70;
+    pos aogonek seven -300;
+    pos aogonek quotedblright -60;
+    pos aogonek quoteright -60;
+    pos cacute T -5;
+    pos cacute V -35;
+    pos cacute seven -150;
+    pos cacute quotedblright -60;
+    pos cacute quoteright -60;
+    pos cdotaccent T -205;
+    pos cdotaccent V -35;
+    pos cdotaccent seven -190;
+    pos cdotaccent quotedblright -60;
+    pos cdotaccent quoteright -60;
+    pos ccaron T -130;
+    pos ccaron V -35;
+    pos ccaron seven -130;
+    pos ccaron quotedblright -60;
+    pos ccaron quoteright -60;
+    pos Dcaron quotedblright -25;
+    pos Dcaron quoteright -25;
+    pos dcaron J -150;
+    pos dcaron s -150;
+    pos dcaron v -150;
+    pos emacron T -205;
+    pos emacron V -70;
+    pos emacron seven -230;
+    pos emacron quotedblright -60;
+    pos emacron quoteright -60;
+    pos edotaccent T -205;
+    pos edotaccent V -70;
+    pos edotaccent seven -250;
+    pos edotaccent quotedblright -60;
+    pos edotaccent quoteright -60;
+    pos eogonek T -205;
+    pos eogonek V -70;
+    pos eogonek seven -300;
+    pos eogonek quotedblright -60;
+    pos eogonek quoteright -60;
+    pos ecaron T -130;
+    pos ecaron V -70;
+    pos ecaron seven -130;
+    pos ecaron quotedblright -60;
+    pos ecaron quoteright -60;
+    pos Gbreve quotedblright -60;
+    pos Gbreve quoteright -60;
+    pos gbreve T -140;
+    pos gbreve V -70;
+    pos gbreve seven -160;
+    pos gbreve quotedblright -60;
+    pos gbreve quoteright -60;
+    pos Gdotaccent quotedblright -60;
+    pos Gdotaccent quoteright -60;
+    pos gdotaccent T -205;
+    pos gdotaccent V -70;
+    pos gdotaccent seven -250;
+    pos gdotaccent quotedblright -60;
+    pos gdotaccent quoteright -60;
+    pos uni0122 quotedblright -60;
+    pos uni0122 quoteright -60;
+    pos uni0123 T -205;
+    pos uni0123 V -70;
+    pos uni0123 seven -300;
+    pos uni0123 quotedblright -60;
+    pos uni0123 quoteright -60;
+    pos Imacron Idieresis 60;
+    pos uni0137 T -205;
+    pos uni0137 V -35;
+    pos uni0137 seven -300;
+    pos uni0137 quotedblright -60;
+    pos uni0137 quoteright -60;
+    pos Lacute quotedblright -50;
+    pos Lacute quoteright -50;
+    pos lacute Idieresis 60;
+    pos lacute Igrave 70;
+    pos uni013B quotedblright -50;
+    pos uni013B quoteright -50;
+    pos Lcaron nine -100;
+    pos lcaron J -150;
+    pos lcaron s -150;
+    pos lcaron v -150;
+    pos Nacute quotedblright -20;
+    pos Nacute quoteright -20;
+    pos nacute T -190;
+    pos nacute V -70;
+    pos nacute seven -165;
+    pos nacute quotedblright -60;
+    pos nacute quoteright -60;
+    pos uni0145 quotedblright -20;
+    pos uni0145 quoteright -20;
+    pos uni0146 T -205;
+    pos uni0146 V -70;
+    pos uni0146 seven -300;
+    pos uni0146 quotedblright -60;
+    pos uni0146 quoteright -60;
+    pos Ncaron quotedblright -20;
+    pos Ncaron quoteright -20;
+    pos ncaron T -130;
+    pos ncaron V -70;
+    pos ncaron seven -130;
+    pos ncaron quotedblright -60;
+    pos ncaron quoteright -60;
+    pos Ohungarumlaut quotedblright -25;
+    pos Ohungarumlaut quoteright -25;
+    pos ohungarumlaut T -90;
+    pos ohungarumlaut V -70;
+    pos ohungarumlaut seven -90;
+    pos ohungarumlaut quotedblright -60;
+    pos ohungarumlaut quoteright -60;
+    pos Racute quotedblright -25;
+    pos Racute quoteright -25;
+    pos racute T -120;
+    pos racute V -35;
+    pos racute seven -120;
+    pos racute quotedblright -30;
+    pos racute quoteright -30;
+    pos Rcaron quotedblright -25;
+    pos Rcaron quoteright -25;
+    pos rcaron T -100;
+    pos rcaron V -35;
+    pos rcaron seven -100;
+    pos rcaron quotedblright -30;
+    pos rcaron quoteright -30;
+    pos Sacute quotedblright -60;
+    pos Sacute quoteright -60;
+    pos sacute T -5;
+    pos sacute V -35;
+    pos sacute seven -150;
+    pos sacute quotedblright -30;
+    pos sacute quoteright -30;
+    pos Scedilla quotedblright -60;
+    pos Scedilla quoteright -60;
+    pos scedilla T -205;
+    pos scedilla V -35;
+    pos scedilla seven -300;
+    pos scedilla quotedblright -30;
+    pos scedilla quoteright -30;
+    pos uni0218 quotedblright -60;
+    pos uni0218 quoteright -60;
+    pos uni0219 T -205;
+    pos uni0219 V -35;
+    pos uni0219 seven -300;
+    pos uni0219 quotedblright -30;
+    pos uni0219 quoteright -30;
+    pos tcaron J -200;
+    pos tcaron T -50;
+    pos tcaron seven -50;
+    pos uni021B T -205;
+    pos uni021B V -35;
+    pos uni021B seven -160;
+    pos uni021B quotedblright -20;
+    pos uni021B quoteright -20;
+    pos umacron T -205;
+    pos umacron V -35;
+    pos umacron seven -230;
+    pos umacron quotedblright -10;
+    pos umacron quoteright -10;
+    pos uhungarumlaut T -100;
+    pos uhungarumlaut V -35;
+    pos uhungarumlaut seven -100;
+    pos uhungarumlaut quotedblright -10;
+    pos uhungarumlaut quoteright -10;
+    pos uogonek T -205;
+    pos uogonek V -35;
+    pos uogonek seven -300;
+    pos uogonek quotedblright -10;
+    pos uogonek quoteright -10;
+    pos wcircumflex T -205;
+    pos wcircumflex V -35;
+    pos wcircumflex seven -300;
+    pos wcircumflex quotedblright -10;
+    pos wcircumflex quoteright -10;
+    pos wcircumflex idieresis -60;
+    pos wcircumflex igrave -30;
+    pos wcircumflex icircumflex -20;
+    pos wgrave T -205;
+    pos wgrave V -35;
+    pos wgrave seven -300;
+    pos wgrave quotedblright -10;
+    pos wgrave quoteright -10;
+    pos wgrave idieresis -60;
+    pos wgrave igrave -30;
+    pos wgrave icircumflex -20;
+    pos wacute T -205;
+    pos wacute V -35;
+    pos wacute seven -300;
+    pos wacute quotedblright -10;
+    pos wacute quoteright -10;
+    pos wacute idieresis -60;
+    pos wacute igrave -30;
+    pos wacute icircumflex -20;
+    pos wdieresis T -205;
+    pos wdieresis V -35;
+    pos wdieresis seven -300;
+    pos wdieresis quotedblright -10;
+    pos wdieresis quoteright -10;
+    pos wdieresis idieresis -60;
+    pos wdieresis igrave -30;
+    pos wdieresis icircumflex -20;
+    pos ycircumflex T -130;
+    pos ycircumflex V -35;
+    pos ycircumflex seven -180;
+    pos ycircumflex quotedblright -10;
+    pos ycircumflex quoteright -10;
+    pos ygrave T -205;
+    pos ygrave V -35;
+    pos ygrave seven -260;
+    pos ygrave quotedblright -10;
+    pos ygrave quoteright -10;
+    pos zacute T -5;
+    pos zacute V -35;
+    pos zacute seven -150;
+    pos zacute quotedblright -10;
+    pos zacute quoteright -10;
+    pos zdotaccent T -205;
+    pos zdotaccent V -35;
+    pos zdotaccent seven -190;
+    pos zdotaccent quotedblright -10;
+    pos zdotaccent quoteright -10;
+    pos hbar T -205;
+    pos hbar V -70;
+    pos hbar v -40;
+    pos hbar four -10;
+    pos hbar seven -300;
+    pos hbar nine -10;
+    pos hbar quotedblright -60;
+    pos hbar quoteright -60;
+    pos hbar idieresis -60;
+    pos hbar igrave -30;
+    pos hbar icircumflex -20;
+    pos Lslash T -100;
+    pos Lslash V -110;
+    pos Lslash four -110;
+    pos Lslash seven -200;
+    pos Lslash nine -100;
+    pos Thorn seven -180;
+    pos thorn quotedblright -60;
+    pos thorn quoteright -120;
+    pos uni0237 T -205;
+    pos uni0237 V -35;
+    pos uni0237 seven -300;
+    pos uni0237 quotedblright -10;
+    pos uni0237 quoteright -10;
+    pos Ebelowdot v -20;
+    pos Ebelowdot four -17;
+    pos Ebelowdot Dcroat -50;
+    pos ebelowdot J -50;
+    pos ebelowdot T -204;
+    pos ebelowdot V -71;
+    pos ebelowdot v -43;
+    pos ebelowdot four -13;
+    pos ebelowdot seven -300;
+    pos ebelowdot nine -12;
+    pos ebelowdot period -10;
+    pos ebelowdot comma -10;
+    pos ebelowdot ellipsis -10;
+    pos ebelowdot question -10;
+    pos ebelowdot quotedblright -60;
+    pos ebelowdot quoteright -60;
+    pos ebelowdot idieresis -60;
+    pos ebelowdot igrave -30;
+    pos ebelowdot icircumflex -20;
+} PairPositioning1;
+
+lookup MarkToBase2 {
+    lookupflag 0;
+    ;
+    # Original source: 1 
+            pos base [A B D G H N O P Q R T U V b d h Aogonek uni0122 uni0145 uni021A Uogonek eth Thorn thorn]
+            <anchor 300 800> mark @Anchor3__Anchor3;
+        pos base [Aacute Adieresis Odieresis Udieresis Atilde Ntilde Otilde Aring Uring Oacute Uacute Agrave Ograve Ugrave Acircumflex Ocircumflex Ucircumflex Abreve Dcaron Gbreve Gdotaccent Nacute Ncaron Ohungarumlaut Racute Rcaron Tcaron Uhungarumlaut]
+            <anchor 300 970> mark @Anchor3__Anchor3;
+        pos base [C E F J X Y Z k Ccedilla Eogonek uni0137 Ebelowdot]
+            <anchor 250 800> mark @Anchor3__Anchor3;
+        pos base [I l Iogonek uni013C]
+            <anchor 100 800> mark @Anchor3__Anchor3;
+        pos base [K S uni0136 Scedilla uni0218]
+            <anchor 275 800> mark @Anchor3__Anchor3;
+        pos base [L t uni013B uni021B]
+            <anchor 200 800> mark @Anchor3__Anchor3;
+        pos base [M W AE OE]
+            <anchor 400 800> mark @Anchor3__Anchor3;
+        pos base [a e g n o p q v aogonek eogonek uni0146 ebelowdot]
+            <anchor 300 600> mark @Anchor3__Anchor3;
+        pos base [c f s x y z ccedilla scedilla uni0219]
+            <anchor 250 600> mark @Anchor3__Anchor3;
+        pos base [i j iogonek idotaccent]
+            <anchor 100 850> mark @Anchor3__Anchor3;
+        pos base [m w]
+            <anchor 400 600> mark @Anchor3__Anchor3;
+        pos base r
+            <anchor 225 600> mark @Anchor3__Anchor3;
+        pos base [u uogonek]
+            <anchor 275 600> mark @Anchor3__Anchor3;
+        pos base fi
+            <anchor 325 850> mark @Anchor3__Anchor3;
+        pos base [fl Dcroat dcroat hbar]
+            <anchor 325 800> mark @Anchor3__Anchor3;
+        pos base [Edieresis Ydieresis Eacute Yacute Egrave Ecircumflex Zcaron Ecircumflexbelowdot Cacute Cdotaccent Ccaron Edotaccent Ecaron Ycircumflex Ygrave Zacute Zdotaccent]
+            <anchor 250 970> mark @Anchor3__Anchor3;
+        pos base [Idieresis Icircumflex Idotaccent]
+            <anchor 100 970> mark @Anchor3__Anchor3;
+        pos base [adieresis edieresis odieresis atilde ntilde otilde aring aacute eacute oacute agrave egrave ograve acircumflex ecircumflex ocircumflex ecircumflexbelowdot abreve edotaccent ecaron gbreve gdotaccent nacute ncaron ohungarumlaut]
+            <anchor 300 770> mark @Anchor3__Anchor3;
+        pos base idieresis
+            <anchor 158 770> mark @Anchor3__Anchor3;
+        pos base [udieresis uring uacute ugrave ucircumflex uhungarumlaut]
+            <anchor 275 770> mark @Anchor3__Anchor3;
+        pos base [ydieresis yacute cacute cdotaccent ccaron sacute ycircumflex ygrave zacute zdotaccent]
+            <anchor 250 770> mark @Anchor3__Anchor3;
+        pos base [Iacute lacute]
+            <anchor 117 970> mark @Anchor3__Anchor3;
+        pos base [iacute igrave]
+            <anchor 117 770> mark @Anchor3__Anchor3;
+        pos base Igrave
+            <anchor 83 970> mark @Anchor3__Anchor3;
+        pos base icircumflex
+            <anchor 140 770> mark @Anchor3__Anchor3;
+        pos base [ordfeminine ordmasculine]
+            <anchor 150 800> mark @Anchor3__Anchor3;
+        pos base [ae oe]
+            <anchor 500 600> mark @Anchor3__Anchor3;
+        pos base Oslash
+            <anchor 300 820> mark @Anchor3__Anchor3;
+        pos base oslash
+            <anchor 300 622> mark @Anchor3__Anchor3;
+        pos base germandbls
+            <anchor 315 800> mark @Anchor3__Anchor3;
+        pos base [Scaron Sacute]
+            <anchor 275 970> mark @Anchor3__Anchor3;
+        pos base [scaron zcaron]
+            <anchor 250 780> mark @Anchor3__Anchor3;
+        pos base [dotlessi uni0237 iogonek.dotless]
+            <anchor 100 600> mark @Anchor3__Anchor3;
+        pos base ff
+            <anchor 475 600> mark @Anchor3__Anchor3;
+        pos base ffi
+            <anchor 550 850> mark @Anchor3__Anchor3;
+        pos base ffl
+            <anchor 550 800> mark @Anchor3__Anchor3;
+        pos base st
+            <anchor 465 800> mark @Anchor3__Anchor3;
+        pos base [Amacron Umacron]
+            <anchor 300 920> mark @Anchor3__Anchor3;
+        pos base [amacron emacron]
+            <anchor 300 720> mark @Anchor3__Anchor3;
+        pos base dcaron
+            <anchor 375 850> mark @Anchor3__Anchor3;
+        pos base Emacron
+            <anchor 250 920> mark @Anchor3__Anchor3;
+        pos base uni0123
+            <anchor 300 785> mark @Anchor3__Anchor3;
+        pos base Imacron
+            <anchor 100 920> mark @Anchor3__Anchor3;
+        pos base imacron
+            <anchor 100 720> mark @Anchor3__Anchor3;
+        pos base Lacute
+            <anchor 200 970> mark @Anchor3__Anchor3;
+        pos base [Lcaron tcaron]
+            <anchor 200 850> mark @Anchor3__Anchor3;
+        pos base lcaron
+            <anchor 175 850> mark @Anchor3__Anchor3;
+        pos base [racute rcaron]
+            <anchor 225 770> mark @Anchor3__Anchor3;
+        pos base umacron
+            <anchor 275 720> mark @Anchor3__Anchor3;
+        pos base [Wcircumflex Wgrave Wacute Wdieresis]
+            <anchor 400 970> mark @Anchor3__Anchor3;
+        pos base [wcircumflex wgrave wacute wdieresis]
+            <anchor 400 770> mark @Anchor3__Anchor3;
+        pos base [Hbar uni1E9E]
+            <anchor 350 800> mark @Anchor3__Anchor3;
+        pos base Lslash
+            <anchor 225 800> mark @Anchor3__Anchor3;
+        pos base lslash
+            <anchor 175 800> mark @Anchor3__Anchor3;
+        pos base [circumflex caron]
+            <anchor 165 770> mark @Anchor3__Anchor3;
+        pos base uni25CC
+            <anchor 170 470> mark @Anchor3__Anchor3;
+
+            pos base [A Aacute Adieresis B D G H N O P R T U V a b d e h n o v Odieresis Udieresis adieresis edieresis odieresis Atilde Ntilde Otilde atilde ntilde otilde Aring Uring aring Oacute Uacute aacute eacute oacute Agrave Ograve Ugrave agrave egrave ograve Acircumflex Ocircumflex Ucircumflex acircumflex ecircumflex ocircumflex Amacron amacron Abreve abreve Dcaron emacron edotaccent ecaron Gbreve Gdotaccent Nacute nacute Ncaron ncaron Ohungarumlaut ohungarumlaut Racute Rcaron Tcaron Umacron Uhungarumlaut eth Thorn]
+            <anchor 300 0> mark @Anchor4__Anchor4;
+        pos base [C E F J X Y Z c k s x z Edieresis Ydieresis Eacute Yacute Egrave Ecircumflex scaron Zcaron zcaron Cacute cacute Cdotaccent cdotaccent Ccaron ccaron Emacron Edotaccent Ecaron sacute Ycircumflex Ygrave Zacute zacute Zdotaccent zdotaccent]
+            <anchor 250 0> mark @Anchor4__Anchor4;
+        pos base [I i l Idieresis Icircumflex dotlessi Idotaccent Imacron imacron idotaccent]
+            <anchor 100 0> mark @Anchor4__Anchor4;
+        pos base [K S u udieresis uring uacute ugrave ucircumflex Scaron Sacute umacron uhungarumlaut]
+            <anchor 275 0> mark @Anchor4__Anchor4;
+        pos base [L t Lacute Lcaron tcaron]
+            <anchor 200 0> mark @Anchor4__Anchor4;
+        pos base [M W m w AE OE Wcircumflex wcircumflex Wgrave wgrave Wacute wacute Wdieresis wdieresis]
+            <anchor 400 0> mark @Anchor4__Anchor4;
+        pos base [Q p q thorn]
+            <anchor 300 -200> mark @Anchor4__Anchor4;
+        pos base f
+            <anchor 250 -300> mark @Anchor4__Anchor4;
+        pos base [g gbreve gdotaccent uni0123]
+            <anchor 300 -300> mark @Anchor4__Anchor4;
+        pos base [j uni0237]
+            <anchor 100 -300> mark @Anchor4__Anchor4;
+        pos base [r racute rcaron Lslash]
+            <anchor 225 0> mark @Anchor4__Anchor4;
+        pos base [y ydieresis yacute ycircumflex ygrave]
+            <anchor 250 -200> mark @Anchor4__Anchor4;
+        pos base [fi fl]
+            <anchor 325 -300> mark @Anchor4__Anchor4;
+        pos base idieresis
+            <anchor 158 0> mark @Anchor4__Anchor4;
+        pos base [Iacute iacute igrave lacute]
+            <anchor 117 0> mark @Anchor4__Anchor4;
+        pos base Igrave
+            <anchor 83 0> mark @Anchor4__Anchor4;
+        pos base icircumflex
+            <anchor 140 0> mark @Anchor4__Anchor4;
+        pos base [ordfeminine ordmasculine]
+            <anchor 150 0> mark @Anchor4__Anchor4;
+        pos base [ae oe]
+            <anchor 500 0> mark @Anchor4__Anchor4;
+        pos base [Ccedilla ccedilla]
+            <anchor 250 -150> mark @Anchor4__Anchor4;
+        pos base [Oslash oslash]
+            <anchor 300 -20> mark @Anchor4__Anchor4;
+        pos base germandbls
+            <anchor 315 0> mark @Anchor4__Anchor4;
+        pos base ff
+            <anchor 475 -300> mark @Anchor4__Anchor4;
+        pos base [ffi ffl]
+            <anchor 550 -300> mark @Anchor4__Anchor4;
+        pos base [Dcroat dcroat hbar]
+            <anchor 325 0> mark @Anchor4__Anchor4;
+        pos base [Ecircumflexbelowdot Ebelowdot]
+            <anchor 250 -130> mark @Anchor4__Anchor4;
+        pos base [ecircumflexbelowdot ebelowdot]
+            <anchor 300 -130> mark @Anchor4__Anchor4;
+        pos base st
+            <anchor 465 0> mark @Anchor4__Anchor4;
+        pos base [Aogonek aogonek eogonek Uogonek]
+            <anchor 300 -170> mark @Anchor4__Anchor4;
+        pos base dcaron
+            <anchor 375 0> mark @Anchor4__Anchor4;
+        pos base [Eogonek scedilla]
+            <anchor 250 -170> mark @Anchor4__Anchor4;
+        pos base [uni0122 uni0145 uni0146 uni021A]
+            <anchor 300 -185> mark @Anchor4__Anchor4;
+        pos base [Iogonek iogonek iogonek.dotless]
+            <anchor 100 -170> mark @Anchor4__Anchor4;
+        pos base [uni0136 uni0218]
+            <anchor 275 -185> mark @Anchor4__Anchor4;
+        pos base [uni0137 uni0219]
+            <anchor 250 -185> mark @Anchor4__Anchor4;
+        pos base [uni013B uni021B]
+            <anchor 200 -185> mark @Anchor4__Anchor4;
+        pos base uni013C
+            <anchor 100 -185> mark @Anchor4__Anchor4;
+        pos base [lcaron lslash]
+            <anchor 175 0> mark @Anchor4__Anchor4;
+        pos base [Scedilla uogonek]
+            <anchor 275 -170> mark @Anchor4__Anchor4;
+        pos base [Hbar uni1E9E]
+            <anchor 350 0> mark @Anchor4__Anchor4;
+        pos base [circumflex caron]
+            <anchor 165 0> mark @Anchor4__Anchor4;
+        pos base uni25CC
+            <anchor 170 130> mark @Anchor4__Anchor4;
+
+            pos base [A Aacute Adieresis B D G H N O P R T U V a b d e h n o v Odieresis Udieresis adieresis edieresis odieresis Atilde Ntilde Otilde atilde ntilde otilde Aring Uring aring Oacute Uacute aacute eacute oacute Agrave Ograve Ugrave agrave egrave ograve Acircumflex Ocircumflex Ucircumflex acircumflex ecircumflex ocircumflex Amacron amacron Abreve abreve Dcaron emacron edotaccent ecaron Gbreve Gdotaccent Nacute nacute Ncaron ncaron Ohungarumlaut ohungarumlaut Racute Rcaron Tcaron Umacron Uhungarumlaut eth Thorn]
+            <anchor 300 0> mark @Anchor5__Anchor5;
+        pos base [C E F J X Y Z c k s x z Edieresis Ydieresis Eacute Yacute Egrave Ecircumflex scaron Zcaron zcaron Cacute cacute Cdotaccent cdotaccent Ccaron ccaron Emacron Edotaccent Ecaron sacute Ycircumflex Ygrave Zacute zacute Zdotaccent zdotaccent]
+            <anchor 250 0> mark @Anchor5__Anchor5;
+        pos base [I i l Idieresis Icircumflex dotlessi Idotaccent Imacron imacron idotaccent]
+            <anchor 100 0> mark @Anchor5__Anchor5;
+        pos base [K S u udieresis uring uacute ugrave ucircumflex Scaron Sacute umacron uhungarumlaut]
+            <anchor 275 0> mark @Anchor5__Anchor5;
+        pos base [L t Lacute Lcaron tcaron]
+            <anchor 200 0> mark @Anchor5__Anchor5;
+        pos base [M W m w AE OE Wcircumflex wcircumflex Wgrave wgrave Wacute wacute Wdieresis wdieresis]
+            <anchor 400 0> mark @Anchor5__Anchor5;
+        pos base [Q p q thorn]
+            <anchor 300 -200> mark @Anchor5__Anchor5;
+        pos base f
+            <anchor 250 -300> mark @Anchor5__Anchor5;
+        pos base [g gbreve gdotaccent uni0123]
+            <anchor 300 -300> mark @Anchor5__Anchor5;
+        pos base [j uni0237]
+            <anchor 100 -300> mark @Anchor5__Anchor5;
+        pos base [r racute rcaron Lslash]
+            <anchor 225 0> mark @Anchor5__Anchor5;
+        pos base [y ydieresis yacute ycircumflex ygrave]
+            <anchor 250 -200> mark @Anchor5__Anchor5;
+        pos base [fi fl]
+            <anchor 325 -300> mark @Anchor5__Anchor5;
+        pos base idieresis
+            <anchor 158 0> mark @Anchor5__Anchor5;
+        pos base [Iacute iacute igrave lacute]
+            <anchor 117 0> mark @Anchor5__Anchor5;
+        pos base Igrave
+            <anchor 83 0> mark @Anchor5__Anchor5;
+        pos base icircumflex
+            <anchor 140 0> mark @Anchor5__Anchor5;
+        pos base [ordfeminine ordmasculine]
+            <anchor 150 0> mark @Anchor5__Anchor5;
+        pos base [ae oe]
+            <anchor 500 0> mark @Anchor5__Anchor5;
+        pos base [Ccedilla ccedilla]
+            <anchor 250 -150> mark @Anchor5__Anchor5;
+        pos base [Oslash oslash]
+            <anchor 300 -20> mark @Anchor5__Anchor5;
+        pos base germandbls
+            <anchor 315 0> mark @Anchor5__Anchor5;
+        pos base ff
+            <anchor 475 -300> mark @Anchor5__Anchor5;
+        pos base [ffi ffl]
+            <anchor 550 -300> mark @Anchor5__Anchor5;
+        pos base [Dcroat dcroat hbar]
+            <anchor 325 0> mark @Anchor5__Anchor5;
+        pos base [Ecircumflexbelowdot Ebelowdot]
+            <anchor 250 -130> mark @Anchor5__Anchor5;
+        pos base [ecircumflexbelowdot ebelowdot]
+            <anchor 300 -130> mark @Anchor5__Anchor5;
+        pos base st
+            <anchor 465 0> mark @Anchor5__Anchor5;
+        pos base [Aogonek aogonek eogonek Uogonek]
+            <anchor 300 -170> mark @Anchor5__Anchor5;
+        pos base dcaron
+            <anchor 375 0> mark @Anchor5__Anchor5;
+        pos base [Eogonek scedilla]
+            <anchor 250 -170> mark @Anchor5__Anchor5;
+        pos base [uni0122 uni0145 uni0146 uni021A]
+            <anchor 300 -185> mark @Anchor5__Anchor5;
+        pos base [Iogonek iogonek iogonek.dotless]
+            <anchor 100 -170> mark @Anchor5__Anchor5;
+        pos base [uni0136 uni0218]
+            <anchor 275 -185> mark @Anchor5__Anchor5;
+        pos base [uni0137 uni0219]
+            <anchor 250 -185> mark @Anchor5__Anchor5;
+        pos base [uni013B uni021B]
+            <anchor 200 -185> mark @Anchor5__Anchor5;
+        pos base uni013C
+            <anchor 100 -185> mark @Anchor5__Anchor5;
+        pos base [lcaron lslash]
+            <anchor 175 0> mark @Anchor5__Anchor5;
+        pos base [Scedilla uogonek]
+            <anchor 275 -170> mark @Anchor5__Anchor5;
+        pos base [Hbar uni1E9E]
+            <anchor 350 0> mark @Anchor5__Anchor5;
+        pos base [circumflex caron]
+            <anchor 165 0> mark @Anchor5__Anchor5;
+        pos base uni25CC
+            <anchor 170 130> mark @Anchor5__Anchor5;
+
+            pos base [A Aacute Adieresis B D G H N O P R T U V a b d e h n o v Odieresis Udieresis adieresis edieresis odieresis Atilde Ntilde Otilde atilde ntilde otilde Aring Uring aring Oacute Uacute aacute eacute oacute Agrave Ograve Ugrave agrave egrave ograve Acircumflex Ocircumflex Ucircumflex acircumflex ecircumflex ocircumflex Amacron amacron Abreve abreve Dcaron emacron edotaccent ecaron Gbreve Gdotaccent Nacute nacute Ncaron ncaron Ohungarumlaut ohungarumlaut Racute Rcaron Tcaron Umacron Uhungarumlaut eth Thorn]
+            <anchor 600 0> mark @Anchor6__Anchor6;
+        pos base [C E F J X Y Z c k s x z Edieresis Ydieresis Eacute Yacute Egrave Ecircumflex scaron Zcaron zcaron Cacute cacute Cdotaccent cdotaccent Ccaron ccaron Emacron Edotaccent Ecaron sacute Ycircumflex Ygrave Zacute zacute Zdotaccent zdotaccent]
+            <anchor 500 0> mark @Anchor6__Anchor6;
+        pos base [I i l Igrave dotlessi Idotaccent Imacron imacron idotaccent]
+            <anchor 200 0> mark @Anchor6__Anchor6;
+        pos base [K S u udieresis uring uacute ugrave ucircumflex Scaron Sacute umacron uhungarumlaut]
+            <anchor 550 0> mark @Anchor6__Anchor6;
+        pos base [L t Lacute Lcaron tcaron]
+            <anchor 400 0> mark @Anchor6__Anchor6;
+        pos base [M W m w AE OE Wcircumflex wcircumflex Wgrave wgrave Wacute wacute Wdieresis wdieresis]
+            <anchor 800 0> mark @Anchor6__Anchor6;
+        pos base [Q p q thorn]
+            <anchor 600 -200> mark @Anchor6__Anchor6;
+        pos base f
+            <anchor 500 -300> mark @Anchor6__Anchor6;
+        pos base [g gbreve gdotaccent uni0123]
+            <anchor 600 -300> mark @Anchor6__Anchor6;
+        pos base [j uni0237]
+            <anchor 200 -300> mark @Anchor6__Anchor6;
+        pos base [r racute rcaron Lslash]
+            <anchor 450 0> mark @Anchor6__Anchor6;
+        pos base [y ydieresis yacute ycircumflex ygrave]
+            <anchor 500 -200> mark @Anchor6__Anchor6;
+        pos base [fi fl]
+            <anchor 650 -300> mark @Anchor6__Anchor6;
+        pos base Idieresis
+            <anchor 258 0> mark @Anchor6__Anchor6;
+        pos base idieresis
+            <anchor 316 0> mark @Anchor6__Anchor6;
+        pos base [Iacute iacute igrave lacute]
+            <anchor 233 0> mark @Anchor6__Anchor6;
+        pos base Icircumflex
+            <anchor 240 0> mark @Anchor6__Anchor6;
+        pos base icircumflex
+            <anchor 280 0> mark @Anchor6__Anchor6;
+        pos base [ordfeminine ordmasculine]
+            <anchor 300 0> mark @Anchor6__Anchor6;
+        pos base [ae oe]
+            <anchor 1000 0> mark @Anchor6__Anchor6;
+        pos base [Ccedilla ccedilla]
+            <anchor 500 -150> mark @Anchor6__Anchor6;
+        pos base [Oslash oslash]
+            <anchor 600 -20> mark @Anchor6__Anchor6;
+        pos base germandbls
+            <anchor 630 0> mark @Anchor6__Anchor6;
+        pos base ff
+            <anchor 950 -300> mark @Anchor6__Anchor6;
+        pos base [ffi ffl]
+            <anchor 1100 -300> mark @Anchor6__Anchor6;
+        pos base [Dcroat dcroat hbar]
+            <anchor 650 0> mark @Anchor6__Anchor6;
+        pos base [Ecircumflexbelowdot Ebelowdot]
+            <anchor 500 -130> mark @Anchor6__Anchor6;
+        pos base [ecircumflexbelowdot ebelowdot]
+            <anchor 600 -130> mark @Anchor6__Anchor6;
+        pos base st
+            <anchor 930 0> mark @Anchor6__Anchor6;
+        pos base [Aogonek aogonek eogonek Uogonek]
+            <anchor 600 -170> mark @Anchor6__Anchor6;
+        pos base dcaron
+            <anchor 750 0> mark @Anchor6__Anchor6;
+        pos base [Eogonek scedilla]
+            <anchor 500 -170> mark @Anchor6__Anchor6;
+        pos base [uni0122 uni0145 uni0146 uni021A]
+            <anchor 600 -185> mark @Anchor6__Anchor6;
+        pos base [Iogonek iogonek iogonek.dotless]
+            <anchor 200 -170> mark @Anchor6__Anchor6;
+        pos base [uni0136 uni0218]
+            <anchor 550 -185> mark @Anchor6__Anchor6;
+        pos base [uni0137 uni0219]
+            <anchor 500 -185> mark @Anchor6__Anchor6;
+        pos base [uni013B uni021B]
+            <anchor 400 -185> mark @Anchor6__Anchor6;
+        pos base uni013C
+            <anchor 200 -185> mark @Anchor6__Anchor6;
+        pos base [lcaron lslash]
+            <anchor 350 0> mark @Anchor6__Anchor6;
+        pos base [Scedilla uogonek]
+            <anchor 550 -170> mark @Anchor6__Anchor6;
+        pos base [Hbar uni1E9E]
+            <anchor 700 0> mark @Anchor6__Anchor6;
+        pos base [circumflex caron]
+            <anchor 305 0> mark @Anchor6__Anchor6;
+        pos base uni25CC
+            <anchor 276 174> mark @Anchor6__Anchor6;
+
+            pos base [A Aacute Adieresis B D G H N O P R T U V a b d e h n o v Odieresis Udieresis adieresis edieresis odieresis Atilde Ntilde Otilde atilde ntilde otilde Aring Uring aring Oacute Uacute aacute eacute oacute Agrave Ograve Ugrave agrave egrave ograve Acircumflex Ocircumflex Ucircumflex acircumflex ecircumflex ocircumflex Amacron amacron Abreve abreve Dcaron emacron edotaccent ecaron Gbreve Gdotaccent Nacute nacute Ncaron ncaron Ohungarumlaut ohungarumlaut Racute Rcaron Tcaron Umacron Uhungarumlaut eth Thorn]
+            <anchor 300 0> mark @Anchor7__Anchor7;
+        pos base [C F J X Y Z c k s x z Edieresis Ydieresis Eacute Yacute Egrave scaron Zcaron zcaron Cacute cacute Cdotaccent cdotaccent Ccaron ccaron Emacron Edotaccent Ecaron sacute Ycircumflex Ygrave Zacute zacute Zdotaccent zdotaccent]
+            <anchor 250 0> mark @Anchor7__Anchor7;
+        pos base [E Ecircumflex]
+            <anchor 290 0> mark @Anchor7__Anchor7;
+        pos base [I i l Idieresis Icircumflex dotlessi Idotaccent Imacron imacron idotaccent]
+            <anchor 100 0> mark @Anchor7__Anchor7;
+        pos base [K S u udieresis uring uacute ugrave ucircumflex Scaron Sacute umacron uhungarumlaut]
+            <anchor 275 0> mark @Anchor7__Anchor7;
+        pos base [L t Lacute Lcaron tcaron]
+            <anchor 200 0> mark @Anchor7__Anchor7;
+        pos base [M W m w AE OE Wcircumflex wcircumflex Wgrave wgrave Wacute wacute Wdieresis wdieresis]
+            <anchor 400 0> mark @Anchor7__Anchor7;
+        pos base [Q p q thorn]
+            <anchor 300 -200> mark @Anchor7__Anchor7;
+        pos base f
+            <anchor 250 -300> mark @Anchor7__Anchor7;
+        pos base [g gbreve gdotaccent uni0123]
+            <anchor 300 -300> mark @Anchor7__Anchor7;
+        pos base [j uni0237]
+            <anchor 100 -300> mark @Anchor7__Anchor7;
+        pos base [r racute rcaron Lslash]
+            <anchor 225 0> mark @Anchor7__Anchor7;
+        pos base [y ydieresis yacute ycircumflex ygrave]
+            <anchor 250 -200> mark @Anchor7__Anchor7;
+        pos base [fi fl]
+            <anchor 325 -300> mark @Anchor7__Anchor7;
+        pos base idieresis
+            <anchor 158 0> mark @Anchor7__Anchor7;
+        pos base [Iacute iacute igrave lacute]
+            <anchor 117 0> mark @Anchor7__Anchor7;
+        pos base Igrave
+            <anchor 83 0> mark @Anchor7__Anchor7;
+        pos base icircumflex
+            <anchor 140 0> mark @Anchor7__Anchor7;
+        pos base [ordfeminine ordmasculine]
+            <anchor 150 0> mark @Anchor7__Anchor7;
+        pos base [ae oe]
+            <anchor 500 0> mark @Anchor7__Anchor7;
+        pos base [Ccedilla ccedilla]
+            <anchor 250 -150> mark @Anchor7__Anchor7;
+        pos base [Oslash oslash]
+            <anchor 300 -20> mark @Anchor7__Anchor7;
+        pos base germandbls
+            <anchor 315 0> mark @Anchor7__Anchor7;
+        pos base ff
+            <anchor 475 -300> mark @Anchor7__Anchor7;
+        pos base [ffi ffl]
+            <anchor 550 -300> mark @Anchor7__Anchor7;
+        pos base [Dcroat dcroat hbar]
+            <anchor 325 0> mark @Anchor7__Anchor7;
+        pos base [Ecircumflexbelowdot Ebelowdot]
+            <anchor 290 -130> mark @Anchor7__Anchor7;
+        pos base [ecircumflexbelowdot ebelowdot]
+            <anchor 300 -130> mark @Anchor7__Anchor7;
+        pos base st
+            <anchor 465 0> mark @Anchor7__Anchor7;
+        pos base [Aogonek aogonek eogonek Uogonek]
+            <anchor 300 -170> mark @Anchor7__Anchor7;
+        pos base dcaron
+            <anchor 375 0> mark @Anchor7__Anchor7;
+        pos base [Eogonek scedilla]
+            <anchor 250 -170> mark @Anchor7__Anchor7;
+        pos base [uni0122 uni0145 uni0146 uni021A]
+            <anchor 300 -185> mark @Anchor7__Anchor7;
+        pos base [Iogonek iogonek iogonek.dotless]
+            <anchor 100 -170> mark @Anchor7__Anchor7;
+        pos base [uni0136 uni0218]
+            <anchor 275 -185> mark @Anchor7__Anchor7;
+        pos base [uni0137 uni0219]
+            <anchor 250 -185> mark @Anchor7__Anchor7;
+        pos base [uni013B uni021B]
+            <anchor 200 -185> mark @Anchor7__Anchor7;
+        pos base uni013C
+            <anchor 100 -185> mark @Anchor7__Anchor7;
+        pos base [lcaron lslash]
+            <anchor 175 0> mark @Anchor7__Anchor7;
+        pos base [Scedilla uogonek]
+            <anchor 275 -170> mark @Anchor7__Anchor7;
+        pos base [Hbar uni1E9E]
+            <anchor 350 0> mark @Anchor7__Anchor7;
+        pos base [circumflex caron]
+            <anchor 165 0> mark @Anchor7__Anchor7;
+        pos base uni25CC
+            <anchor 170 130> mark @Anchor7__Anchor7;
+
+} MarkToBase2;
+
+lookup MarkToMark8 {
+    lookupflag 0;
+    ;
+    # Original source: 2 
+            pos mark gravecomb
+            <anchor -33 170> mark @Anchor9_Anchor9_;
+        pos mark [acutecomb hungarumlautcomb]
+            <anchor 33 170> mark @Anchor9_Anchor9_;
+        pos mark [circumflexcomb tildecomb brevecomb dotaccentcomb dieresiscomb ringcomb caroncomb]
+            <anchor 0 170> mark @Anchor9_Anchor9_;
+        pos mark macroncomb
+            <anchor 0 120> mark @Anchor9_Anchor9_;
+
+            pos mark commaaccentcomb
+            <anchor 0 -185> mark @Anchor10_Anchor10_;
+        pos mark cedillacomb
+            <anchor 0 -170> mark @Anchor10_Anchor10_;
+        pos mark ogonekcomb
+            <anchor -88 -170> mark @Anchor10_Anchor10_;
+        pos mark dotbelowcomb
+            <anchor 0 -130> mark @Anchor10_Anchor10_;
+
+            pos mark commaaccentcomb
+            <anchor 0 -205> mark @Anchor11_Anchor11_;
+        pos mark cedillacomb
+            <anchor 0 -190> mark @Anchor11_Anchor11_;
+        pos mark ogonekcomb
+            <anchor -88 -190> mark @Anchor11_Anchor11_;
+        pos mark dotbelowcomb
+            <anchor 0 -150> mark @Anchor11_Anchor11_;
+
+            pos mark commaaccentcomb
+            <anchor 55 -235> mark @Anchor12_Anchor12_;
+        pos mark cedillacomb
+            <anchor 75 -220> mark @Anchor12_Anchor12_;
+        pos mark ogonekcomb
+            <anchor -7 -220> mark @Anchor12_Anchor12_;
+        pos mark dotbelowcomb
+            <anchor 50 -180> mark @Anchor12_Anchor12_;
+
+            pos mark commaaccentcomb
+            <anchor 0 -185> mark @Anchor13_Anchor13_;
+        pos mark cedillacomb
+            <anchor 0 -170> mark @Anchor13_Anchor13_;
+        pos mark ogonekcomb
+            <anchor -88 -170> mark @Anchor13_Anchor13_;
+        pos mark dotbelowcomb
+            <anchor 0 -130> mark @Anchor13_Anchor13_;
+
+} MarkToMark8;
+
+lookup PairPositioning14 {
+    lookupflag IgnoreMarks;
+    ;
+    # Original source: 3 
+    pos V idotaccent -4;
+    pos quotedblleft idotaccent 20;
+    pos quoteleft idotaccent 20;
+    pos dcroat idotaccent -30;
+    pos idotaccent F -4;
+    pos idotaccent J -4;
+    pos idotaccent V -11;
+    pos idotaccent f -4;
+    pos idotaccent s -5;
+    pos idotaccent v -4;
+    pos idotaccent fi -4;
+    pos idotaccent fl -4;
+    pos idotaccent scaron -5;
+    pos idotaccent ff -4;
+    pos idotaccent ffi -4;
+    pos idotaccent ffl -4;
+    pos idotaccent st -5;
+} PairPositioning14;
+
+feature ccmp {
+    script DFLT;
+    language dflt;
+            lookup LigatureSubstitution4;
+
+} ccmp;
+
+feature ccmp {
+    script latn;
+    language dflt;
+            lookup LigatureSubstitution4;
+
+} ccmp;
+
+feature ccmp {
+    script latn;
+    language AZE;
+            lookup LigatureSubstitution4;
+
+} ccmp;
+
+feature ccmp {
+    script latn;
+    language CAT;
+            lookup LigatureSubstitution4;
+
+} ccmp;
+
+feature ccmp {
+    script latn;
+    language TRK;
+            lookup LigatureSubstitution4;
+
+} ccmp;
+
+feature ccmp {
+    script DFLT;
+    language dflt;
+            lookup ChainedContextualGSUB5;
+
+} ccmp;
+
+feature ccmp {
+    script latn;
+    language dflt;
+            lookup ChainedContextualGSUB5;
+
+} ccmp;
+
+feature ccmp {
+    script latn;
+    language AZE;
+            lookup ChainedContextualGSUB5;
+
+} ccmp;
+
+feature ccmp {
+    script latn;
+    language CAT;
+            lookup ChainedContextualGSUB5;
+
+} ccmp;
+
+feature ccmp {
+    script latn;
+    language TRK;
+            lookup ChainedContextualGSUB5;
+
+} ccmp;
+
+feature liga {
+    script DFLT;
+    language dflt;
+            lookup LigatureSubstitution3;
+
+} liga;
+
+feature liga {
+    script latn;
+    language dflt;
+            lookup LigatureSubstitution3;
+
+} liga;
+
+feature liga {
+    script latn;
+    language AZE;
+            lookup LigatureSubstitution3;
+
+} liga;
+
+feature liga {
+    script latn;
+    language CAT;
+            lookup LigatureSubstitution3;
+
+} liga;
+
+feature liga {
+    script latn;
+    language TRK;
+            lookup LigatureSubstitution3;
+
+} liga;
+
+feature subs {
+    script DFLT;
+    language dflt;
+            lookup SingleSubstitution2;
+
+} subs;
+
+feature subs {
+    script latn;
+    language dflt;
+            lookup SingleSubstitution2;
+
+} subs;
+
+feature subs {
+    script latn;
+    language AZE;
+            lookup SingleSubstitution2;
+
+} subs;
+
+feature subs {
+    script latn;
+    language CAT;
+            lookup SingleSubstitution2;
+
+} subs;
+
+feature subs {
+    script latn;
+    language TRK;
+            lookup SingleSubstitution2;
+
+} subs;
+
+feature sups {
+    script DFLT;
+    language dflt;
+            lookup SingleSubstitution1;
+
+} sups;
+
+feature sups {
+    script latn;
+    language dflt;
+            lookup SingleSubstitution1;
+
+} sups;
+
+feature sups {
+    script latn;
+    language AZE;
+            lookup SingleSubstitution1;
+
+} sups;
+
+feature sups {
+    script latn;
+    language CAT;
+            lookup SingleSubstitution1;
+
+} sups;
+
+feature sups {
+    script latn;
+    language TRK;
+            lookup SingleSubstitution1;
+
+} sups;
+
+feature locl {
+    script latn;
+    language AZE;
+            lookup SingleSubstitution11;
+
+} locl;
+
+feature locl {
+    script latn;
+    language CAT;
+            lookup ChainedContextualGSUB7;
+
+} locl;
+
+feature locl {
+    script latn;
+    language TRK;
+            lookup SingleSubstitution10;
+
+} locl;
+
+feature kern {
+    script DFLT;
+    language dflt;
+            lookup PairPositioning1;
+
+} kern;
+
+feature kern {
+    script latn;
+    language dflt;
+            lookup PairPositioning1;
+
+} kern;
+
+feature kern {
+    script latn;
+    language AZE;
+            lookup PairPositioning1;
+
+} kern;
+
+feature kern {
+    script latn;
+    language CAT;
+            lookup PairPositioning1;
+
+} kern;
+
+feature kern {
+    script latn;
+    language TRK;
+            lookup PairPositioning1;
+
+} kern;
+
+feature kern {
+    script DFLT;
+    language dflt;
+            lookup PairPositioning14;
+
+} kern;
+
+feature kern {
+    script latn;
+    language dflt;
+            lookup PairPositioning14;
+
+} kern;
+
+feature kern {
+    script latn;
+    language AZE;
+            lookup PairPositioning14;
+
+} kern;
+
+feature kern {
+    script latn;
+    language CAT;
+            lookup PairPositioning14;
+
+} kern;
+
+feature kern {
+    script latn;
+    language TRK;
+            lookup PairPositioning14;
+
+} kern;
+
+feature mark {
+    script DFLT;
+    language dflt;
+            lookup MarkToBase2;
+
+} mark;
+
+feature mark {
+    script latn;
+    language dflt;
+            lookup MarkToBase2;
+
+} mark;
+
+feature mark {
+    script latn;
+    language AZE;
+            lookup MarkToBase2;
+
+} mark;
+
+feature mark {
+    script latn;
+    language CAT;
+            lookup MarkToBase2;
+
+} mark;
+
+feature mark {
+    script latn;
+    language TRK;
+            lookup MarkToBase2;
+
+} mark;
+
+feature mkmk {
+    script DFLT;
+    language dflt;
+            lookup MarkToMark8;
+
+} mkmk;
+
+feature mkmk {
+    script latn;
+    language dflt;
+            lookup MarkToMark8;
+
+} mkmk;
+
+feature mkmk {
+    script latn;
+    language AZE;
+            lookup MarkToMark8;
+
+} mkmk;
+
+feature mkmk {
+    script latn;
+    language CAT;
+            lookup MarkToMark8;
+
+} mkmk;
+
+feature mkmk {
+    script latn;
+    language TRK;
+            lookup MarkToMark8;
+
+} mkmk;

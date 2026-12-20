@@ -35,18 +35,19 @@ Keep the Python files together in `tools/`. The shared inheritance loader locate
 | `normalize-contours.py` | Audit outlines; optionally write verified CFF or TrueType repairs. |
 | `otf2ttf.py` | Convert native cubic CFF outlines to quadratic TrueType outlines. |
 | `font_google.py` | Prepare normalized, versioned TrueType copies with single-weight family naming and composite caron reconstruction. |
+| `font_shaping_audit.py` | Read-only Unicode normalization and combining-mark shaping audit. Run `python tools/font_shaping_audit.py fonts` from the repository root. |
 
 Use `--help` to inspect supported command options. These scripts have operation-specific source constraints and version safeguards. An existing final font may not satisfy an import or migration script's expected input state.
 
 ### Kerning
 
 ```sh
-python tools/kerning_test.py fonts/otf/Jimijon-Bold-2.098.otf J
-python tools/kerning_test_compact.py test fonts/otf/Jimijon-Bold-2.098.otf J
-python tools/kerning_test_compact.py expand APPROVED.csv --font fonts/otf/Jimijon-Bold-2.098.otf
+python tools/kerning_test.py fonts/otf/Jimijon-Bold-2.099.otf J
+python tools/kerning_test_compact.py test fonts/otf/Jimijon-Bold-2.099.otf J
+python tools/kerning_test_compact.py expand APPROVED.csv --font fonts/otf/Jimijon-Bold-2.099.otf
 python tools/kerning_test_compact.py merge MASTER.csv REVISIONS.csv
-python tools/kern_export.py fonts/otf/Jimijon-Bold-2.098.otf
-python tools/kern_build.py fonts/otf/Jimijon-Bold-2.098.otf APPROVED.csv 2.099 --optimize
+python tools/kern_export.py fonts/otf/Jimijon-Bold-2.099.otf
+python tools/kern_build.py fonts/otf/Jimijon-Bold-2.099.otf APPROVED.csv 2.100 --optimize
 ```
 
 The last command illustrates a *future* approved revision, not a pending change to the current distribution. Review measurements and inherited candidates before using BUILD. Negative values tighten; positive values loosen; explicit zero removes a pair. Measurement and CSV expansion are not optical approval. Use an appropriate output directory for generated review files. The full specimen utility retains its historical `Stubbed-VERSION-Kern-TARGET` filename convention, but the heading identifies the actual font.
@@ -67,14 +68,14 @@ The shared OTF writer retains `tools/Masters/` for unoptimized outputs and `tool
 
 The eight UFO packages in `sources/` provide editable interchange copies of the corresponding native CFF OTFs in `fonts/otf/`. The OTFs remain the production baseline. The UFOs were extracted from the approved fonts, rather than used to create the original outlines.
 
-The UFOs were generated using UFO Extractor 0.8.1, with GDEF glyph classifications and ligature carets restored after extraction. All eight packages passed validation against their corresponding release OTFs: exact outlines, advance widths, Unicode mappings, glyph inventories and kerning values; binary-identical GDEF and GPOS tables; and equivalent GSUB substitutions. Each contains 368 glyphs and 364 Unicode mappings.
+The UFOs were generated using UFO Extractor 0.8.1, with GDEF glyph classifications and ligature carets restored after extraction. All eight packages passed validation against their corresponding release OTFs: exact outlines, advance widths, Unicode mappings, glyph inventories and kerning values; binary-identical GDEF and GPOS tables; and equivalent GSUB substitutions. Each contains 371 glyphs and 367 Unicode mappings.
 
 ### Experimental UFO compilation
 
 To test compilation, install FontMake (`python -m pip install fontmake`) and run:
 
 ```sh
-fontmake -u sources/Jimijon-Bold-2.098.otf.ufo \
+fontmake -u sources/Jimijon-Bold-2.099.otf.ufo \
   -o otf \
   --keep-overlaps \
   --no-production-names \
@@ -83,7 +84,7 @@ fontmake -u sources/Jimijon-Bold-2.098.otf.ufo \
   --output-path Jimijon-Bold-UFO-Test.otf
 ```
 
-The experimental Sharp Bold FontMake build retained the original outlines and layout data with the options above, but seven sidebearings differed by one unit, CFF hinting was not preserved, and CFF and OS/2 metadata differed. The other seven UFOs passed source validation but have not undergone the same compilation test. Do not replace the published OTFs with experimental builds. A complete reproducible release build has not been established.
+The experimental v2.101 Sharp Bold FontMake build retained the original outlines and layout data with the options above, but seven sidebearings differed by one unit, CFF hinting was not preserved, and CFF and OS/2 metadata differed. The other seven UFOs passed source validation but have not undergone the same compilation test. Do not replace the published OTFs with experimental builds. A complete reproducible OTF release build from UFO sources has not been established.
 
 ## Historical production operations
 
@@ -98,8 +99,10 @@ The following scripts are retained with the original operation logic. They are n
 | `font_otf_alignment.py` | Specific native Rounded outline repairs, with versioned source inputs. |
 | `font_google_release.py` | Original v2.100 TrueType correction and hinting stage, with exact expected intermediate geometry. |
 | `font_license_release.py` | Original final licensing and version update; requires its exact pre-license source versions and directory layout. |
+| `font_dotbelow.py` | Adds the three dot-below glyphs to the v2.101 native OTF masters; includes outline, layout, kerning and normalization checks. These additions are already present in v2.102. |
+| `font_release_parity.py` | Read-only regression comparison of the v2.101 and v2.102 TTFs; requires both release inventories. |
 
-The release history and expected intermediate inputs are recorded in the [changelog](../CHANGELOG.md). The historical intermediates and approved editable artwork are not all contained in the public repository. A bit-for-bit rebuild of the published release has not been established from this repository alone. In particular, the TrueType finalizer has source-specific repairs and must not be applied blindly to a new conversion of the final OTFs. Preserve the Reserved Font Name in the published editions.
+The release history and expected intermediate inputs are recorded in the [changelog](../CHANGELOG.md). The historical intermediates and approved editable artwork are not all contained in the public repository. The v2.102 TrueType release was successfully rebuilt from the repository using `bash sources/build.sh`; all font tables matched except the modification timestamp and resulting checksum in the head table. In particular, the TrueType finalizer has source-specific repairs and must not be applied blindly to a new conversion of the final OTFs. Preserve the Reserved Font Name in the published editions.
 
 ## Third-party code
 

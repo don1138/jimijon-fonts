@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tildecomb" format="2">
+  <unicode hex="0303"/>
+  <anchor x="0" y="0" name="_Anchor-0"/>
+  <anchor x="30" y="170" name="Anchor-5"/>
+  <anchor x="0" y="0" name="_Anchor-5"/>
+  <outline>
+    <contour>
+      <point x="-196.4734649658203" y="20" type="line"/>
+      <point x="-96.47346496582031" y="20" type="line"/>
+      <point x="-94.0048828125" y="34" type="line" smooth="yes"/>
+      <point x="-92.24160766601562" y="44"/>
+      <point x="-86.6546630859375" y="53"/>
+      <point x="-78.42037963867188" y="60" type="curve" smooth="yes"/>
+      <point x="-60.775482177734375" y="75"/>
+      <point x="-36.775482177734375" y="75"/>
+      <point x="-24.420379638671875" y="60" type="curve" smooth="yes"/>
+      <point x="19.234283447265625" y="7"/>
+      <point x="107.23428344726562" y="7"/>
+      <point x="170.57962036132812" y="60" type="curve" smooth="yes"/>
+      <point x="201.3404541015625" y="87"/>
+      <point x="221.3355712890625" y="121"/>
+      <point x="227.5070037841797" y="156" type="curve" smooth="yes"/>
+      <point x="229.9755859375" y="170" type="line"/>
+      <point x="129.9755859375" y="170" type="line"/>
+      <point x="127.50700378417969" y="156" type="line" smooth="yes"/>
+      <point x="125.92005920410156" y="147"/>
+      <point x="120.15679931640625" y="137"/>
+      <point x="111.92250061035156" y="130" type="curve" smooth="yes"/>
+      <point x="94.27760314941406" y="115"/>
+      <point x="70.27760314941406" y="115"/>
+      <point x="57.92250061035156" y="130" type="curve" smooth="yes"/>
+      <point x="14.267837524414062" y="183"/>
+      <point x="-73.73216247558594" y="183"/>
+      <point x="-137.07749938964844" y="130" type="curve" smooth="yes"/>
+      <point x="-167.6619873046875" y="104"/>
+      <point x="-187.83343505859375" y="69"/>
+      <point x="-194.0048828125" y="34" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

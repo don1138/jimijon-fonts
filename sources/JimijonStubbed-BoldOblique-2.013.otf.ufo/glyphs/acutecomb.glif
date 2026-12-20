@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="acutecomb" format="2">
+  <unicode hex="0301"/>
+  <anchor x="0" y="0" name="_Anchor-0"/>
+  <anchor x="57" y="170" name="Anchor-5"/>
+  <anchor x="0" y="0" name="_Anchor-5"/>
+  <outline>
+    <contour>
+      <point x="29.337799072265625" y="20.0" type="line" smooth="yes"/>
+      <point x="38.251800537109375" y="20"/>
+      <point x="47.32865905761719" y="24.746002197265625"/>
+      <point x="53.160308837890625" y="32.457000732421875" type="curve" smooth="yes"/>
+      <point x="128.7930145263672" y="132.45700073242188" type="line" smooth="yes"/>
+      <point x="141.3988494873047" y="149.12399291992188"/>
+      <point x="133.05384826660156" y="170.0"/>
+      <point x="113.78684997558594" y="170.0" type="curve" smooth="yes"/>
+      <point x="58.58885192871094" y="170.0" type="line" smooth="yes"/>
+      <point x="49.67485046386719" y="170.0"/>
+      <point x="40.597991943359375" y="165.25399780273438"/>
+      <point x="34.76634216308594" y="157.54299926757812" type="curve" smooth="yes"/>
+      <point x="-40.866363525390625" y="57.542999267578125" type="line" smooth="yes"/>
+      <point x="-53.47218322753906" y="40.876007080078125"/>
+      <point x="-45.127197265625" y="20.0"/>
+      <point x="-25.860198974609375" y="20.0" type="curve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

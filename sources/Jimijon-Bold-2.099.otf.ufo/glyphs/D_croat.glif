@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Dcroat" format="2">
+  <advance width="700"/>
+  <unicode hex="00D0"/>
+  <unicode hex="0110"/>
+  <anchor x="325" y="800" name="Anchor-0"/>
+  <anchor x="325" y="0" name="Anchor-1"/>
+  <anchor x="325" y="0" name="Anchor-2"/>
+  <anchor x="650" y="0" name="Anchor-3"/>
+  <anchor x="325" y="0" name="Anchor-4"/>
+  <outline>
+    <contour>
+      <point x="50" y="375" type="line"/>
+      <point x="50" y="0" type="line"/>
+      <point x="450" y="0" type="line" smooth="yes"/>
+      <point x="560" y="0"/>
+      <point x="650" y="90"/>
+      <point x="650" y="200" type="curve" smooth="yes"/>
+      <point x="650" y="600" type="line" smooth="yes"/>
+      <point x="650" y="710"/>
+      <point x="560" y="800"/>
+      <point x="450" y="800" type="curve" smooth="yes"/>
+      <point x="50" y="800" type="line"/>
+      <point x="50" y="425" type="line"/>
+      <point x="0" y="425" type="line"/>
+      <point x="0" y="375" type="line"/>
+    </contour>
+    <contour>
+      <point x="250" y="375" type="line"/>
+      <point x="350" y="375" type="line"/>
+      <point x="350" y="425" type="line"/>
+      <point x="250" y="425" type="line"/>
+      <point x="250" y="600" type="line"/>
+      <point x="450" y="600" type="line"/>
+      <point x="450" y="200" type="line"/>
+      <point x="250" y="200" type="line"/>
+    </contour>
+  </outline>
+</glyph>

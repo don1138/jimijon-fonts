@@ -6,6 +6,7 @@ Entries are organized in reverse chronological order and use Conventional Commit
 
 ## Contents
 
+- [2026-12-19 — Unicode normalization and v2.102 release preparation](#milestone-2026-12-19-unicode-normalization-and-v2102-release-preparation)
 - [2026-12-15 — Licensing and public repository release preparation](#milestone-2026-12-15-licensing-and-public-repository-release-preparation)
 - [2026-12-15 — Native OTF alignment corrections](#milestone-2026-12-15-native-otf-alignment-corrections)
 - [2026-12-13–2026-12-15 — TrueType production and Google Fonts preparation](#milestone-2026-12-13-2026-12-15-truetype-production-and-google-fonts-preparation)
@@ -47,6 +48,49 @@ Entries are organized in reverse chronological order and use Conventional Commit
 - [2026-10-24 — Early version history](#milestone-2026-10-24-early-version-history)
 - [2026-10-24 — Project kickoff (19:28–20:13)](#milestone-2026-10-24-project-kickoff-19-28-20-13)
 - [Gaps and numbering qualifications](#history-qualifications)
+
+<a id="milestone-2026-12-19-unicode-normalization-and-v2102-release-preparation"></a>
+
+## 2026-12-19 — Unicode normalization and v2.102 release preparation
+
+### Unicode normalization and combining marks
+
+- **test(shaping):** Introduced `font_shaping_audit.py` to compare precomposed and canonically decomposed Unicode text in HarfBuzz, including glyph selection, advance widths and positioning in isolation and in a kerning context.
+- **fix(unicode):** The v2.101 audit identified 64 failures across 4,704 comparisons, all attributable to the missing combining dot below in decomposed forms of Ệ and ệ.
+- **feat(glyphs):** Added three glyphs to each native master: U+0323 COMBINING DOT BELOW (`dotbelowcomb`), U+1EB8 LATIN CAPITAL LETTER E WITH DOT BELOW (`Ebelowdot`) and U+1EB9 LATIN SMALL LETTER E WITH DOT BELOW (`ebelowdot`). Increased the inventory from 368 to 371 glyphs per font.
+- **fix(outlines):** Reused the approved dot-below geometry from Ệ and ệ, including the 100-unit upright dot, 30-unit baseline clearance, 40-unit uppercase optical offset and respective oblique geometry. Preserved every existing native outline and advance width.
+- **feat(layout):** Added a separate below-dot attachment class to the existing mark-to-base and mark-to-mark positioning. Assigned the combining mark zero advance width and inherited horizontal metrics from E and e for the two precomposed forms.
+- **feat(kerning):** Inherited directional kerning for the new precomposed glyphs from E and e, adding 372 stored pairs across the eight native OTFs. All 11,104 new dot collision checks passed.
+- **test(font):** `font_dotbelow.py` validated the original 368 glyphs in each master, existing kerning and OpenType layout, source metadata, new outlines and composition before writing the eight revised OTFs. Original OTF files were left untouched.
+
+### TrueType production and release validation
+
+- **build(ttf):** Rebuilt the eight hinted TrueType fonts as version 2.102 from the corrected native OTFs.
+- **fix(build):** Extended `sources/build.sh` to accept custom master and output directories and a release version. Restored the previously approved conversion-specific one-unit `aogonek` cusp correction in Sharp and Sanded Italic before hinting. Native Rounded alignment corrections remain in the OTF masters.
+- **test(shaping):** All 16 fonts in the v2.102 normalization audit passed 4,768 comparisons with zero findings and zero errors (149 decomposable characters per font and 15 encoded combining marks). All 528 non-precomposable mark probes produced a mark-feature effect without missing glyphs. This audit preceded the subsequent restoration of the approved `aogonek` cusp correction.
+- **test(compliance):** Following the cusp correction, Fontspector 1.6.0 reported zero failures for each of the four TrueType families. Warning counts were Sharp 16, Sanded 16, Stubbed 13 and Rounded 13 (58 total). Neither the `aogonek` overlap-bit warning nor the previously identified cusp defect remained. The remaining warnings include known advisory findings, auxiliary language coverage, the legacy Reserved Font Name notices and subset reachability.
+- **test(regression):** `font_release_parity.py` compared the finalized v2.102 TrueType candidates with v2.101. All 2,944 existing horizontal metrics were unchanged. All existing glyph outlines were unchanged except for one point in each Rounded `m`, shifted horizontally by one unit (0.1% of the em). Vertical coordinates and point counts were unchanged. Accepted both differences as negligible conversion rounding. Existing kerning, OpenType features and protected metadata passed the comparison.
+
+### Kerning inheritance data
+
+- **fix(sources):** Updated `kerning_inheritance.csv` with the three new glyphs and four previously missing functional-glyph rules: line separator, paragraph separator, dotted circle and `iogonek.dotless`. The two precomposed below-dot letters inherit from E and e; combining dot below is excluded from kerning. Preserved all 366 existing rules, yielding 373 total map entries.
+- **test(sources):** The updated map passed the existing `kerning_map.py` parser and validated the complete glyph inventories of all 16 revised fonts. No parser changes were necessary.
+
+### Final font inventory — v2.102
+
+All fonts contain 371 glyphs. Native OTF revisions remain independent; the eight TrueType files retain their established family and style names with synchronized version 2.102.
+
+| Design | Bold OTF | Bold Oblique OTF | TTF version |
+| --- | --- | --- | --- |
+| Sharp | 2.099 | 2.030 | 2.102 |
+| Sanded | 2.039 | 2.030 | 2.102 |
+| Stubbed | 2.035 | 2.013 | 2.102 |
+| Rounded | 2.080 | 2.030 | 2.102 |
+
+### Distribution and validation
+
+- **test(sources):** Regenerated and validated all eight UFO packages against the revised native OTFs.
+- **test(build):** Successfully rebuilt all eight v2.102 TTFs from the repository. All font tables matched the release files except for modification timestamps and resulting checksums.
 
 <a id="milestone-2026-12-15-licensing-and-public-repository-release-preparation"></a>
 

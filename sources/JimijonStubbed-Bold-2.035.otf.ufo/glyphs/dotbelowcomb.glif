@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dotbelowcomb" format="2">
+  <unicode hex="0323"/>
+  <anchor x="0" y="0" name="_Anchor-4"/>
+  <anchor x="0" y="-130" name="Anchor-6"/>
+  <anchor x="0" y="-150" name="Anchor-7"/>
+  <anchor x="50" y="-180" name="Anchor-8"/>
+  <anchor x="0" y="-130" name="Anchor-9"/>
+  <anchor x="0" y="0" name="_Anchor-9"/>
+  <outline>
+    <contour>
+      <point x="50.00001525878906" y="-79.99998474121094" type="curve" smooth="yes"/>
+      <point x="50.00001525878906" y="-52.99998474121094"/>
+      <point x="27.000015258789062" y="-29.999984741210938"/>
+      <point x="1.52587890625e-05" y="-29.999984741210938" type="curve" smooth="yes"/>
+      <point x="-26.999984741210938" y="-29.999984741210938"/>
+      <point x="-49.99998474121094" y="-52.99998474121094"/>
+      <point x="-49.99998474121094" y="-79.99998474121094" type="curve" smooth="yes"/>
+      <point x="-49.99998474121094" y="-106.99998474121094"/>
+      <point x="-26.999984741210938" y="-129.99998474121094"/>
+      <point x="1.52587890625e-05" y="-129.99998474121094" type="curve" smooth="yes"/>
+      <point x="27.000015258789062" y="-129.99998474121094"/>
+      <point x="50.00001525878906" y="-106.99998474121094"/>
+    </contour>
+  </outline>
+</glyph>
