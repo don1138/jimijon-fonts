@@ -2,7 +2,7 @@
 # Build Jimijon One TrueType fonts from the approved native OTF masters.
 # In the repository: bash sources/build.sh
 # In Font Engineering: bash build.sh (with its existing environment active)
-# Candidate: bash build.sh --masters PATH --output-dir PATH --version 2.102
+# Candidate: bash build.sh --masters PATH --output-dir PATH --version 2.103
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 if [[ -d "$here/../fonts/otf" && -f "$here/../tools/otf2ttf.py" ]]; then
@@ -30,14 +30,14 @@ parser = argparse.ArgumentParser(description="Build the eight hinted Jimijon TTF
 parser.add_argument("--masters", type=Path, default=default_masters)
 parser.add_argument("--output-dir", type=Path, default=default_output,
                     help="New directory for the eight TTF files (must not exist)")
-parser.add_argument("--version", default=None, help="TTF release version, e.g. 2.102")
+parser.add_argument("--version", default=None, help="TTF release version, e.g. 2.103")
 args = parser.parse_args(sys.argv[4:])
 if args.masters != default_masters and not args.version:
     parser.error("--version is required with a custom master directory")
 masters, output = args.masters.resolve(), args.output_dir.resolve()
-VERSION = args.version or "2.102"
+VERSION = args.version or "2.103"
 if not re.fullmatch(r"[0-9]+\.[0-9]{3}", VERSION):
-    parser.error("--version must use MAJOR.REVISION format, e.g. 2.102")
+    parser.error("--version must use MAJOR.REVISION format, e.g. 2.103")
 sys.path.insert(0, str(tools))
 from otf2ttf import otf_to_ttf
 from font_google import reconstruct_carons
@@ -61,9 +61,9 @@ def prepare(source, work):
         name = ps + '.ttf'
         cmap = f.getBestCmap()
         order = f.getGlyphOrder()
-        if VERSION == "2.102":
+        if VERSION in {"2.102", "2.103"}:
             require(len(order) == 371 and all(cp in cmap for cp in (0x0323, 0x1EB8, 0x1EB9)),
-                    f"{source.name}: v2.102 requires all three new dot-below glyphs")
+                    f"{source.name}: v{VERSION} requires all three new dot-below glyphs")
         widths = {n: w for n, (w, _) in f['hmtx'].metrics.items()}
         layout = {tag: f.reader[tag] for tag in LAYOUT}
         otf_to_ttf(f)

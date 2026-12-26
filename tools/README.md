@@ -22,7 +22,7 @@ Keep the Python files together in `tools/`. The shared inheritance loader locate
 
 | Utility | Purpose |
 | --- | --- |
-| `glyph_import.py` | Import or replace approved SVG artwork in supported native OTFs. |
+| `glyph_import.py` | Import or replace approved SVG artwork in native OTFs, including standardized multi-glyph charts and JSON batch configurations. |
 | `svg_round.py` | Round selected SVG corners, including 25-unit and 50-unit presets. |
 | `kerning_test.py` | Generate a full 146-position kerning specimen and diagnostic CSV. |
 | `kerning_test_compact.py` | Generate compact 82-position specimens; expand, merge and approve pair records; audit the original Latin Core expansion workflow. |
@@ -42,12 +42,12 @@ Use `--help` to inspect supported command options. These scripts have operation-
 ### Kerning
 
 ```sh
-python tools/kerning_test.py fonts/otf/Jimijon-Bold-2.099.otf J
-python tools/kerning_test_compact.py test fonts/otf/Jimijon-Bold-2.099.otf J
-python tools/kerning_test_compact.py expand APPROVED.csv --font fonts/otf/Jimijon-Bold-2.099.otf
+python tools/kerning_test.py fonts/otf/Jimijon-Bold-2.100.otf J
+python tools/kerning_test_compact.py test fonts/otf/Jimijon-Bold-2.100.otf J
+python tools/kerning_test_compact.py expand APPROVED.csv --font fonts/otf/Jimijon-Bold-2.100.otf
 python tools/kerning_test_compact.py merge MASTER.csv REVISIONS.csv
-python tools/kern_export.py fonts/otf/Jimijon-Bold-2.099.otf
-python tools/kern_build.py fonts/otf/Jimijon-Bold-2.099.otf APPROVED.csv 2.100 --optimize
+python tools/kern_export.py fonts/otf/Jimijon-Bold-2.100.otf
+python tools/kern_build.py fonts/otf/Jimijon-Bold-2.100.otf APPROVED.csv 2.101 --optimize
 ```
 
 The last command illustrates a *future* approved revision, not a pending change to the current distribution. Review measurements and inherited candidates before using BUILD. Negative values tighten; positive values loosen; explicit zero removes a pair. Measurement and CSV expansion are not optical approval. Use an appropriate output directory for generated review files. The full specimen utility retains its historical `Stubbed-VERSION-Kern-TARGET` filename convention, but the heading identifies the actual font.
@@ -75,7 +75,7 @@ The UFOs were generated using UFO Extractor 0.8.1, with GDEF glyph classificatio
 To test compilation, install FontMake (`python -m pip install fontmake`) and run:
 
 ```sh
-fontmake -u sources/Jimijon-Bold-2.099.otf.ufo \
+fontmake -u sources/Jimijon-Bold-2.100.otf.ufo \
   -o otf \
   --keep-overlaps \
   --no-production-names \
@@ -85,6 +85,14 @@ fontmake -u sources/Jimijon-Bold-2.099.otf.ufo \
 ```
 
 The experimental v2.101 Sharp Bold FontMake build retained the original outlines and layout data with the options above, but seven sidebearings differed by one unit, CFF hinting was not preserved, and CFF and OS/2 metadata differed. The other seven UFOs passed source validation but have not undergone the same compilation test. Do not replace the published OTFs with experimental builds. A complete reproducible OTF release build from UFO sources has not been established.
+
+## Release validation
+
+| Utility | Purpose |
+| --- | --- |
+| `font_repair_parity.py` | Read-only v2.102 to v2.103 regression audit. |
+| `ufo_restore_gdef.py` | Restore native GDEF data to extracted UFOs. |
+| `ufo_validate.py` | Validate UFO outlines, metrics and OpenType layout against native OTFs. |
 
 ## Historical production operations
 

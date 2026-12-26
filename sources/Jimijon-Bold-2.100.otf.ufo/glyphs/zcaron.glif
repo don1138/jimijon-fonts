@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="zcaron" format="2">
+  <advance width="550"/>
+  <unicode hex="017E"/>
+  <anchor x="250" y="780" name="Anchor-0"/>
+  <anchor x="250" y="0" name="Anchor-1"/>
+  <anchor x="250" y="0" name="Anchor-2"/>
+  <anchor x="500" y="0" name="Anchor-3"/>
+  <anchor x="250" y="0" name="Anchor-4"/>
+  <outline>
+    <contour>
+      <point x="0" y="0.0" type="line"/>
+      <point x="500" y="0" type="line"/>
+      <point x="500" y="199.99969482421875" type="line"/>
+      <point x="300" y="199.99969482421875" type="line"/>
+      <point x="500" y="400.00035095214844" type="line"/>
+      <point x="500" y="600.0000457763672" type="line"/>
+      <point x="0" y="600.0000457763672" type="line"/>
+      <point x="0" y="400.00035095214844" type="line"/>
+      <point x="200" y="400.00035095214844" type="line"/>
+      <point x="0" y="199.99969482421875" type="line"/>
+    </contour>
+    <contour>
+      <point x="197" y="620.0003967285156" type="line"/>
+      <point x="303" y="620.0003967285156" type="line"/>
+      <point x="390" y="769.9996948242188" type="line"/>
+      <point x="280" y="769.9996948242188" type="line"/>
+      <point x="250" y="717.9995574951172" type="line"/>
+      <point x="220" y="769.9996948242188" type="line"/>
+      <point x="110" y="769.9996948242188" type="line"/>
+    </contour>
+  </outline>
+</glyph>

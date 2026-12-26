@@ -29,7 +29,7 @@ Each font contains 371 glyphs and covers the [GF Latin Core](https://github.com/
 
 Albanian, Catalan, Croatian, Czech, Danish, Dutch, English, Finnish, French, German, Hungarian, Icelandic, Italian, Latvian, Lithuanian, Maltese, Norwegian Bokmål, Polish, Portuguese, Romanian, Serbian (Latin), Slovak, Spanish, Swedish, Turkish and Welsh.
 
-Version 2.102 adds E with dot below (Ẹ and ẹ) and the combining dot below, completing canonical Unicode normalization for all supported characters.
+Version 2.102 added E with dot below (Ẹ and ẹ) and the combining dot below, completing canonical Unicode normalization for all supported characters.
 
 ### OpenType Features
 
@@ -93,13 +93,15 @@ Build all eight hinted TrueType fonts from the native OTFs:
 bash sources/build.sh
 ```
 
-The generated fonts are written to `build/fonts/ttf/`. The published fonts remain unchanged. Remove the generated `build/fonts/ttf/` directory before running the build again. The script defaults to TrueType version 2.102 and accepts optional `--masters`, `--output-dir` and `--version` arguments.
+The generated fonts are written to `build/fonts/ttf/`. The published fonts remain unchanged. Remove the generated `build/fonts/ttf/` directory before running the build again. The script defaults to TrueType version 2.103 and accepts optional `--masters`, `--output-dir` and `--version` arguments.
 
-The eight UFO packages in `sources/` are validated editable interchange copies of the current native OTFs. The build uses the OTFs, not the UFOs. All eight TrueType fonts were successfully rebuilt from the repository, with identical font data apart from modification timestamps and checksums.
+The eight UFO packages in `sources/` are validated editable interchange copies of the current native OTFs. The build uses the OTFs, not the UFOs. All eight v2.103 TrueType fonts were successfully rebuilt from the repository, with identical font data apart from modification timestamps and checksums.
 
 See the [production tools documentation](tools/README.md) for other commands, dependencies, source data and historical release operations.
 
 ## Changelog
+
+**December 26, 2026:** Version 2.103. Corrected selected S, accented s, accented z and dollar-sign outlines. Preserved advance widths and kerning. Updated all eight native OTFs, hinted TTFs and validated UFO sources. All four TrueType families passed Fontspector with zero failures.
 
 **December 19, 2026:** Version 2.102. Added three glyphs to resolve Unicode normalization issues, extended mark positioning and inherited kerning, and rebuilt the eight hinted TrueType fonts. All 16 fonts passed the normalization audit, and all four TrueType families passed Fontspector with zero failures.
 

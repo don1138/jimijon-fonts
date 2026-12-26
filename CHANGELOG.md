@@ -6,6 +6,7 @@ Entries are organized in reverse chronological order and use Conventional Commit
 
 ## Contents
 
+- [2026-12-26 — Glyph corrections and v2.103 release](#milestone-2026-12-26-glyph-corrections)
 - [2026-12-19 — Unicode normalization and v2.102 release preparation](#milestone-2026-12-19-unicode-normalization-and-v2102-release-preparation)
 - [2026-12-15 — Licensing and public repository release preparation](#milestone-2026-12-15-licensing-and-public-repository-release-preparation)
 - [2026-12-15 — Native OTF alignment corrections](#milestone-2026-12-15-native-otf-alignment-corrections)
@@ -48,6 +49,22 @@ Entries are organized in reverse chronological order and use Conventional Commit
 - [2026-10-24 — Early version history](#milestone-2026-10-24-early-version-history)
 - [2026-10-24 — Project kickoff (19:28–20:13)](#milestone-2026-10-24-project-kickoff-19-28-20-13)
 - [Gaps and numbering qualifications](#history-qualifications)
+
+<a id="milestone-2026-12-26-glyph-corrections"></a>
+
+## 2026-12-26 — Glyph corrections and v2.103 release
+
+- **fix(glyphs):** Corrected lowercase š geometry and caron placement on š and ž where required.
+- **fix(outlines):** Restored the 200-unit lower vertical stroke in uppercase S and its accented derivatives in Sanded and Stubbed.
+- **fix(outlines):** Corrected the internal dollar-sign aperture radii in Rounded, Sanded and Stubbed.
+- **feat(tools):** Generalized the SVG glyph importer with standardized artwork cells, explicit glyph identifiers and JSON batch configurations.
+- **build(fonts):** Replaced 20 upright glyph outlines, regenerated the four 10-degree Oblique styles and rebuilt all eight hinted TrueType fonts as v2.103.
+- **test(regression):** Preserved advance widths and kerning throughout. Reviewed and accepted minor oblique coordinate rounding, revised-outline sidebearing differences and four one-unit AE mark-anchor adjustments.
+- **test(shaping):** All 16 OTFs and TTFs passed 4,768 Unicode normalization comparisons with zero review findings or errors.
+- **test(compliance):** All eight TTFs passed Fontspector with zero failures. Native OTF findings were reviewed against the maintenance scope.
+- **build(webfonts):** Generated and verified eight WOFF and eight WOFF2 fonts against native OTF tables, excluding the head table. Updated their CSS and README files.
+- **test(build):** Rebuilt all eight v2.103 TTFs from the repository. Every font table matched the approved release, excluding only modification timestamps and checksum adjustments.
+- **test(sources):** All eight regenerated UFOs passed outline, advance width, GDEF, GPOS and GSUB equivalence validation.
 
 <a id="milestone-2026-12-19-unicode-normalization-and-v2102-release-preparation"></a>
 

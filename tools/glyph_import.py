@@ -1,76 +1,51 @@
 #!/usr/bin/env python3
 # ================================================================
 # JIMIJON GLYPH IMPORT
-# Version: 1.2.0 | Modified: 2026-12-10
+# Version: 2.0.0 | Modified: 2026-12-26
 # ================================================================
 # PURPOSE
-# ADD: Import missing accented glyphs from the approved chart. Optional
-# stroked letters and lowercase Eth are imported in the same build;
-# only the authorized Ø/ø redraws replace existing outlines. Ð aliases Đ.
-# REPLACE: Replace one explicitly selected, already mapped glyph using
-# approved standalone artwork, without changing its glyph ID or cmap.
-# Both workflows currently accept upright Sharp CFF1 OTFs only.
+# Import approved artwork into versioned upright Jimijon CFF1 OTFs.
+# Legacy add and replace commands remain compatible. The generic import
+# and batch commands use explicit targets, operation and metric policies.
 #
-# REQUIREMENTS
-# Activate the existing virtual environment. Requires fontTools, Shapely
-# and freetype-py. Keep font_optimize.py adjacent. skia-pathops is needed
-# only when separate artwork shapes touch or intersect and need unioning.
-# SVG files and SVG source stored in .txt files are both accepted.
+# STANDARD ARTWORK
+# A standalone cell has viewBox="0 0 1000 1300", font origin (0,1000),
+# and one artwork object, optionally accompanied by a Guides layer.
+# For a multi-cell chart use root-level Characters and Guides groups.
+# Each Characters child is a named glyph group, e.g. Sanded-U-0161.
+# Each has an identically positioned Guide-Sanded-U-0161 group under
+# Guides with a rect x=0 y=0 width=1000 height=1300. Cell and guide
+# transforms must be translations only; paths are local to the cell.
+# Outlines are filled paths/rects, one SVG unit per font unit.
+# Label and guide contents are never imported. Color has no meaning.
 #
-# COMMANDS (from Font Engineering)
-#   python3 glyph_import.py add SOURCE.otf CHART.txt NEW_VERSION
-#       [--stroked STROKES.txt --eth ETH.txt] [--dry-run]
-# The original syntax without 'add' remains supported. --stroked and
-# --eth are optional but must be supplied together. Example:
-#   python3 glyph_import.py add Distribution/Jimijon-Bold-2.089.otf \
-#       Jimijon-Sharp-Accented-Characters-Updated.txt 2.090 \
-#       --stroked "Stroked Diacritics.txt" --eth "Lowercase Eth.txt" --dry-run
+# COMMANDS (activate the existing virtual environment first)
+#   python3 glyph_import.py replace SOURCE.otf ART.svg VERSION U+0161 \
+#     --group Sanded-U-0161 --metrics preserve --dry-run
+#   python3 glyph_import.py import SOURCE.otf ART.svg VERSION U+0161 \
+#     --operation replace --group Sanded-U-0161 --metrics preserve --dry-run
+#   python3 glyph_import.py batch CONFIG.json --dry-run
+# Remove --dry-run only after review; writes validated OTFs to Distribution/.
+# No sources or previous outputs are overwritten. A batch builds and
+# validates every font in memory before writing any output.
 #
-#   python3 glyph_import.py replace SOURCE.otf ARTWORK.txt NEW_VERSION TARGET
-#       [--group ID] [--metrics standard|spacing-mark|preserve] [--dry-run]
-# TARGET is a single Unicode character or U+XXXX code point. Example:
-#   python3 glyph_import.py replace Distribution/Jimijon-Bold-2.091.otf \
-#       "Lowercase Eth(1).txt" 2.092 U+00F0 --dry-run
-# A standalone cell must have viewBox="0 0 1000 1300". The root-level
-# Guides/GUIDES layer is ignored. If exactly one artwork group/path/rect
-# remains, it is selected; otherwise specify its exact root-level ID with
-# --group. All filled paths/rectangles within that selection are imported;
-# remove construction bars or other guides from the selected artwork first.
-# TARGET explicitly determines the glyph mapping, not the artwork label.
-# Shared cmap glyphs, missing targets and empty source glyphs are refused.
+# JSON CONFIGURATION (paths relative to the JSON file; absolute also valid)
+# {"schema_version":1,"jobs":[
+#   {"source":"Distribution/Font-Bold-2.001.otf","artwork":"chart.svg",
+#    "version":"2.002","glyphs":[
+#       {"target":"U+0161","group":"Sanded-U-0161",
+#        "operation":"replace","metrics":"preserve"}]}]}
+# For additions use operation=add; a preserve add additionally requires
+# explicit advance (integer font units). Standard/spacing-mark metrics
+# remain supported. Legacy add syntax is retained for older accent charts.
 #
-# METRICS (replace only)
-# standard (default): translate X to LSB 0; advance = rounded width + 50.
-# spacing-mark: translate X to LSB 25; advance = rounded width + 50.
-# preserve: retain the existing advance, keep the SVG's transformed X
-# origin as drawn, and recalculate the LSB from the new outline. Use for
-# intentional overhangs and zero-advance combining marks. This does NOT
-# automatically align a new mark to the old one; prepare its X placement
-# in the artwork. Zero-advance targets require explicit --metrics preserve.
-# All modes retain the artwork's Y placement (font Y = 1000 - SVG Y).
-# No rescaling or automatic adjustment of dependent glyphs/anchors.
-#
-# GEOMETRY AND METRICS (add)
-# 1000 UPM; chart cells 1000 x 1300, baseline at SVG Y=1000.
-# Chart: retain base advance except side-mounted caron clearance.
-# Standalone letters: preserve Y placement and shape; translate X to LSB 0,
-# set advance to rounded outline width + 50, including Ø/ø redraws.
-# Attached marks and intersecting strokes are unioned with curve preservation.
-# Existing Đ/đ and other already mapped additions are skipped.
-#
-# VALIDATION AND OUTPUT (both commands)
-# New version must exceed the source version. --dry-run performs the same
-# build and regression checks in memory without writing. Remove --dry-run
-# to write the validated new OTF to Distribution/ beside font_optimize.py.
-# Existing outputs are never overwritten. A dry run missing a required
-# curve union is incomplete (exit 2); install skia-pathops before building.
-# Original GPOS/GSUB, unrelated glyphs, mappings and existing subroutines
-# are preserved. No new kern pairs, no automatic re-kerning, no independent
-# optical/shaping/installation approval. Changed glyphs are rendered at
-# four sizes with and without hinting; unchanged glyph rasters are compared.
+# REQUIREMENTS: fontTools, Shapely, freetype-py, adjacent font_optimize.py.
+# skia-pathops required only if separate artwork shapes touch/intersect.
+# Validation includes exact unaffected glyphs, layout and raster comparisons.
+# Optical spacing, shaping and application installation remain separate.
 # ================================================================
 
-import argparse, io, math, re, sys, unicodedata as ud
+import argparse, io, json, math, re, sys, unicodedata as ud
 from pathlib import Path
 from collections import Counter
 import xml.etree.ElementTree as ET
@@ -288,11 +263,82 @@ def load_replacement(path,group=None):
     return items[0],matrix(root)
 
 
-def extract_replacement(cp,e,t,font,cmap,metrics,dry_run):
-    """Convert artwork to font coordinates and apply the selected metric policy."""
-    ch=chr(cp); name=cmap[cp]; oldadv,_=font['hmtx'][name]
-    require(opt.outline(font,name)[1] is not None,'Cannot replace an empty source glyph')
-    require(oldadv!=0 or metrics=='preserve','Zero-advance target requires --metrics preserve')
+def glyph_group_id(e):
+    return e.get('id','')
+
+
+def load_normalized_chart(path):
+    root=ET.parse(path).getroot()
+    require(root.tag==NS+'svg','Not SVG')
+    layers={}
+    for e in root:
+        if e.tag==NS+'g' and e.get('id') in ('Characters','Guides'):
+            require(e.get('id') not in layers,'Duplicate chart layer')
+            layers[e.get('id')]=e
+    require(set(layers)=={'Characters','Guides'},'Expected Characters and Guides layers')
+    def translation(t):
+        require(tuple(t)[:4]==(1,0,0,1),'Cell/guide transform must be translation only')
+        return t
+    root_t=translation(matrix(root))
+    ct=translation(root_t.transform(matrix(layers['Characters'])))
+    gt=translation(root_t.transform(matrix(layers['Guides'])))
+    chars={}; guides={}
+    for e in layers['Characters']:
+        gid=glyph_group_id(e)
+        require(e.tag==NS+'g' and re.fullmatch(r'(?:[A-Za-z0-9]+-)?U[-+][0-9A-Fa-f]{4,6}',gid),
+                f'Invalid glyph group: {gid}')
+        require(gid not in chars,f'Duplicate glyph group: {gid}')
+        chars[gid]=(e,translation(ct.transform(matrix(e))))
+    for e in layers['Guides']:
+        if e.tag!=NS+'g': continue
+        gid=glyph_group_id(e)
+        require(gid.startswith('Guide-'),f'Unexpected guide group: {gid}')
+        gid=gid[6:]
+        require(gid not in guides,f'Duplicate guide: {gid}')
+        rects=[r for r in e if r.tag==NS+'rect']
+        require(len(rects)==1,'Expected one cell rectangle')
+        rect=rects[0]
+        require(tuple(float(rect.get(k,'0')) for k in ('x','y','width','height'))==(0,0,1000,1300)
+                and matrix(rect)==IDENT, f'{gid}: invalid cell rectangle')
+        guides[gid]=translation(gt.transform(matrix(e)))
+    require(chars and chars.keys()==guides.keys(),'Glyph and guide inventories disagree')
+    for gid,(e,t) in chars.items():
+        require(t==guides[gid],f'{gid}: glyph origin differs from cell guide')
+    # artwork() applies matrix(e) itself. Invert the verified guide cell
+    # translation here, leaving the cell's local coordinates unchanged.
+    return {gid:(e,t.inverse().transform(ct)) for gid,(e,t) in chars.items()}
+
+
+DESIGNS={'Jimijon-Bold':'Sharp','JimijonRounded-Bold':'Rounded',
+         'JimijonSanded-Bold':'Sanded','JimijonStubbed-Bold':'Stubbed'}
+
+
+def select_artwork(path,group,cp,font):
+    root=ET.parse(path).getroot()
+    if any(e.get('id')=='Characters' and e.tag==NS+'g' for e in root):
+        require(isinstance(group,str) and group,'Chart import requires explicit group')
+        groups=load_normalized_chart(path)
+        require(group in groups,f'Artwork group not found: {group}')
+        m=re.fullmatch(r'(?:(?P<variant>[A-Za-z0-9]+)-)?U[-+](?P<cp>[0-9A-Fa-f]{4,6})',group)
+        require(m and int(m['cp'],16)==cp,'Artwork group Unicode differs from target')
+        require(not m['variant'] or m['variant']==DESIGNS[font['name'].getDebugName(6)],
+                'Artwork group variant differs from source font')
+        return groups[group]
+    return load_replacement(path,group)
+
+
+def extract_import(cp,e,t,font,cmap,metrics,dry_run,*,replace=True,advance=None):
+    ch=chr(cp)
+    if replace:
+        name=cmap[cp]; oldadv,_=font['hmtx'][name]
+        require(opt.outline(font,name)[1] is not None,'Cannot replace an empty source glyph')
+        require(oldadv!=0 or metrics=='preserve','Zero-advance target requires --metrics preserve')
+        require(advance is None,'Replacement may not specify advance')
+    else:
+        require(advance is None or metrics=='preserve','Explicit advance requires preserve metrics')
+        require(metrics!='preserve' or (type(advance) is int and 0<=advance<=65535),
+                'Add with preserve metrics requires explicit integer advance')
+        oldadv=advance
     parts=list(artwork(e,Transform(1,0,0,-1,0,1000).transform(t)))
     rec,geom,deferred,touch=join_parts(parts,ch,dry_run)
     x0,y0,x1,y1=bounds(rec)
@@ -304,6 +350,10 @@ def extract_replacement(cp,e,t,font,cmap,metrics,dry_run):
     from shapely.affinity import translate
     pen=RecordingPen(); replayRecording(rec,TransformPen(pen,Transform(1,0,0,1,dx,0)))
     return pen.value,translate(geom,xoff=dx),otRound(x1-x0)+50,lsb,deferred,touch
+
+
+def extract_replacement(cp,e,t,font,cmap,metrics,dry_run):
+    return extract_import(cp,e,t,font,cmap,metrics,dry_run)
 
 
 def extract(cp,e,guide,layer,font,cmap,dry_run):
@@ -326,15 +376,16 @@ def extract(cp,e,guide,layer,font,cmap,dry_run):
     lsb=otRound(x0)
     return rec,intended,adv,lsb,deferred,touch
 
-def run(source,svg,new,dry_run=False,stroked=None,eth=None,*,target=None,group=None,metrics="standard"):
-    """Build and validate either an addition or a single authorized replacement."""
-    require(target is None or (stroked is None and eth is None),"Replacement cannot use addition options")
+def run(source,svg,new,dry_run=False,stroked=None,eth=None,*,target=None,group=None,metrics="standard",entries=None,collect=False):
+    """Build and validate one font; optionally return validated bytes without writing."""
+    require((target is None and entries is None) or (stroked is None and eth is None),"Explicit imports cannot use legacy addition options")
+    require(entries is None or target is None,"Use entries or target, not both")
     require((stroked is None)==(eth is None),'Supply --stroked and --eth together')
     inputs=[svg]+([stroked,eth] if stroked is not None else [])
     before=source.read_bytes(); input_bytes={p:p.read_bytes() for p in inputs}
     font=opt.load(before); original=opt.load(before); old=opt.source_version(font,source)
     require(opt.version_key(new)>opt.version_key(old),'New version must exceed old version')
-    require(font['head'].unitsPerEm==1000 and font['post'].formatType==3 and font['post'].italicAngle==0 and font['name'].getDebugName(6)=='Jimijon-Bold','Expected upright Sharp 1000-UPM OTF')
+    require(font['head'].unitsPerEm==1000 and font['post'].formatType==3 and font['post'].italicAngle==0 and font['name'].getDebugName(6) in DESIGNS,'Expected upright Jimijon 1000-UPM OTF')
     opt.check_optimizable(font); opt.check_dependencies()
     require(set(font.reader.keys())<={'head','hhea','maxp','OS/2','name','cmap','post','CFF ','GPOS','GSUB','hmtx','GDEF','kern'},'Unexpected font tables')
     output=opt.output_path(source.stem[:-len(old)]+new+'.otf',True)
@@ -349,7 +400,12 @@ def run(source,svg,new,dry_run=False,stroked=None,eth=None,*,target=None,group=N
         require(replace or name not in order,f'Unmapped glyph name already exists: {name}')
         require(0<=adv<=65535 and -32768<=lsb<=32767,'Invalid metric')
         pen=T2CharStringPen(None if adv==top.Private.defaultWidthX else adv-top.Private.nominalWidthX,None,roundTolerance=0)
-        replayRecording(rec,pen); char=pen.getCharString(top.Private,font['CFF '].cff.GlobalSubrs)
+        # Quantize absolute coordinates to the CFF 16.16 grid before
+        # delta encoding; independently rounded deltas can accumulate
+        # microscopic gaps at otherwise exactly closed contours.
+        quantized=[(op,tuple((otRound(x*65536)/65536,otRound(y*65536)/65536)
+                             for x,y in pts)) for op,pts in rec]
+        replayRecording(quantized,pen); char=pen.getCharString(top.Private,font['CFF '].cff.GlobalSubrs)
         if replace:
             cs.charStringsIndex[cs.charStrings[name]]=char
             replaced.add(name)
@@ -359,7 +415,23 @@ def run(source,svg,new,dry_run=False,stroked=None,eth=None,*,target=None,group=N
         if wait: deferred.append(chr(cp))
         if touch: joined.append(chr(cp))
         print(f'U+{cp:04X} {chr(cp)} {name}: advance {adv}, LSB {lsb}' + (' [replace]' if replace else ''),flush=True)
-    if target is None:
+    if entries is not None:
+        require(isinstance(entries,list) and entries,'Empty glyph entries')
+        for entry in entries:
+            require(isinstance(entry,dict) and set(entry)<={'target','group','operation','metrics','advance'},'Invalid glyph entry keys')
+            require({'target','operation','metrics'}<=set(entry),'Entry needs target, operation and metrics')
+            cp=replacement_code(entry['target']); require(cp not in pending,'Duplicate target')
+            operation=entry['operation']; policy=entry['metrics']
+            require(operation in ('add','replace') and policy in ('standard','spacing-mark','preserve'),'Invalid operation or metrics')
+            replace=operation=='replace'
+            require((cp in cmap)==replace,
+                    f'U+{cp:04X}: '+('not mapped; use add' if replace else 'already mapped; use replace'))
+            if replace:
+                require(sum(n==cmap[cp] for n in cmap.values())==1,'Shared source glyph would change another character')
+            e,t=select_artwork(svg,entry.get('group'),cp,font)
+            install(cp,extract_import(cp,e,t,font,cmap,policy,dry_run,
+                                      replace=replace,advance=entry.get('advance')),replace)
+    elif target is None:
         groups,guides,layer=load_chart(svg)
         for cp,e in groups.items():
             if cp in cmap: skipped.append(cp); continue
@@ -369,7 +441,7 @@ def run(source,svg,new,dry_run=False,stroked=None,eth=None,*,target=None,group=N
         require(cp in cmap,f'U+{cp:04X} is not mapped in the source; use add for additions')
         require(sum(n==cmap[cp] for n in cmap.values())==1,
                 'Shared source glyph would change another character')
-        e,t=load_replacement(svg,group)
+        e,t=select_artwork(svg,group,cp,font)
         install(cp,extract_replacement(cp,e,t,font,cmap,metrics,dry_run),True)
     if stroked is not None:
         standalone=load_standalone(stroked,eth)
@@ -388,13 +460,14 @@ def run(source,svg,new,dry_run=False,stroked=None,eth=None,*,target=None,group=N
     top.recalcFontBBox(); font['head'].xMin,font['head'].yMin,font['head'].xMax,font['head'].yMax=top.FontBBox
     require(font['head'].yMax<=font['OS/2'].usWinAscent and -font['head'].yMin<=font['OS/2'].usWinDescent,'New glyph exceeds existing clipping metrics')
     font['hhea'].recalc(font)
-    if target is None:
+    additions=len(order)!=len(old_order) or bool(aliases)
+    if additions:
         os2=font['OS/2']; oldbits=os2.getUnicodeRanges(); os2.recalcUnicodeRanges(font); os2.setUnicodeRanges(oldbits|os2.getUnicodeRanges()); os2.updateFirstAndLastCharIndex(font)
     font['head'].fontRevision=float(new); top.version=new
     for n in font['name'].names:
         if n.nameID in (3,5): n.string=opt.revise_name(n.toUnicode(),old,new).encode(n.getEncoding())
     changed={'head','hhea','name','CFF ','hmtx'}
-    if target is None: changed.update({'maxp','OS/2','cmap'})
+    if additions: changed.update({'maxp','OS/2','cmap'})
     for tag in font.reader.keys():
         if tag not in changed:
             raw=DefaultTable(tag); raw.data=font.reader[tag]; font[tag]=raw
@@ -445,34 +518,86 @@ def run(source,svg,new,dry_run=False,stroked=None,eth=None,*,target=None,group=N
     if deferred:
         print('INCOMPLETE DRY RUN: curve unions not performed (skia-pathops unavailable): '+' '.join(deferred))
         sys.exit(2)
-    if dry_run: print('Dry run only — no font written.'); return
-    opt.write_output(output,result)
+    if dry_run: print('Dry run only — no font written.')
+    if collect: return output,result
+    if not dry_run: opt.write_output(output,result)
+
+def batch(config,dry_run):
+    def pairs(items):
+        result={}
+        for k,v in items:
+            require(k not in result,f'Duplicate JSON key: {k}')
+            result[k]=v
+        return result
+    before=config.read_bytes()
+    data=json.loads(before,object_pairs_hook=pairs)
+    require(isinstance(data,dict) and set(data)=={'schema_version','jobs'} and type(data['schema_version']) is int and data['schema_version']==1,'Invalid configuration schema')
+    require(isinstance(data['jobs'],list) and data['jobs'],'No jobs')
+    inputs={config.resolve()}; plans=[]; sources=set(); outputs=set()
+    for job in data['jobs']:
+        require(isinstance(job,dict) and set(job)=={'source','artwork','version','glyphs'},'Each job requires source, artwork, version, glyphs')
+        source=(config.parent/job['source']).resolve(); svg=(config.parent/job['artwork']).resolve()
+        require(source not in sources,'Only one job per source font')
+        sources.add(source); inputs.update((source,svg))
+        plans.append((source,svg,job['version'],job['glyphs']))
+    snapshots={p:p.read_bytes() for p in inputs}
+    results=[]
+    for source,svg,version,glyphs in plans:
+        print(f'\n=== {source.name} ===',flush=True)
+        output,result=run(source,svg,version,dry_run,entries=glyphs,collect=True)
+        resolved=output.resolve()
+        require(resolved not in outputs and resolved not in inputs,'Duplicate or conflicting output')
+        outputs.add(resolved); results.append((output,result))
+    require(all(p.read_bytes()==b for p,b in snapshots.items()),'Batch input changed during build')
+    print(f'PASS: all {len(results)} batch jobs validated.')
+    if dry_run: return
+    for output,_ in results: opt.check_destination(output,*inputs)
+    written=[]
+    try:
+        for output,result in results:
+            opt.write_output(output,result); written.append(output)
+    except BaseException:
+        for output in written: output.unlink()
+        raise
+
 
 def main(argv=None):
-    """Parse explicit subcommands while retaining the original add syntax."""
     args=list(sys.argv[1:] if argv is None else argv)
-    if args and args[0] not in ('add','replace','-h','--help'):
+    if args and args[0] not in ('add','replace','import','batch','-h','--help'):
         args.insert(0,'add')
-    p=argparse.ArgumentParser(description='Import or replace approved Jimijon Sharp glyph artwork.',
-        epilog='Original add syntax without the add subcommand is also supported. See add --help and replace --help.')
+    p=argparse.ArgumentParser(description='Import approved artwork into upright Jimijon CFF OTFs.')
     subs=p.add_subparsers(dest='command',required=True)
-    a=subs.add_parser('add',help='Add missing accented characters and optional stroked letters/Eth')
-    r=subs.add_parser('replace',help='Replace one existing mapped glyph without changing its glyph ID or mappings')
-    for sub in (a,r):
-        sub.add_argument('source',type=Path,help='Versioned upright Sharp CFF OTF')
-        sub.add_argument('svg',type=Path,help='Approved SVG or SVG source in a TXT file')
-        sub.add_argument('version',help='New independent version, e.g. 2.092')
-        sub.add_argument('--dry-run',action='store_true',help='Build and validate in memory; do not write an OTF')
-    a.add_argument('--stroked',type=Path,help='Stroked letters artwork; requires --eth')
-    a.add_argument('--eth',type=Path,help='Lowercase Eth artwork; requires --stroked')
-    r.add_argument('target',help='Existing Unicode character or U+XXXX code point')
-    r.add_argument('--group',help='Exact root-level artwork object ID, required if multiple objects remain')
-    r.add_argument('--metrics',choices=('standard','spacing-mark','preserve'),default='standard',
-                   help='standard: 0/50; spacing-mark: 25/25; preserve: keep advance and artwork X origin (required for zero-advance marks)')
+    a=subs.add_parser('add',help='Legacy accent-chart addition')
+    r=subs.add_parser('replace',help='Replace an existing mapped glyph')
+    i=subs.add_parser('import',help='Import one explicitly selected glyph (add or replace)')
+    b=subs.add_parser('batch',help='Run a JSON batch configuration')
+    for sub in (a,r,i):
+        sub.add_argument('source',type=Path,help='Versioned upright Jimijon CFF OTF')
+        sub.add_argument('svg',type=Path,help='Approved SVG or SVG source TXT')
+        sub.add_argument('version',help='New version, e.g. 2.100')
+        sub.add_argument('--dry-run',action='store_true',help='Validate in memory; write nothing')
+    a.add_argument('--stroked',type=Path)
+    a.add_argument('--eth',type=Path)
+    for sub in (r,i):
+        sub.add_argument('target',help='Unicode character or U+XXXX')
+        sub.add_argument('--group',help='Exact artwork group ID; required for chart')
+        sub.add_argument('--metrics',choices=('standard','spacing-mark','preserve'),default='standard')
+    i.add_argument('--operation',choices=('add','replace'),required=True)
+    i.add_argument('--advance',type=int,help='Explicit advance for add with preserve metrics')
+    b.add_argument('config',type=Path)
+    b.add_argument('--dry-run',action='store_true',help='Validate entire batch in memory; write nothing')
     a=p.parse_args(args)
     try:
-        run(a.source,a.svg,a.version,a.dry_run,getattr(a,'stroked',None),getattr(a,'eth',None),
-            target=getattr(a,'target',None),group=getattr(a,'group',None),metrics=getattr(a,'metrics','standard'))
+        if a.command=='batch':
+            batch(a.config,a.dry_run)
+        elif a.command=='import':
+            entry={'target':a.target,'operation':a.operation,'metrics':a.metrics}
+            if a.group is not None: entry['group']=a.group
+            if a.advance is not None: entry['advance']=a.advance
+            run(a.source,a.svg,a.version,a.dry_run,entries=[entry])
+        else:
+            run(a.source,a.svg,a.version,a.dry_run,getattr(a,'stroked',None),getattr(a,'eth',None),
+                target=getattr(a,'target',None),group=getattr(a,'group',None),metrics=getattr(a,'metrics','standard'))
     except Exception as e:
         print(f'ERROR: {e}',file=sys.stderr); sys.exit(1)
 
