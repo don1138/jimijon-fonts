@@ -6,7 +6,8 @@ Entries are organized in reverse chronological order and use Conventional Commit
 
 ## Contents
 
-- [Unreleased — Pending corrections](#unreleased)
+- [Unreleased](#unreleased)
+- [2026-12-27 — Kerning and v2.104 release](#milestone-2026-12-27-kerning)
 - [2026-12-26 — Glyph corrections and v2.103 release](#milestone-2026-12-26-glyph-corrections)
 - [2026-12-19 — Unicode normalization and v2.102 release preparation](#milestone-2026-12-19-unicode-normalization-and-v2102-release-preparation)
 - [2026-12-15 — Licensing and public repository release preparation](#milestone-2026-12-15-licensing-and-public-repository-release-preparation)
@@ -55,9 +56,15 @@ Entries are organized in reverse chronological order and use Conventional Commit
 
 ## [Unreleased]
 
-### Pending corrections
+<a id="milestone-2026-12-27-kerning"></a>
 
-- **G01 — Stubbed missing-glyph fallback (`.notdef`), upright and oblique:** Normalize the current upright outline from 500 × 800 units, 75-unit stroke and 550-unit advance to 400 × 533 units, 50-unit straight stroke and 450-unit advance, with 25-unit radii on eligible exterior corners; preserve the existing interior construction unless otherwise approved. Regenerate the oblique using the baseline-anchored 10° shear. Verify outline, CFF/hmtx widths, derived sidebearings, preservation of every unrelated glyph and OpenType layout, and release parity. Evidence: v2.103 family-wide glyph review, Atlas-17.png. Minor fallback-only inconsistency; defer to the next substantive release, not a standalone version increment.
+## 2026-12-27 — Kerning and v2.104 release
+
+- **fix:** Harmonized f. and v. at −120, F. t. .T and T. at −200, .v at −120, and .V and V. at −130. Applied 24 directional descendants per master. Rare three-character collisions remain accepted.
+- **fix:** Resolved G01 in both Stubbed styles. The upright `.notdef` measures 400 × 533 with a 50-unit stroke, 25-unit exterior radii and 450-unit advance (previously 550). Oblique uses a baseline-anchored 10° shear. Upright and oblique native left bearings are 0 and 4. TrueType bearings are 0 and 3 after conversion.
+- **build:** Sharp 2.101/2.032, Rounded 2.082/2.032, Sanded 2.041/2.032 and Stubbed 2.037/2.015. Rebuilt eight hinted TTFs at 2.104, sixteen webfonts and eight validated UFOs.
+- **test:** All sixteen comparisons preserved unrelated outlines, metrics and layout. All 4,768 normalization comparisons and 528 mark probes passed. All eight repository rebuilds matched except modification time and checksum adjustment.
+- **test:** Fontspector Google Fonts reported zero TrueType failures. Universal native findings matched prior family counts for Mac naming, oblique style naming and Rounded Windows metrics.
 
 <a id="milestone-2026-12-26-glyph-corrections"></a>
 

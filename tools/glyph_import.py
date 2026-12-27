@@ -561,6 +561,69 @@ def batch(config,dry_run):
         raise
 
 
+def replace_stubbed_notdef(source, destination, dry_run=False):
+    """Apply G01 only to a kerned Stubbed master, preserving its revision."""
+    import io
+    import math
+    from fontTools.pens.transformPen import TransformPen
+    from fontTools.pens.boundsPen import BoundsPen
+    from fontTools.pens.recordingPen import RecordingPen
+    from fontTools.ttLib import TTFont
+    source, destination = Path(source), Path(destination)
+    font = TTFont(source, recalcTimestamp=False)
+    ps = font['name'].getDebugName(6)
+    if ps not in ('JimijonStubbed-Bold', 'JimijonStubbed-BoldOblique') or font['hmtx']['.notdef'][0] != 550:
+        raise ValueError('Expected original Stubbed fallback')
+    top = font['CFF '].cff.topDictIndex[0]
+    shear = math.tan(math.radians(10)) if ps.endswith('Oblique') else 0
+    raw = T2CharStringPen(450-top.Private.nominalWidthX, None, roundTolerance=0)
+    pen = TransformPen(raw, (1, 0, shear, 1, 0, 0))
+    k = 25 * 4 * (math.sqrt(2)-1)/3
+    pen.moveTo((25,0))
+    pen.lineTo((375,0))
+    pen.curveTo((375+k,0),(400,25-k),(400,25))
+    pen.lineTo((400,508))
+    pen.curveTo((400,508+k),(375+k,533),(375,533))
+    pen.lineTo((25,533))
+    pen.curveTo((25-k,533),(0,508+k),(0,508))
+    pen.lineTo((0,25))
+    pen.curveTo((0,25-k),(25-k,0),(25,0))
+    pen.closePath()
+    pen.moveTo((50,50))
+    pen.lineTo((50,483))
+    pen.lineTo((350,483))
+    pen.lineTo((350,50))
+    pen.closePath()
+    top.CharStrings['.notdef'] = raw.getCharString(top.Private, font['CFF '].cff.GlobalSubrs)
+    bounds = BoundsPen(None)
+    font.getGlyphSet()['.notdef'].draw(bounds)
+    font['hmtx']['.notdef'] = (450, round(bounds.bounds[0]))
+    data = io.BytesIO()
+    font.save(data)
+    result = TTFont(io.BytesIO(data.getvalue()), checkChecksums=2)
+    original = TTFont(source)
+    assert result.getGlyphOrder() == original.getGlyphOrder()
+    assert result.getBestCmap() == original.getBestCmap()
+    for tag in original.reader.keys():
+        if tag not in ('CFF ', 'head', 'hmtx', 'hhea'):
+            assert original.reader[tag] == result.reader[tag], tag
+    before, after = original.getGlyphSet(), result.getGlyphSet()
+    for name in original.getGlyphOrder():
+        a, b = RecordingPen(), RecordingPen()
+        before[name].draw(a)
+        after[name].draw(b)
+        if name == '.notdef':
+            assert after[name].width == 450 and result['hmtx'][name][0] == 450
+            assert result['CFF '].cff.topDictIndex[0].CharStrings[name].width == 450
+            assert sum(op == 'curveTo' for op, pts in b.value) == 4
+        else:
+            assert a.value == b.value and original['hmtx'][name] == result['hmtx'][name], name
+    print(ps, bounds.bounds, result['hmtx']['.notdef'], 'dry' if dry_run else 'saved')
+    if not dry_run:
+        with destination.open('xb') as out:
+            out.write(data.getvalue())
+
+
 def main(argv=None):
     args=list(sys.argv[1:] if argv is None else argv)
     if args and args[0] not in ('add','replace','import','batch','-h','--help'):

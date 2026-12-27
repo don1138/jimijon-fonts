@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only Jimijon 2.102 -> 2.103 repair release audit."""
+"""Read-only Jimijon 2.103 -> 2.104 repair release audit."""
 import argparse
 import re
 from pathlib import Path
@@ -7,21 +7,20 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.boundsPen import BoundsPen
 
-REPAIRS = {
-    "Sharp": {0x161, 0x17E},
-    "Rounded": {0x161, 0x24},
-    "Sanded": {0x161, 0x17E, 0x53, 0x15A, 0x15E, 0x160, 0x218, 0x24},
-    "Stubbed": {0x161, 0x17E, 0x53, 0x15A, 0x15E, 0x160, 0x218, 0x24},
-}
+from kern_build import read_pairs, verify_layout
+from kerning_test_compact import expand_pairs
+
+PERIOD = {"f.":-120, "F.":-200, "t.":-200, ".T":-200, "T.":-200,
+          ".v":-120, "v.":-120, ".V":-130, "V.":-130}
 VERSIONS = {
-    "Jimijon-Bold": "2.100", "Jimijon-BoldOblique": "2.031",
-    "JimijonRounded-Bold": "2.081", "JimijonRounded-BoldOblique": "2.031",
-    "JimijonSanded-Bold": "2.040", "JimijonSanded-BoldOblique": "2.031",
-    "JimijonStubbed-Bold": "2.036", "JimijonStubbed-BoldOblique": "2.014",
+    "Jimijon-Bold": "2.101", "Jimijon-BoldOblique": "2.032",
+    "JimijonRounded-Bold": "2.082", "JimijonRounded-BoldOblique": "2.032",
+    "JimijonSanded-Bold": "2.041", "JimijonSanded-BoldOblique": "2.032",
+    "JimijonStubbed-Bold": "2.037", "JimijonStubbed-BoldOblique": "2.015",
 }
 for family in ("Jimijon", "JimijonRounded", "JimijonSanded", "JimijonStubbed"):
     for style in ("Regular", "Italic"):
-        VERSIONS[family+"One-"+style] = "2.103"
+        VERSIONS[family+"One-"+style] = "2.104"
 
 def inventory(folder, suffix):
     result = {}
@@ -85,7 +84,7 @@ def audit(a, b, ps):
             issues.append("glyph inventory/order changed")
         if set(old.reader.keys()) != set(new.reader.keys()):
             issues.append("font table inventory changed")
-        for tag in ("GPOS","GSUB","GDEF","cmap","kern","STAT","meta"):
+        for tag in ("GSUB","GDEF","cmap","kern","STAT","meta"):
             if (tag in old) != (tag in new) or (tag in old and old.reader[tag] != new.reader[tag]):
                 issues.append(f"{tag} bytes differ")
         policies = {
@@ -101,7 +100,17 @@ def audit(a, b, ps):
                     issues.append(f"{tag}.{field} changed")
         v = next((x for x in ("Rounded","Sanded","Stubbed") if ps.startswith("Jimijon"+x)), "Sharp")
         cmap = old.getBestCmap()
-        allowed = {cmap[cp] for cp in REPAIRS[v]}
+        allowed = {".notdef"} if v == "Stubbed" else set()
+        expected_pairs = read_pairs(old)
+        for pair, value in expand_pairs(PERIOD, cmap).items():
+            expected_pairs[tuple(cmap[ord(c)] for c in pair)] = value
+        verify_layout(old, new, expected_pairs)
+        if len(cmap) != 367 or len(new.getGlyphOrder()) != 371:
+            issues.append("Unexpected repertoire")
+        if allowed:
+            if old["hmtx"][".notdef"][0] != 550 or new["hmtx"][".notdef"][0] != 450:
+                issues.append("Incorrect fallback width")
+            print(ps, old["hmtx"][".notdef"], new["hmtx"][".notdef"])
         oldgs, newgs = old.getGlyphSet(), new.getGlyphSet()
         changed, unchanged, metrics, rsbs = [], [], [], []
         for g in old.getGlyphOrder():
@@ -120,8 +129,8 @@ def audit(a, b, ps):
         missing = sorted(allowed-set(changed))
         if unexpected: issues.append("unexpected outline differences: "+", ".join(unexpected))
         if missing: issues.append("expected repair not detected: "+", ".join(missing))
-        if metrics: issues.append("advance/LSB differences: "+", ".join(metrics))
-        if rsbs: issues.append("RSB differences: "+", ".join(rsbs))
+        if set(metrics) != allowed: issues.append("advance/LSB differences: "+", ".join(metrics))
+        if any(not r.startswith(".notdef ") or not allowed for r in rsbs): issues.append("RSB differences: "+", ".join(rsbs))
         print(f"{'REVIEW' if issues else 'PASS'}: {ps} {ov} -> {nv}; "
               f"{len(changed)} changed / {len(unchanged)} identical outlines; "
               f"{len(metrics)} advance/LSB differences; {len(rsbs)} RSB differences")

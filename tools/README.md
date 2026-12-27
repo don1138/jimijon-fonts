@@ -90,7 +90,7 @@ The experimental v2.101 Sharp Bold FontMake build retained the original outlines
 
 | Utility | Purpose |
 | --- | --- |
-| `font_repair_parity.py` | Read-only v2.102 to v2.103 regression audit. |
+| `font_repair_parity.py` | Read-only v2.103 to v2.104 audit of period kerning and Stubbed fallback repairs. Run from the repository root with explicit `--old` and `--new` font directories. |
 | `ufo_restore_gdef.py` | Restore native GDEF data to extracted UFOs. |
 | `ufo_validate.py` | Validate UFO outlines, metrics and OpenType layout against native OTFs. |
 
@@ -110,8 +110,12 @@ The following scripts are retained with the original operation logic. They are n
 | `font_dotbelow.py` | Adds the three dot-below glyphs to the v2.101 native OTF masters; includes outline, layout, kerning and normalization checks. These additions are already present in v2.102. |
 | `font_release_parity.py` | Read-only regression comparison of the v2.101 and v2.102 TTFs; requires both release inventories. |
 
-The release history and expected intermediate inputs are recorded in the [changelog](../CHANGELOG.md). The historical intermediates and approved editable artwork are not all contained in the public repository. The v2.102 TrueType release was successfully rebuilt from the repository using `bash sources/build.sh`; all font tables matched except the modification timestamp and resulting checksum in the head table. In particular, the TrueType finalizer has source-specific repairs and must not be applied blindly to a new conversion of the final OTFs. Preserve the Reserved Font Name in the published editions.
+The release history and expected intermediate inputs are recorded in the [changelog](../CHANGELOG.md). The historical intermediates and approved editable artwork are not all contained in the public repository. The v2.104 TrueType release was successfully rebuilt from the repository using `bash sources/build.sh`; all font tables matched except the modification timestamp and resulting checksum in the head table. In particular, the TrueType finalizer has source-specific repairs and must not be applied blindly to a new conversion of the final OTFs. Preserve the Reserved Font Name in the published editions.
 
 ## Third-party code
 
 `otf2ttf.py` is the [FontTools conversion snippet](https://github.com/fonttools/fonttools/blob/main/Snippets/otf2ttf.py). Its MIT license is included in [LICENSE-fonttools.txt](LICENSE-fonttools.txt). The project-specific Python tools are licensed under the [MIT License](LICENSE.txt). The fonts are licensed separately under the [SIL Open Font License, Version 1.1](../OFL.txt).
+
+### Stubbed fallback repair
+
+Use `glyph_import.replace_stubbed_notdef(source, destination, dry_run=True)` on a versioned Stubbed master with the original 550-unit fallback. The function retains the master revision. Set `dry_run=False` to write a new destination after review.
