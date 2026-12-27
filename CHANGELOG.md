@@ -60,7 +60,7 @@ Entries are organized in reverse chronological order and use Conventional Commit
 
 ## 2026-12-27 — Kerning and v2.104 release
 
-- **fix:** Harmonized f. and v. at −120, F. t. .T and T. at −200, .v at −120, and .V and V. at −130. Applied 24 directional descendants per master. Rare three-character collisions remain accepted.
+- **fix:** Harmonized `f.`, `.v` and `v.` at −120, `F.`, `t.`, `.T` and `T.`, at −200, and `.V` and `V.` at −130. Applied 24 directional descendants per master. Rare three-character collisions remain accepted.
 - **fix:** Resolved G01 in both Stubbed styles. The upright `.notdef` measures 400 × 533 with a 50-unit stroke, 25-unit exterior radii and 450-unit advance (previously 550). Oblique uses a baseline-anchored 10° shear. Upright and oblique native left bearings are 0 and 4. TrueType bearings are 0 and 3 after conversion.
 - **build:** Sharp 2.101/2.032, Rounded 2.082/2.032, Sanded 2.041/2.032 and Stubbed 2.037/2.015. Rebuilt eight hinted TTFs at 2.104, sixteen webfonts and eight validated UFOs.
 - **test:** All sixteen comparisons preserved unrelated outlines, metrics and layout. All 4,768 normalization comparisons and 528 mark probes passed. All eight repository rebuilds matched except modification time and checksum adjustment.
