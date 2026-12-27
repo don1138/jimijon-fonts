@@ -6,6 +6,7 @@ Entries are organized in reverse chronological order and use Conventional Commit
 
 ## Contents
 
+- [Unreleased — Pending corrections](#unreleased)
 - [2026-12-26 — Glyph corrections and v2.103 release](#milestone-2026-12-26-glyph-corrections)
 - [2026-12-19 — Unicode normalization and v2.102 release preparation](#milestone-2026-12-19-unicode-normalization-and-v2102-release-preparation)
 - [2026-12-15 — Licensing and public repository release preparation](#milestone-2026-12-15-licensing-and-public-repository-release-preparation)
@@ -49,6 +50,14 @@ Entries are organized in reverse chronological order and use Conventional Commit
 - [2026-10-24 — Early version history](#milestone-2026-10-24-early-version-history)
 - [2026-10-24 — Project kickoff (19:28–20:13)](#milestone-2026-10-24-project-kickoff-19-28-20-13)
 - [Gaps and numbering qualifications](#history-qualifications)
+
+<a id="unreleased"></a>
+
+## [Unreleased]
+
+### Pending corrections
+
+- **G01 — Stubbed missing-glyph fallback (`.notdef`), upright and oblique:** Normalize the current upright outline from 500 × 800 units, 75-unit stroke and 550-unit advance to 400 × 533 units, 50-unit straight stroke and 450-unit advance, with 25-unit radii on eligible exterior corners; preserve the existing interior construction unless otherwise approved. Regenerate the oblique using the baseline-anchored 10° shear. Verify outline, CFF/hmtx widths, derived sidebearings, preservation of every unrelated glyph and OpenType layout, and release parity. Evidence: v2.103 family-wide glyph review, Atlas-17.png. Minor fallback-only inconsistency; defer to the next substantive release, not a standalone version increment.
 
 <a id="milestone-2026-12-26-glyph-corrections"></a>
 
